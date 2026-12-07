@@ -7,6 +7,9 @@ Site static de pregătire pentru titularizarea la Informatică și Tehnologia In
 | Pagină | Fișier | Conținut |
 |---|---|---|
 | `/` | `index.html` | harta pregătirii, progresul, planul de studiu (generată) |
+| `/plan` | `plan.html` | planul personal pe 31 de săptămâni, până la proba din 14.07.2027 (generată; sursa: `plan.py`) |
+| `/logica` | `logica.html` | atelier de logică algoritmică – tabele de urmărire, puzzle-uri de cod, tipare (generată) |
+| `/prezentari` | `prezentari.html` | modele pentru Subiectul I – prezentări de algoritmi și TIC (generată) |
 | `/python` | `python.html` | Python de la zero – exerciții verificate automat în browser (generată) |
 | `/culegere` | `culegere.html` | culegere Python de nivel examen – teste ascunse, cazuri limită, mod examen (generată) |
 | `/algoritmi` | `algoritmi.html` | algoritmi și structuri de date – exerciții verificate automat (generată) |
@@ -32,7 +35,9 @@ Scriptul:
 - verifică prin rulare răspunsurile corecte ale întrebărilor „Ce afișează?” din C++;
 - strânge toate întrebările grilă (inclusiv din `programa.html`) în banca de teste;
 - actualizează meniul comun din `programa.html`;
-- verifică simulările: punctajele (90 + 10), baremele, grilele „ce afișează”, ieșirile din rezolvările-model și interogările SQL (rulate în SQLite).
+- verifică tabelele de urmărire (rulând codul) și puzzle-urile de cod (programul ordonat corect este rulat);
+- toate soluțiile-model folosesc doar modulele permise la examen (builtins, io, math);
+- verifică simulările (structura modelului oficial 2027): punctajele (90 + 10), baremele, grilele „ce afișează”, ieșirile din rezolvările-model și interogările SQL (rulate în SQLite).
 
 În browser, codul Python rulează cu Pyodide (cdn.jsdelivr.net), într-un Web Worker cu limită de timp. Progresul se salvează în `localStorage`. `_src/` nu este publicat (`.vercelignore`).
 

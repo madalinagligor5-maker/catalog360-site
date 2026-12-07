@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Planul meu de pregătire – titularizare Informatică 2027 | Catalog360.ro</title>
+<meta name="description" content="Plan de pregătire pe 31 de săptămâni pentru titularizarea la Informatică și TIC din 14 iulie 2027, adaptat pentru ADHD: o singură sarcină pe ecran, blocuri scurte cu cronometru, varianta de 15 minute pentru zilele grele.">
+<link rel="canonical" href="https://catalog360.ro/plan">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F2D44">
+<link rel="icon" href="assets/logo-catalog360.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --navy:#0F2D44; --navy-3:#24506F; --paper:#FAF8F5; --paper-2:#F3EFE8; --white:#FFFFFF;
+  --ink:#0F2D44; --muted:#51667A; --line:#E4DED4;
+  --mint:#22C55E; --mint-ink:#15803D; --mint-soft:#E7F7EC;
+  --orange-ink:#9A5B00; --orange-soft:#FEF3DC; --red-ink:#B42318; --red-soft:#FDECEA;
+  --code-bg:#0E2233; --code-ink:#E6EDF3;
+  --serif:"Playfair Display", Georgia, serif;
+  --sans:"Manrope", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  --r-sm:10px; --r:16px; --r-lg:24px; --wrap:1240px; --gutter:clamp(16px, 4vw, 40px);
+  color-scheme: light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-padding-top:130px}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mint); outline-offset:3px; border-radius:6px}
+.wrap{max-width:var(--wrap); margin-inline:auto; padding-inline:var(--gutter)}
+.skip{position:absolute; left:-999px; top:8px; background:var(--navy); color:#fff; padding:10px 16px; border-radius:8px; z-index:100}
+.skip:focus{left:16px}
+h1,h2,h3,h4{font-family:var(--serif); font-weight:600; line-height:1.15; letter-spacing:-.01em; margin:0; text-wrap:balance}
+h1{font-size:clamp(2.2rem, 5vw, 3.6rem)}
+h2{font-size:clamp(1.6rem, 3vw, 2.2rem)}
+h3{font-size:1.25rem; margin:28px 0 10px}
+h4{font-family:var(--sans); font-size:1rem; font-weight:800; margin:18px 0 6px}
+p{margin:0 0 12px} ul,ol{margin:0 0 12px; padding-left:1.3em} li{margin-bottom:4px} li::marker{color:var(--mint-ink)}
+.eyebrow{font-size:.78rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--mint-ink); margin:0}
+.lede{font-size:clamp(1.02rem, 1.5vw, 1.15rem); color:var(--muted); max-width:70ch}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:0 18px; border-radius:999px; font:700 .94rem var(--sans); text-decoration:none; border:2px solid transparent; cursor:pointer; transition:background-color .2s, color .2s}
+.btn-primary{background:var(--mint); color:var(--navy)}
+.btn-primary:hover{background:#2FD46B}
+.btn-ghost{border-color:var(--navy); color:var(--navy); background:transparent}
+.btn-ghost:hover{background:var(--navy); color:#fff}
+.btn-link{background:none; color:var(--navy-3); padding:0 10px; text-decoration:underline; text-underline-offset:3px}
+.btn:disabled{opacity:.6; cursor:wait}
+
+.site-header{position:sticky; top:0; z-index:50; background:rgba(250,248,245,.94); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--line)}
+.nav{display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:70px}
+.brand-mark{display:block; width:180px; height:36px; overflow:hidden}
+.brand-mark img{width:180px; max-width:none; height:auto; transform:translateY(-12px)}
+.nav-right{display:flex; align-items:center; gap:14px; font-size:.9rem; font-weight:700}
+.nav-right a{text-decoration:none}
+.prog{display:flex; align-items:center; gap:8px; color:var(--muted)}
+.prog .track{width:110px; height:8px; border-radius:4px; background:var(--paper-2); border:1px solid var(--line); overflow:hidden}
+.prog .track i{display:block; height:100%; width:0; background:var(--mint); transition:width .3s}
+.show-s{display:none}
+@media (max-width:640px){ .hide-s{display:none} .show-s{display:inline} .prog .track, .prog .lbl{display:none} .brand-mark{width:150px; height:30px} .brand-mark img{width:150px; transform:translateY(-10px)} }
+
+.hero{padding-block:clamp(32px, 5vw, 64px) 28px}
+.hero-copy{display:grid; gap:16px}
+.hero-copy > *{max-width:900px}
+.hero h1 em{font-style:italic; color:var(--mint-ink)}
+.stats{display:flex; flex-wrap:wrap; gap:10px; margin-top:4px}
+.stats span{background:var(--white); border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:.88rem; font-weight:700}
+.stats b{color:var(--mint-ink)}
+
+.layout{display:grid; grid-template-columns:270px minmax(0,1fr); gap:clamp(20px, 3vw, 40px); align-items:start; padding-bottom:72px}
+.toc{position:sticky; top:128px; max-height:calc(100vh - 142px); overflow:auto; background:var(--white); border:1px solid var(--line); border-radius:var(--r); padding:14px 10px; font-size:.9rem}
+.toc h2{font-family:var(--sans); font-size:.72rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:4px 10px 8px}
+.toc ol{list-style:none; margin:0; padding:0; display:grid; gap:2px}
+.toc li{margin:0}
+.toc a{display:grid; grid-template-columns:28px 1fr auto; gap:6px; align-items:start; padding:7px 10px; border-radius:8px; text-decoration:none; font-weight:600; line-height:1.35}
+.toc a:hover{background:var(--paper-2)}
+.toc a.on{background:var(--navy); color:#fff}
+.toc a.on .n{color:var(--mint)}
+.toc .n{font-weight:800; color:var(--mint-ink); font-variant-numeric:tabular-nums}
+.toc .cnt{font-size:.74rem; font-weight:800; color:var(--muted); padding-top:2px}
+.toc a.on .cnt{color:rgba(255,255,255,.7)}
+.toc a.done .cnt::after{content:" ✓"; color:var(--mint-ink)}
+.toc a.on.done .cnt::after{color:var(--mint)}
+@media (max-width:1000px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .toc{position:static; max-height:none}
+  .toc ol{grid-template-columns:repeat(auto-fill, minmax(min(220px,100%),1fr))}
+}
+
+.lesson{background:var(--white); border:1px solid var(--line); border-radius:var(--r-lg); padding:clamp(18px, 3.5vw, 40px)}
+.js .lesson:not(.show){display:none}
+.les-head{display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:start; padding-bottom:18px; margin-bottom:18px; border-bottom:1px solid var(--line)}
+.les-nr{width:54px; height:54px; border-radius:16px; background:var(--navy); color:#fff; display:grid; place-items:center; font:600 1.5rem var(--serif)}
+.les-prog{font-size:.86rem; color:var(--muted); margin:6px 0 0}
+.obj{background:var(--mint-soft); border-radius:var(--r-sm); padding:14px 18px; margin-bottom:8px}
+.obj h3{margin:0 0 6px; font-size:1.05rem}
+.obj ul{margin:0}
+h3.sec{font-size:1.45rem; margin-top:40px; padding-top:20px; border-top:1px solid var(--line)}
+.hint{font-size:.93rem; color:var(--muted)}
+.note{background:var(--mint-soft); border-radius:var(--r-sm); padding:12px 16px; margin:12px 0; font-size:.95rem}
+.note.warn{background:var(--orange-soft)}
+.tbl{overflow-x:auto; margin:10px 0 16px; border:1px solid var(--line); border-radius:var(--r-sm)}
+table{width:100%; border-collapse:collapse; font-size:.92rem; min-width:520px}
+th,td{text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+th{background:var(--paper-2); font-weight:800; font-size:.84rem}
+tr:last-child td{border-bottom:0}
+td code{white-space:nowrap}
+p code, li code, legend code{overflow-wrap:anywhere}
+code{font-family:var(--mono); font-size:.86em; background:var(--paper-2); padding:1px 6px; border-radius:5px}
+pre{position:relative; background:var(--code-bg); color:var(--code-ink); border-radius:12px; padding:14px 16px; overflow-x:auto; font-size:.86rem; line-height:1.55; margin:8px 0 12px}
+pre code{background:none; padding:0; color:inherit; font-size:inherit; white-space:pre}
+pre[data-lang]::before{content:attr(data-lang); position:absolute; top:7px; right:12px; font:800 .66rem var(--sans); letter-spacing:.1em; text-transform:uppercase; color:rgba(230,237,243,.5)}
+pre.out{background:var(--paper-2); color:var(--ink); border:1px dashed #CFC6B8}
+pre.out::before{color:var(--muted)}
+.io-lbl{font-size:.8rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); margin:10px 0 2px}
+.io-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(220px,100%),1fr)); gap:0 14px}
+.io-grid .io-lbl{margin-top:2px}
+.io-grid pre::before{display:none}
+
+.ex{border:1px solid var(--line); border-radius:var(--r); padding:16px 18px; margin:14px 0; background:#FFFEFC}
+.ex-h{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:8px}
+.ex-h b{font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--mint-ink)}
+.ex-h span{font-weight:700}
+.ex-h .lvl{font-size:.7rem; font-weight:800; padding:2px 8px; border-radius:999px; background:var(--paper-2); color:var(--muted)}
+.ex-h .st{margin-left:auto; font-size:.8rem; font-weight:800; color:var(--mint-ink)}
+.ex.ok{border-color:var(--mint); box-shadow:0 0 0 3px var(--mint-soft)}
+.ide{margin-top:12px}
+.ide textarea{display:block; width:100%; min-height:190px; resize:vertical; font:15px/1.55 var(--mono); tab-size:4; color:var(--code-ink); background:var(--code-bg); border:0; border-radius:12px; padding:14px 16px; white-space:pre; overflow:auto}
+.ide textarea:focus{outline:3px solid var(--mint); outline-offset:2px}
+.ide-bar{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; align-items:center}
+.stdin{margin-top:10px}
+.stdin summary{cursor:pointer; font-size:.88rem; font-weight:700; color:var(--navy-3)}
+.stdin textarea{display:block; width:100%; min-height:70px; margin-top:6px; font:14px/1.5 var(--mono); border:1.5px solid var(--line); border-radius:10px; padding:10px 12px; background:var(--paper); color:var(--ink); resize:vertical}
+.res{margin-top:12px; border-radius:12px; padding:12px 14px; font-size:.92rem; background:var(--paper-2)}
+.res.good{background:var(--mint-soft)}
+.res.bad{background:var(--red-soft)}
+.res h4{margin:0 0 6px}
+.res pre{margin:6px 0}
+.res .tests{display:flex; flex-wrap:wrap; gap:6px; margin:6px 0}
+.res .tests span{font-size:.78rem; font-weight:800; padding:3px 9px; border-radius:999px; background:var(--white)}
+.res .tests .p{color:var(--mint-ink)} .res .tests .f{color:var(--red-ink)}
+.cmp{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(200px,100%),1fr)); gap:10px}
+
+.quiz{background:var(--paper); border:1px solid var(--line); border-radius:var(--r); padding:16px 18px; margin-top:32px}
+.quiz > h3{margin:0; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:baseline}
+.quiz .score{font:700 .86rem var(--sans); color:var(--muted)}
+.q{border:0; padding:0; margin:16px 0 0; min-width:0} .q legend{font-weight:700; padding:0; margin-bottom:8px; display:block; width:100%; max-width:100%}
+.q legend pre{font-weight:400}
+select{max-width:100%}
+.opts{display:grid; gap:8px}
+.opts button{font:inherit; font-size:.94rem; text-align:left; background:var(--white); border:1.5px solid var(--line); border-radius:10px; padding:9px 14px; cursor:pointer; color:var(--ink)}
+.opts button:hover:not(:disabled){border-color:var(--navy)}
+.opts button:disabled{cursor:default}
+.opts button.right{background:var(--mint-soft); border-color:var(--mint); font-weight:700}
+.opts button.wrong{background:var(--red-soft); border-color:#E8A39B}
+.q .why{margin-top:8px; font-size:.9rem; color:var(--muted)}
+.done-row{display:flex; justify-content:flex-end; margin-top:24px}
+.done-toggle{display:inline-flex; align-items:center; gap:10px; font-weight:700; font-size:.94rem; cursor:pointer; padding:9px 16px; border-radius:999px; border:1.5px solid var(--line); background:var(--white)}
+.done-toggle input{width:18px; height:18px; accent-color:var(--mint-ink)}
+.pn{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:18px; padding-top:18px; border-top:1px solid var(--line)}
+.pn .btn{white-space:normal; text-align:center; min-height:44px; padding-block:6px}
+
+.site-footer{background:#0B2335; color:rgba(255,255,255,.75); padding-block:36px 24px; font-size:.92rem}
+.site-footer a{text-decoration:none} .site-footer a:hover{color:#fff; text-decoration:underline}
+.foot-row{display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; align-items:center}
+.footer-brand-surface{display:inline-flex; background:#fff; border-radius:12px; padding:8px 12px}
+
+.site-nav{background:var(--navy)}
+.site-nav ul{list-style:none; margin:0; padding:0; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.site-nav ul::-webkit-scrollbar{display:none}
+.site-nav li{margin:0; flex:none}
+.site-nav a{display:block; padding:10px 12px; color:rgba(255,255,255,.82); text-decoration:none; font-size:.88rem; font-weight:700; white-space:nowrap; border-bottom:3px solid transparent}
+.site-nav a:hover{color:#fff}
+.site-nav a[aria-current="page"]{color:#fff; border-bottom-color:var(--mint)}
+.ex.app textarea.ans{display:block; width:100%; min-height:120px; margin-top:12px; font:15px/1.55 var(--sans); border:1.5px solid var(--line); border-radius:12px; padding:12px 14px; background:var(--paper); color:var(--ink); resize:vertical}
+.ex.app textarea.ans:focus{outline:3px solid var(--mint); outline-offset:2px}
+details.sol{margin-top:12px}
+details.sol summary{cursor:pointer; display:inline-flex; font-weight:700; font-size:.92rem; color:var(--navy); padding:8px 14px; border-radius:999px; border:1.5px solid var(--navy); list-style:none}
+details.sol summary::-webkit-details-marker{display:none}
+details.sol[open] summary, details.sol summary:hover{background:var(--navy); color:#fff}
+details.sol .body{margin-top:12px; padding-top:12px; border-top:1px dashed var(--line)}
+.crit{display:grid; gap:6px; margin-top:12px; padding:12px 14px; background:var(--paper); border-radius:12px}
+.crit label{display:flex; gap:10px; align-items:flex-start; font-size:.94rem; cursor:pointer}
+.crit input{margin-top:5px; width:16px; height:16px; accent-color:var(--mint-ink); flex:none}
+.done-toggle.sm{font-size:.86rem; padding:6px 12px; margin-top:10px}
+.ex.app.ok{border-color:var(--mint); box-shadow:0 0 0 3px var(--mint-soft)}
+.lesson table + p, .lesson .tbl + p{margin-top:4px}
+
+.exam-btn{min-height:38px; padding:0 14px; font-size:.84rem}
+.exam-btn[aria-pressed="true"]{background:var(--navy); color:#fff}
+.exam .b-sol, .exam .b-run, .exam .stdin{display:none}
+.exam .ex.task{border-color:var(--navy-3)}
+@media (max-width:640px){ .exam-btn{padding:0 10px; font-size:.78rem} }
+code, pre, textarea, kbd{font-variant-ligatures:none; font-feature-settings:"liga" 0, "calt" 0}
+
+.trace-t table{min-width:0}
+.trace-t td{padding:4px}
+.trace-t input{width:100%; min-width:56px; font:15px var(--mono); padding:7px 8px; border:1.5px solid var(--line); border-radius:8px; background:var(--paper); color:var(--ink); text-align:center}
+.trace-t input.bun{border-color:var(--mint); background:var(--mint-soft)}
+.trace-t input.rau{border-color:#E8A39B; background:var(--red-soft)}
+.pz{list-style:none; counter-reset:pz; margin:12px 0 0; padding:0; display:grid; gap:6px}
+.pz li{counter-increment:pz; display:grid; grid-template-columns:28px minmax(0,1fr) auto; gap:8px; align-items:center; background:var(--code-bg); color:var(--code-ink); border-radius:10px; padding:6px 8px}
+.pz li::before{content:counter(pz); color:rgba(230,237,243,.5); font:700 .8rem var(--sans); text-align:right}
+.pz code{background:none; color:inherit; white-space:pre; overflow-x:auto; font-size:.9rem}
+.pz-b{display:flex; gap:4px}
+.pz-b button{width:34px; height:34px; border-radius:8px; border:0; background:rgba(255,255,255,.14); color:#fff; font-size:1rem; cursor:pointer}
+.pz-b button:disabled{opacity:.3; cursor:default}
+.ex.trace.ok, .ex.parsons.ok{border-color:var(--mint); box-shadow:0 0 0 3px var(--mint-soft)}
+</style>
+<style>
+.page{padding-bottom:64px; max-width:980px}
+.box{background:var(--white); border:1px solid var(--line); border-radius:var(--r-lg); padding:clamp(18px, 3.5vw, 32px); margin-bottom:22px}
+.azi{background:var(--navy); color:#fff; border-color:var(--navy)}
+.azi .eyebrow{color:var(--mint)}
+.azi h2{color:#fff; margin:6px 0 4px}
+.azi p{color:rgba(255,255,255,.8)}
+.azi .task{font:600 clamp(1.25rem, 3vw, 1.7rem)/1.3 var(--serif); color:#fff; margin:14px 0 6px}
+.azi .meta{font-size:.9rem; color:rgba(255,255,255,.7)}
+.azi .row{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px}
+.azi .btn-ghost{border-color:rgba(255,255,255,.5); color:#fff}
+.azi .btn-ghost:hover{background:#fff; color:var(--navy)}
+.pomo{display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-top:18px; padding-top:16px; border-top:1px solid rgba(255,255,255,.15)}
+.pomo .t{font:600 2.4rem var(--mono); font-variant-numeric:tabular-nums; color:#fff; min-width:120px}
+.pomo .lbl{font-size:.85rem; color:rgba(255,255,255,.7)}
+.mic{background:var(--orange-soft); color:var(--ink); border-radius:12px; padding:12px 14px; margin-top:12px}
+.count{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px; margin-top:6px}
+.count div{background:var(--paper); border-radius:12px; padding:12px; text-align:center}
+.count b{display:block; font:600 1.7rem var(--serif)}
+.count span{font-size:.82rem; color:var(--muted); font-weight:700}
+.bar{height:10px; border-radius:5px; background:var(--paper-2); overflow:hidden; margin-top:12px}
+.bar i{display:block; height:100%; background:var(--mint); width:0}
+.reg li{margin-bottom:6px}
+details.week{border:1px solid var(--line); border-radius:var(--r); background:var(--white); margin:8px 0}
+details.week[open]{box-shadow:0 10px 26px -22px rgba(15,45,68,.5)}
+details.week summary{cursor:pointer; list-style:none; display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:center; padding:12px 16px}
+details.week summary::-webkit-details-marker{display:none}
+.wk-n{width:42px; height:42px; border-radius:12px; background:var(--paper-2); display:grid; place-items:center; font:800 .95rem var(--sans)}
+details.week.curenta .wk-n{background:var(--mint); color:var(--navy)}
+details.week.gata .wk-n{background:var(--navy); color:#fff}
+.wk-t b{display:block}
+.wk-t small{color:var(--muted); font-weight:700}
+.wk-p{font-weight:800; font-size:.86rem; color:var(--muted)}
+.tasks{list-style:none; margin:0; padding:0 16px 14px; display:grid; gap:6px}
+.tasks li{display:grid; grid-template-columns:auto 1fr auto; gap:10px; align-items:start; padding:8px 10px; border-radius:10px; background:var(--paper)}
+.tasks input{width:20px; height:20px; margin-top:2px; accent-color:var(--mint-ink)}
+.tasks li.ok span{text-decoration:line-through; color:var(--muted)}
+.tasks small{color:var(--muted); font-weight:700; white-space:nowrap}
+.faza{margin:26px 0 6px}
+.faza h3{margin:0}
+.faza p{color:var(--muted); margin:4px 0 0; font-size:.95rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#continut">Sari la conținut</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="./" aria-label="Catalog360.ro – titularizare Informatică și TIC"><span class="brand-mark"><img src="assets/logo-catalog360.png" alt="Catalog360.ro" width="2172" height="724"></span></a>
+    <div class="nav-right"><span id="zile" style="font-weight:800"></span></div>
+  </div>
+<nav class="site-nav" aria-label="Secțiuni"><div class="wrap"><ul><li><a href="./">Acasă</a></li><li><a href="plan" aria-current="page">Planul meu</a></li><li><a href="logica">Logică</a></li><li><a href="python">Python</a></li><li><a href="culegere">Culegere</a></li><li><a href="algoritmi">Algoritmi</a></li><li><a href="prezentari">Prezentări</a></li><li><a href="metodica">Metodică</a></li><li><a href="programa">Programa</a></li><li><a href="cpp">C++</a></li><li><a href="teste">Teste</a></li><li><a href="simulari">Simulări</a></li></ul></div></nav><script>(function(){var a=document.querySelector('.site-nav a[aria-current]');if(a&&a.parentNode.parentNode.scrollWidth>a.parentNode.parentNode.clientWidth){var u=a.parentNode.parentNode;u.scrollLeft=a.getBoundingClientRect().left-u.getBoundingClientRect().left-16;}})();</script>
+</header>
+<main id="continut">
+<section class="hero"><div class="wrap hero-copy">
+  <p class="eyebrow">Planul meu · Titularizare 14 iulie 2027</p>
+  <h1>Un pas pe zi, <em>în ordinea potrivită</em></h1>
+  <p class="lede">Plan pe 31 de săptămâni, construit pentru tine: începe cu logica algoritmică (acolo unde „sare”), urmează exact structura modelului oficial 2027 și îți arată mereu <strong>un singur lucru de făcut acum</strong>.</p>
+</div></section>
+<div class="wrap page">
+  <section class="box azi" aria-labelledby="azi-t">
+    <p class="eyebrow">Acum</p>
+    <h2 id="azi-t">Următorul pas</h2>
+    <p class="task" id="azi-task">…</p>
+    <p class="meta" id="azi-meta"></p>
+    <div class="row">
+      <a class="btn btn-primary" id="azi-go" href="#">Deschide</a>
+      <button type="button" class="btn btn-ghost" id="azi-done">Am terminat ✓</button>
+      <button type="button" class="btn btn-ghost" id="azi-greu">Zi grea? Doar 15 minute</button>
+    </div>
+    <div class="mic" id="azi-mic" hidden></div>
+    <div class="pomo" aria-live="polite">
+      <span class="t" id="pomo-t">25:00</span>
+      <span class="lbl" id="pomo-l">Bloc de lucru: 25 de minute, apoi 5 minute pauză.</span>
+      <button type="button" class="btn btn-ghost" id="pomo-b">Pornește</button>
+      <button type="button" class="btn btn-link" id="pomo-r" style="color:#fff">Resetează</button>
+    </div>
+  </section>
+
+  <section class="box" aria-labelledby="pr-t">
+    <h2 id="pr-t">Unde ești</h2>
+    <div class="count"><div><b id="c-zile">–</b><span>zile până la proba scrisă</span></div><div><b id="c-sapt">–</b><span>săptămâna planului</span></div><div><b id="c-gata">–</b><span>sarcini bifate</span></div></div>
+    <div class="bar"><i id="c-bar"></i></div>
+  </section>
+
+  <section class="box" aria-labelledby="reg-t">
+    <h2 id="reg-t">Reguli care te ajută (ADHD)</h2>
+    <ul class="reg">
+      <li><b>Ora fixă, start mic.</b> Te așezi la aceeași oră; regula este doar „deschid lecția și fac primul tabel”. Pornirea e partea grea – restul vine.</li>
+      <li><b>Blocuri de 25 de minute</b> cu cronometrul de mai sus, apoi 5 minute de mișcare (nu telefon). 2 blocuri/zi în zilele de lucru, 3 dacă merge bine.</li>
+      <li><b>Un singur lucru pe ecran.</b> Folosește „Următorul pas”; închide celelalte taburi. Telefonul în altă cameră.</li>
+      <li><b>Logica pe hârtie, mereu.</b> Când „sare”, desenează tabelul de urmărire. Nu ține variabilele în minte.</li>
+      <li><b>Varietate planificată:</b> o zi programare, o zi metodică/TIC – alternanța ține atenția trează.</li>
+      <li><b>Zile grele sunt normale.</b> Apasă „Zi grea?” și fă doar 15 minute. Lanțul de zile contează mai mult decât intensitatea.</li>
+      <li><b>Sâmbătă: 45 de minute de recapitulare</b> (refaci ce ai greșit în săptămână). <b>Duminică: liber.</b></li>
+      <li><b>Bifează imediat</b> ce ai terminat – progresul vizibil este combustibil.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="pl-t">
+    <h2 id="pl-t">Planul pe săptămâni</h2>
+    <div id="plan"></div>
+  </section>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap foot-row">
+  <a class="footer-brand-surface" href="./" aria-label="Catalog360.ro"><span class="brand-mark"><img src="assets/logo-catalog360.png" alt="Catalog360.ro" width="2172" height="724" loading="lazy"></span></a>
+  <p style="margin:0;max-width:62ch">Plan orientativ; data probei scrise (14 iulie 2027) este cea din modelul oficial de subiect – verifică calendarul oficial. Bifele se salvează doar în acest browser.</p>
+</div></footer>
+<script>
+var PLAN = {"faze": [{"t": "Faza 1 · Fundația: logica și Python de bază", "p": "Săpt. 1–7", "d": "Înveți să urmărești un program pas cu pas și primele tipare. Fără presiune pe viteză."}, {"t": "Faza 2 · Python complet + primele probleme de examen", "p": "Săpt. 8–12", "d": "Subprogram, fișiere, matrice – exact ce cere Subiectul al II-lea. Metodica începe în paralel, ca pauză activă."}, {"t": "Faza 3 · Algoritmi + prezentări (Subiectul I)", "p": "Săpt. 13–19", "d": "Fiecare algoritm învățat devine o prezentare scrisă pe structura baremului."}, {"t": "Faza 4 · Restul programei + simulări", "p": "Săpt. 20–25", "d": "Modelul oficial pe timp, apoi cele trei simulări, plus capitolele de TIC, baze de date și învățare automată."}, {"t": "Faza 5 · Consolidare și liniște", "p": "Săpt. 26–31", "d": "Refaci ce a ieșit slab, repeți modelul oficial fără ajutor, reduci treptat volumul înainte de examen."}], "sapt": [{"f": 0, "t": "Pornire și diagnostic", "d0": "2026-12-07", "d1": "2026-12-13", "s": [{"x": "Citește modelul oficial 2027 (doar citește, fără să rezolvi)", "u": "simulari", "m": 20}, {"x": "Atelier de logică, lecția 1 – urmărirea pas cu pas", "u": "logica#x1", "m": 25}, {"x": "Atelier de logică, lecția 2 – metoda în 5 pași", "u": "logica#x2", "m": 25}, {"x": "Python, lecțiile 0 și 1", "u": "python#l0", "m": 40}, {"x": "Alege ora fixă de studiu și scrie-o pe un bilet lângă birou", "u": "", "m": 5}]}, {"f": 0, "t": "Primele tipare", "d0": "2026-12-14", "d1": "2026-12-20", "s": [{"x": "Atelier, lecția 3 – numărare, sumă, produs", "u": "logica#x3", "m": 25}, {"x": "Python, lecția 2 – expresii", "u": "python#l2", "m": 30}, {"x": "Atelier, lecția 4 – minim și maxim", "u": "logica#x4", "m": 25}, {"x": "Python, lecția 3 – if/elif/else", "u": "python#l3", "m": 30}, {"x": "Test: 10 întrebări, secțiunea Python", "u": "teste", "m": 10}]}, {"f": 0, "t": "Săptămână ușoară (sărbători)", "d0": "2026-12-21", "d1": "2026-12-27", "s": [{"x": "Atelier, lecția 5 – căutare și verificare", "u": "logica#x5", "m": 25}, {"x": "Python, lecția 4 – bucla for", "u": "python#l4", "m": 30}, {"x": "Refă 2 tabele de urmărire greșite anterior", "u": "logica", "m": 15}]}, {"f": 0, "t": "Cifre și while", "d0": "2026-12-28", "d1": "2027-01-03", "s": [{"x": "Atelier, lecția 6 – cifrele unui număr", "u": "logica#x6", "m": 25}, {"x": "Python, lecția 5 – while, cifre", "u": "python#l5", "m": 40}, {"x": "Recapitulare: 1 exercițiu din fiecare lecție parcursă, fără să te uiți la soluție", "u": "python", "m": 30}]}, {"f": 0, "t": "Frecvențe și șiruri", "d0": "2027-01-04", "d1": "2027-01-10", "s": [{"x": "Atelier, lecția 7 – frecvențe", "u": "logica#x7", "m": 25}, {"x": "Python, lecția 6 – șiruri de caractere", "u": "python#l6", "m": 40}, {"x": "Metodică, lecția 1 – curriculumul (pauză activă)", "u": "metodica#m1", "m": 25}]}, {"f": 0, "t": "Secvențe și liste", "d0": "2027-01-11", "d1": "2027-01-17", "s": [{"x": "Atelier, lecția 8 – vecini și secvențe", "u": "logica#x8", "m": 25}, {"x": "Python, lecția 7 – liste", "u": "python#l7", "m": 40}, {"x": "Metodică, lecția 2 – competențe", "u": "metodica#m2", "m": 25}]}, {"f": 0, "t": "Doi indici și dicționare", "d0": "2027-01-18", "d1": "2027-01-24", "s": [{"x": "Atelier, lecția 9 – doi indici, interclasare", "u": "logica#x9", "m": 25}, {"x": "Python, lecția 8 – tupluri, mulțimi, dicționare", "u": "python#l8", "m": 40}, {"x": "Metodică, lecția 3 – standarde și Bloom", "u": "metodica#m3", "m": 25}, {"x": "Test: 15 întrebări, Atelier + Python", "u": "teste", "m": 15}]}, {"f": 1, "t": "Subprograme (Subiectul II.1)", "d0": "2027-01-25", "d1": "2027-01-31", "s": [{"x": "Atelier, lecția 10 – subprogramul ca la examen", "u": "logica#x10", "m": 30}, {"x": "Python, lecția 9 – funcții, recursivitate", "u": "python#l9", "m": 40}, {"x": "Culegere, capitolul 1 – 3 probleme, mod examen", "u": "culegere#g1", "m": 45}, {"x": "Metodică, lecția 4 – planificarea", "u": "metodica#m4", "m": 25}]}, {"f": 1, "t": "Fișiere (Subiectul II.2)", "d0": "2027-02-01", "d1": "2027-02-07", "s": [{"x": "Atelier, lecția 11 – fișier + eficiență + justificare", "u": "logica#x11", "m": 30}, {"x": "Python, lecția 10 – fișiere text", "u": "python#l10", "m": 35}, {"x": "Culegere, capitolul 2 – 3 probleme", "u": "culegere#g2", "m": 45}, {"x": "Metodică, lecția 5 – proiectul de lecție", "u": "metodica#m5", "m": 30}]}, {"f": 1, "t": "Matrice și recursivitate", "d0": "2027-02-08", "d1": "2027-02-14", "s": [{"x": "Atelier, lecția 12 – recursivitate pas cu pas", "u": "logica#x12", "m": 25}, {"x": "Python, lecția 11 – matrice", "u": "python#l11", "m": 35}, {"x": "Culegere, capitolul 3 – 3 probleme", "u": "culegere#g3", "m": 45}, {"x": "Metodică, lecția 6 – momentele lecției", "u": "metodica#m6", "m": 25}]}, {"f": 1, "t": "Excepții, algoritmi, primele prezentări", "d0": "2027-02-15", "d1": "2027-02-21", "s": [{"x": "Python, lecțiile 12 și 13", "u": "python#l12", "m": 50}, {"x": "Culegere, capitolul 4 – 3 probleme", "u": "culegere#g4", "m": 45}, {"x": "Prezentări, lecția 0 – cum scrii o prezentare", "u": "prezentari#p0", "m": 20}, {"x": "Prezentare TIC: procesorul (citește modelul, apoi scrie tema propusă)", "u": "prezentari#t1", "m": 30}, {"x": "Metodică, lecția 7 – strategii", "u": "metodica#m7", "m": 25}]}, {"f": 1, "t": "POO, tkinter, simulare de practică", "d0": "2027-02-22", "d1": "2027-02-28", "s": [{"x": "Python, lecțiile 14 și 15", "u": "python#l14", "m": 50}, {"x": "Python, lecția 16 – simulare pe timp", "u": "python#l16", "m": 60}, {"x": "Culegere, capitolul 6 – fișiere, 3 probleme", "u": "culegere#g6", "m": 45}, {"x": "Metodică, lecția 8 – metode activ-participative", "u": "metodica#m8", "m": 25}]}, {"f": 2, "t": "Complexitate și Divide et impera", "d0": "2027-03-01", "d1": "2027-03-07", "s": [{"x": "Algoritmi, lecțiile 1 și 2", "u": "algoritmi#a1", "m": 60}, {"x": "Prezentare: generarea permutărilor (citește + scrie tema propusă)", "u": "prezentari#p1", "m": 40}, {"x": "Metodică, lecția 9 – mijloace și resurse digitale", "u": "metodica#m9", "m": 25}, {"x": "Test: 15 întrebări, Algoritmi", "u": "teste", "m": 15}]}, {"f": 2, "t": "Greedy și backtracking", "d0": "2027-03-08", "d1": "2027-03-14", "s": [{"x": "Algoritmi, lecțiile 3 și 4", "u": "algoritmi#a3", "m": 60}, {"x": "Prezentare: submulțimi", "u": "prezentari#p2", "m": 35}, {"x": "Prezentare: greedy – spectacole", "u": "prezentari#p8", "m": 35}, {"x": "Metodică, lecția 10 – evaluarea", "u": "metodica#m10", "m": 25}]}, {"f": 2, "t": "Programare dinamică", "d0": "2027-03-15", "d1": "2027-03-21", "s": [{"x": "Algoritmi, lecția 5", "u": "algoritmi#a5", "m": 45}, {"x": "Prezentare: subșir crescător maximal", "u": "prezentari#p9", "m": 35}, {"x": "Metodică, lecția 11 – itemi (foarte important pentru Subiectul III)", "u": "metodica#m11", "m": 35}, {"x": "Culegere, capitolul 7 – 3 probleme", "u": "culegere#g7", "m": 45}]}, {"f": 2, "t": "Structuri liniare, sortări, Euclid", "d0": "2027-03-22", "d1": "2027-03-28", "s": [{"x": "Algoritmi, lecția 6 – stive, cozi, liste", "u": "algoritmi#a6", "m": 40}, {"x": "Prezentări: sortări + Euclid/ciur", "u": "prezentari#p3", "m": 50}, {"x": "Metodică, lecția 12 – notarea", "u": "metodica#m12", "m": 25}, {"x": "Culegere, capitolul 5 – 3 probleme", "u": "culegere#g5", "m": 40}]}, {"f": 2, "t": "Grafuri și parcurgeri", "d0": "2027-03-29", "d1": "2027-04-04", "s": [{"x": "Algoritmi, lecțiile 7 și 8", "u": "algoritmi#a7", "m": 60}, {"x": "Prezentare: BFS", "u": "prezentari#p5", "m": 35}, {"x": "Prezentare TIC: sistemul de operare", "u": "prezentari#t2", "m": 30}]}, {"f": 2, "t": "Drumuri minime și APM", "d0": "2027-04-05", "d1": "2027-04-11", "s": [{"x": "Algoritmi, lecțiile 9 și 10", "u": "algoritmi#a9", "m": 60}, {"x": "Prezentări: Roy-Floyd, Kruskal", "u": "prezentari#p6", "m": 60}, {"x": "Metodică, lecția 13 – inter/transdisciplinar", "u": "metodica#m13", "m": 25}]}, {"f": 2, "t": "Arbori, criptare + subiectul de metodică", "d0": "2027-04-12", "d1": "2027-04-18", "s": [{"x": "Algoritmi, lecțiile 11 și 12", "u": "algoritmi#a11", "m": 60}, {"x": "Metodică, lecția 14 – cum rezolvi subiectul", "u": "metodica#m14", "m": 30}, {"x": "Prezentare TIC: rețele", "u": "prezentari#t3", "m": 30}]}, {"f": 3, "t": "Modelul oficial pe timp", "d0": "2027-04-19", "d1": "2027-04-25", "s": [{"x": "Simulare: modelul oficial 2027 – 4 ore, fără ajutor (poți împărți în 2 zile: Subiectul I+II, apoi III)", "u": "simulari", "m": 240}, {"x": "Corectează după barem și notează 3 lucruri de refăcut", "u": "simulari", "m": 40}, {"x": "Prezentare TIC: securitate cibernetică", "u": "prezentari#t4", "m": 30}]}, {"f": 3, "t": "Societate digitală și conținuturi digitale", "d0": "2027-04-26", "d1": "2027-05-02", "s": [{"x": "Programa, capitolul 8 – societate digitală", "u": "programa#c8", "m": 40}, {"x": "Programa, capitolul 9 – conținuturi digitale", "u": "programa#c9", "m": 45}, {"x": "Prezentare TIC: pagini web", "u": "prezentari#t6", "m": 30}, {"x": "Culegere, capitolul 8 – 2 probleme", "u": "culegere#g8", "m": 40}]}, {"f": 3, "t": "Sisteme de calcul și baze de date", "d0": "2027-05-03", "d1": "2027-05-09", "s": [{"x": "Programa, capitolul 10 – sisteme de calcul, rețele", "u": "programa#c10", "m": 45}, {"x": "Programa, capitolul 6 – baze de date", "u": "programa#c6", "m": 45}, {"x": "Prezentare TIC: baze de date", "u": "prezentari#t5", "m": 30}]}, {"f": 3, "t": "Învățare automată + Simularea 1", "d0": "2027-05-10", "d1": "2027-05-16", "s": [{"x": "Programa, capitolul 7 – învățare automată", "u": "programa#c7", "m": 45}, {"x": "Simularea 1 – pe timp", "u": "simulari", "m": 240}, {"x": "Corectare după barem", "u": "simulari", "m": 40}]}, {"f": 3, "t": "Simularea 2", "d0": "2027-05-17", "d1": "2027-05-23", "s": [{"x": "Simularea 2 – pe timp", "u": "simulari", "m": 240}, {"x": "Corectare și refacerea a 2 itemi slabi", "u": "simulari", "m": 60}, {"x": "Culegere, capitolul 9 – POO, 2 probleme", "u": "culegere#g9", "m": 40}]}, {"f": 3, "t": "Simularea 3", "d0": "2027-05-24", "d1": "2027-05-30", "s": [{"x": "Simularea 3 – pe timp", "u": "simulari", "m": 240}, {"x": "Corectare; refă 3 aplicații de metodică ratate", "u": "metodica", "m": 60}]}, {"f": 4, "t": "Reparații țintite", "d0": "2027-05-31", "d1": "2027-06-06", "s": [{"x": "Test general, 30 de întrebări – vezi secțiunile cu scor mic", "u": "teste", "m": 25}, {"x": "Reia lecțiile cu scor sub 70%", "u": "", "m": 90}, {"x": "Culegere: 5 probleme în mod examen", "u": "culegere", "m": 75}]}, {"f": 4, "t": "Modelul oficial, a doua oară", "d0": "2027-06-07", "d1": "2027-06-13", "s": [{"x": "Refă integral modelul oficial, fără să te uiți la rezolvare", "u": "simulari", "m": 240}, {"x": "Scrie din memorie 3 prezentări de algoritm (doar scheletul + exemplul)", "u": "prezentari", "m": 60}]}, {"f": 4, "t": "Viteză", "d0": "2027-06-14", "d1": "2027-06-20", "s": [{"x": "Culegere: 8 probleme, câte 20 de minute fiecare", "u": "culegere", "m": 160}, {"x": "Test general, 50 de întrebări", "u": "teste", "m": 35}]}, {"f": 4, "t": "Simulare compusă", "d0": "2027-06-21", "d1": "2027-06-27", "s": [{"x": "Compune o simulare: I.1 din Simularea 2, I.2 din Simularea 3, II din Simularea 1, III din Simularea 2 – pe timp", "u": "simulari", "m": 240}, {"x": "Recitește schemele de metodică (itemi, strategii, evaluare)", "u": "metodica", "m": 40}]}, {"f": 4, "t": "Recapitulare ușoară", "d0": "2027-06-28", "d1": "2027-07-04", "s": [{"x": "Recitește prezentările-model (fără să scrii)", "u": "prezentari", "m": 40}, {"x": "Atelier: refă 5 tabele de urmărire, la alegere", "u": "logica", "m": 25}, {"x": "O simulare scurtă: doar Subiectul al II-lea", "u": "simulari", "m": 60}]}, {"f": 4, "t": "Săptămâna examenului: nimic nou", "d0": "2027-07-05", "d1": "2027-07-11", "s": [{"x": "30 de minute pe zi: șabloanele din Atelier și structura prezentărilor", "u": "logica", "m": 30}, {"x": "Pregătește actele, drumul, apa, pixurile; somn regulat", "u": "", "m": 15}, {"x": "Plimbare zilnică; fără maratoane de învățat", "u": "", "m": 30}]}], "examen": "2027-07-14"};
+(function(){
+  var KEY = 'c360-plan', st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  st.ok = st.ok || {};
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  var azi = new Date(); azi.setHours(0, 0, 0, 0);
+  var S = PLAN.sapt, cur = 0;
+  S.forEach(function(w, i){ if (new Date(w.d0 + 'T00:00:00') <= azi) cur = i; });
+  function fmt(d){ var x = new Date(d + 'T00:00:00'); return x.getDate() + ' ' + ['ian','feb','mar','apr','mai','iun','iul','aug','sep','oct','nov','dec'][x.getMonth()]; }
+  var total = 0; S.forEach(function(w){ total += w.s.length; });
+
+  function render(){
+    var h = '', fazaAnt = -1, gata = 0;
+    S.forEach(function(w, i){
+      if (w.f !== fazaAnt) { fazaAnt = w.f; var F = PLAN.faze[w.f]; h += '<div class="faza"><h3>' + esc(F.t) + '</h3><p>' + esc(F.p) + ' · ' + esc(F.d) + '</p></div>'; }
+      var nb = w.s.filter(function(_, j){ return st.ok[i + '-' + j]; }).length; gata += nb;
+      var cls = 'week' + (i === cur ? ' curenta' : '') + (nb === w.s.length ? ' gata' : '');
+      h += '<details class="' + cls + '"' + (i === cur ? ' open' : '') + '><summary><span class="wk-n">' + (i + 1) + '</span><span class="wk-t"><b>' + esc(w.t) + '</b><small>' + fmt(w.d0) + ' – ' + fmt(w.d1) + (i === cur ? ' · săptămâna curentă' : '') + '</small></span><span class="wk-p">' + nb + '/' + w.s.length + '</span></summary><ul class="tasks">';
+      w.s.forEach(function(t, j){
+        var k = i + '-' + j, ok = !!st.ok[k];
+        h += '<li' + (ok ? ' class="ok"' : '') + '><input type="checkbox" data-k="' + k + '"' + (ok ? ' checked' : '') + ' aria-label="Bifează: ' + esc(t.x) + '"><span>' + (t.u ? '<a href="' + esc(t.u) + '">' + esc(t.x) + '</a>' : esc(t.x)) + '</span><small>~' + t.m + ' min</small></li>';
+      });
+      h += '</ul></details>';
+    });
+    document.getElementById('plan').innerHTML = h;
+    document.getElementById('c-gata').textContent = gata + '/' + total;
+    document.getElementById('c-bar').style.width = (gata / total * 100) + '%';
+    urmator();
+  }
+  function urmator(){
+    var gasit = null;
+    for (var i = 0; i < S.length && !gasit; i++) {
+      if (i > cur + 1 && gasit === null) { /* permite să lucrezi înainte doar dacă săptămânile anterioare sunt gata */ }
+      for (var j = 0; j < S[i].s.length; j++) if (!st.ok[i + '-' + j]) { gasit = {i: i, j: j}; break; }
+    }
+    var tEl = document.getElementById('azi-task'), mEl = document.getElementById('azi-meta'), go = document.getElementById('azi-go'), dn = document.getElementById('azi-done');
+    if (!gasit) { tEl.textContent = 'Ai bifat tot planul. Odihnește-te – ești pregătit(ă).'; mEl.textContent = ''; go.hidden = dn.hidden = true; return; }
+    var t = S[gasit.i].s[gasit.j];
+    tEl.textContent = t.x;
+    mEl.textContent = 'Săptămâna ' + (gasit.i + 1) + ' · ' + S[gasit.i].t + ' · aproximativ ' + t.m + ' minute' + (gasit.i < cur ? ' · (rămas din urmă – e în regulă, continuă de aici)' : '');
+    go.hidden = !t.u; go.href = t.u || '#';
+    dn.hidden = false; dn.onclick = function(){ st.ok[gasit.i + '-' + gasit.j] = true; save(); render(); };
+  }
+  document.getElementById('plan').addEventListener('change', function(e){ var k = e.target.dataset.k; if (!k) return; st.ok[k] = e.target.checked; save(); render(); });
+
+  var MICI = [['Un singur tabel de urmărire din Atelier', 'logica'], ['Recitește „Semnele” unui tipar și fă puzzle-ul lui', 'logica'], ['10 întrebări de test, orice secțiune', 'teste'], ['Citește o prezentare-model (fără să scrii)', 'prezentari'], ['O problemă ușoară din Culegere', 'culegere'], ['Citește tabelul cu tipurile de itemi (metodică, lecția 11)', 'metodica#m11']];
+  document.getElementById('azi-greu').addEventListener('click', function(){
+    var m = MICI[Math.floor(Math.random() * MICI.length)], el = document.getElementById('azi-mic');
+    el.hidden = false; el.innerHTML = '<b>Varianta de 15 minute:</b> <a href="' + m[1] + '">' + esc(m[0]) + '</a>. Atât. Dacă după 15 minute ai chef să continui – bonus; dacă nu, ziua contează oricum.';
+  });
+
+  // zile rămase
+  var ex = new Date(PLAN.examen + 'T00:00:00'), zile = Math.max(0, Math.round((ex - azi) / 86400000));
+  document.getElementById('c-zile').textContent = zile; document.getElementById('zile').textContent = zile + ' zile';
+  document.getElementById('c-sapt').textContent = (cur + 1) + '/' + S.length;
+
+  // cronometru 25/5
+  var rest = 25 * 60, pauza = false, tick = null, tEl = document.getElementById('pomo-t'), bEl = document.getElementById('pomo-b'), lEl = document.getElementById('pomo-l');
+  function show(){ tEl.textContent = Math.floor(rest / 60) + ':' + String(rest % 60).padStart(2, '0'); }
+  function beep(){ try { var a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(); o.connect(a.destination); o.frequency.value = 660; o.start(); setTimeout(function(){ o.stop(); a.close(); }, 600); } catch (e) {} }
+  bEl.addEventListener('click', function(){
+    if (tick) { clearInterval(tick); tick = null; bEl.textContent = 'Continuă'; return; }
+    bEl.textContent = 'Pauză';
+    tick = setInterval(function(){
+      rest--; show();
+      if (rest <= 0) { beep(); pauza = !pauza; rest = (pauza ? 5 : 25) * 60; lEl.textContent = pauza ? 'Pauză de 5 minute: ridică-te, apă, mișcare.' : 'Bloc de lucru: 25 de minute.'; show(); }
+    }, 1000);
+  });
+  document.getElementById('pomo-r').addEventListener('click', function(){ clearInterval(tick); tick = null; pauza = false; rest = 25 * 60; show(); bEl.textContent = 'Pornește'; lEl.textContent = 'Bloc de lucru: 25 de minute, apoi 5 minute pauză.'; });
+  render();
+})();
+</script>
+</body>
+</html>

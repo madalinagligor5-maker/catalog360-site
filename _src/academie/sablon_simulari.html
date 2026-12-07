@@ -65,8 +65,8 @@
 <section class="hero"><div class="wrap hero-copy">
   <p class="eyebrow">Verificare finală · Proba scrisă</p>
   <h1>Simulări de <em>probă scrisă</em></h1>
-  <p class="lede">{{NR_SIM}} lucrări complete: specialitate (algoritmi, Python, C++, baze de date, învățare automată, TIC) și metodică. Lucrezi pe timp, predai lucrarea, apoi te corectezi după barem: grilele se corectează automat, iar la itemii deschiși bifezi elementele din barem pe care le-ai rezolvat.</p>
-  <p class="hint">Structura este orientativă (trei subiecte × 30 de puncte + 10 puncte din oficiu) și nu reproduce un subiect oficial. Durata, structura și punctajul real se stabilesc prin metodologia concursului – exersează și pe subiectele oficiale din anii anteriori. Toate rezultatele din rezolvările-model (ieșiri de programe, interogări SQL, calcule) au fost obținute prin rulare.</p>
+  <p class="lede">Modelul oficial de subiect pentru 14 iulie 2027, rezolvat complet, plus lucrări de antrenament construite exact pe structura lui: Subiectul I – prezentarea unui algoritm și a unei teme de TIC/sisteme de calcul; Subiectul al II-lea – două programe Python (subprogram + listă, fișier + eficiență); Subiectul al III-lea – metodică pe extrase din programe și standarde. Lucrezi pe timp (4 ore), predai, apoi te corectezi după barem.</p>
+  <p class="hint">Reguli din modelul oficial: toate subiectele sunt obligatorii, 10 puncte din oficiu, timp de lucru 4 ore; programele se scriu în Python și pot folosi doar modulele <code>builtins</code>, <code>io</code>, <code>math</code> (și cele precizate explicit în enunț). Simulările 1–3 sunt de antrenament, nu subiecte oficiale; extrasele de programă din ele sunt ilustrative. Toate programele-model au fost rulate pe datele din enunț.</p>
 </div></section>
 <div class="wrap page">
   <section class="box" id="alege" aria-labelledby="alege-t">
@@ -123,9 +123,9 @@ var SIM = {{DATE}};
     var s = SIM.filter(function(z){ return z.id === id; })[0], x = st[id];
     alege.hidden = true; lucr.hidden = false;
     var h = '<div class="box"><h2>' + esc(s.titlu) + '</h2><p class="hint">' + esc(s.tema) + '. Total 90 de puncte + 10 puncte din oficiu.</p>' +
-            (x.predat ? '<div id="scor"></div>' : '<p>Răspunsurile se salvează automat. Când termini, apasă <b>Predau lucrarea</b> (jos).</p>') + '</div>';
+            (s.intro || '') + (x.predat ? '<div id="scor"></div>' : '<p>Răspunsurile se salvează automat. Când termini, apasă <b>Predau lucrarea</b> (jos).</p>') + '</div>';
     s.subiecte.forEach(function(sub, si){
-      h += '<section class="subj"><h2>' + esc(sub.titlu) + ' <small>' + sub.p + ' de puncte</small></h2>';
+      h += '<section class="subj"><h2>' + esc(sub.titlu) + ' <small>' + sub.p + ' de puncte</small></h2>' + (sub.intro || '');
       sub.itemi.forEach(function(it, ii){
         var k = si + '-' + ii;
         h += '<div class="item" data-k="' + k + '"><div class="item-h"><span>' + (ii + 1) + '.</span><span class="pts">' + (x.predat ? '<span data-p="' + k + '"></span> / ' : '') + it.p + ' p</span></div>' + it.e;

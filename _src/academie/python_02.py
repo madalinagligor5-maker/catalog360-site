@@ -7,7 +7,7 @@ LECTII.append(dict(
     id="l7", nr="7", scurt="Liste (list)", titlu="Liste – clasa list",
     programa="Programa 5.A: clasa list – acces, apartenență, concatenare, multiplicare, relaționare; index, count, pop, insert, append, copy, sort; capitolul 1: modelul liniar",
     obiective=["crearea și citirea listelor", "operatorii și metodele cerute de programă", "diferența dintre sort() și sorted(), dintre copiere și atribuire",
-               "lista ca stivă și coada cu deque", "lista de frecvențe"],
+               "lista ca stivă și ca coadă", "lista de frecvențe"],
     teorie=f"""
 {C('''v = [5, 3, 8]
 v.append(1)          # [5, 3, 8, 1]       adaugă la final
@@ -33,10 +33,10 @@ del v[0]             # șterge elementul de pe poziția 0 → [3]''')}
 stiva.append(1); stiva.append(2); stiva.append(3)
 print(stiva.pop())          # 3 – LIFO
 
-from collections import deque
-coada = deque([1, 2, 3])
+coada = [1, 2, 3]
 coada.append(4)
-print(coada.popleft())      # 1 – FIFO, în O(1) (list.pop(0) este O(n))
+h = 0                       # indicele „capului” cozii
+print(coada[h]); h += 1     # 1 – FIFO, în O(1) (coada.pop(0) ar fi O(n))
 
 v = [3, 1, 4, 1, 5, 9, 2, 6, 5, 3]
 f = [0] * 10                # lista de frecvențe pentru valori 0..9
@@ -217,6 +217,7 @@ from random import randint, choice, shuffle, seed
 print(math.sqrt(16), math.gcd(12, 18), math.pi, math.floor(2.7), math.ceil(2.1))
 seed(1)                   # aceeași secvență „aleatoare” la fiecare rulare
 zar = randint(1, 6)       # întreg între 1 și 6, inclusiv capetele''')}
+<div class="note warn"><b>La examen</b> se pot folosi doar modulele <code>builtins</code>, <code>io</code> și <code>math</code> (plus cele precizate explicit în enunț) – deci nu <code>random</code>, <code>collections</code>, <code>itertools</code>, <code>heapq</code>, <code>bisect</code>, <code>functools</code>, <code>sys</code>. Ele rămân utile în practică, dar algoritmii trebuie să știi să-i scrii de mână.</div>
 <p>Un fișier propriu <code>utile.py</code> cu funcții devine modul: <code>import utile</code> și apoi <code>utile.suma_cifre(…)</code>. Blocul <code>if __name__ == "__main__":</code> rulează doar când fișierul este executat direct, nu când este importat.</p>
 """,
     rezolvate=[

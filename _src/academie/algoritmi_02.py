@@ -60,14 +60,14 @@ LECTII.append(dict(
     programa="Programa cap. 3: metoda de parcurgere în lățime (BFS) și în adâncime (DFS)",
     obiective=["BFS cu o coadă și distanța minimă în număr de muchii", "DFS recursiv și iterativ", "aplicații: componente conexe, verificarea bipartiției, lanțul minim"],
     teorie=f"""
-{CO('''from collections import deque
-
-def bfs(L, s, n):
+{CO('''def bfs(L, s, n):
     dist = [-1] * (n + 1)
     dist[s] = 0
-    q, ordine = deque([s]), []
-    while q:
-        x = q.popleft(); ordine.append(x)
+    q, ordine = [s], []              # coada: o listă + indicele primului element neprelucrat
+    h = 0
+    while h < len(q):
+        x = q[h]; h += 1             # „scoatem” din coadă fără pop(0), în O(1)
+        ordine.append(x)
         for y in L[x]:
             if dist[y] == -1:          # nevizitat
                 dist[y] = dist[x] + 1
@@ -95,16 +95,16 @@ o2 = []; dfs(L, 1, [False] * (n + 1), o2); print(o2)''')}
     rezolvate=[],
     exercitii=[
         dict(titlu="Parcurgerile BFS și DFS", nivel="ușor", enunt=GRAF_IN + " Pe ultima linie se dă nodul de start s. Vecinii se parcurg în ordine crescătoare. Afișează ordinea BFS pe prima linie și ordinea DFS pe a doua.",
-             sol="import sys\nsys.setrecursionlimit(10000)\nfrom collections import deque\nn, m = map(int, input().split())\nL = [[] for _ in range(n + 1)]\nfor _ in range(m):\n    x, y = map(int, input().split())\n    L[x].append(y); L[y].append(x)\nfor v in L: v.sort()\ns = int(input())\nviz = [False] * (n + 1); viz[s] = True\nq, o = deque([s]), []\nwhile q:\n    x = q.popleft(); o.append(x)\n    for y in L[x]:\n        if not viz[y]:\n            viz[y] = True; q.append(y)\nprint(*o)\nviz = [False] * (n + 1); o = []\ndef dfs(x):\n    viz[x] = True; o.append(x)\n    for y in L[x]:\n        if not viz[y]: dfs(y)\ndfs(s)\nprint(*o)",
+             sol="n, m = map(int, input().split())\nL = [[] for _ in range(n + 1)]\nfor _ in range(m):\n    x, y = map(int, input().split())\n    L[x].append(y); L[y].append(x)\nfor v in L: v.sort()\ns = int(input())\nviz = [False] * (n + 1); viz[s] = True\nq, o, h = [s], [], 0\nwhile h < len(q):\n    x = q[h]; h += 1; o.append(x)\n    for y in L[x]:\n        if not viz[y]:\n            viz[y] = True; q.append(y)\nprint(*o)\nviz = [False] * (n + 1); o = []\ndef dfs(x):\n    viz[x] = True; o.append(x)\n    for y in L[x]:\n        if not viz[y]: dfs(y)\ndfs(s)\nprint(*o)",
              teste=[{"in": "6 7\n1 2\n1 3\n2 4\n3 4\n4 5\n5 6\n3 6\n1"}, {"in": "5 4\n1 2\n1 3\n2 4\n2 5\n2"}, {"in": "3 0\n2"}]),
         dict(titlu="Componente conexe", nivel="mediu", enunt=GRAF_IN + " Afișează numărul de componente conexe, apoi, pe câte o linie, nodurile fiecărei componente în ordine crescătoare (componentele ordonate după cel mai mic nod).",
-             sol="from collections import deque\nn, m = map(int, input().split())\nL = [[] for _ in range(n + 1)]\nfor _ in range(m):\n    x, y = map(int, input().split())\n    L[x].append(y); L[y].append(x)\nviz = [False] * (n + 1)\ncomp = []\nfor s in range(1, n + 1):\n    if not viz[s]:\n        viz[s] = True; q = deque([s]); c = []\n        while q:\n            x = q.popleft(); c.append(x)\n            for y in L[x]:\n                if not viz[y]:\n                    viz[y] = True; q.append(y)\n        comp.append(sorted(c))\nprint(len(comp))\nfor c in comp:\n    print(*c)",
+             sol="n, m = map(int, input().split())\nL = [[] for _ in range(n + 1)]\nfor _ in range(m):\n    x, y = map(int, input().split())\n    L[x].append(y); L[y].append(x)\nviz = [False] * (n + 1)\ncomp = []\nfor s in range(1, n + 1):\n    if not viz[s]:\n        viz[s] = True; q, h = [s], 0; c = []\n        while h < len(q):\n            x = q[h]; h += 1; c.append(x)\n            for y in L[x]:\n                if not viz[y]:\n                    viz[y] = True; q.append(y)\n        comp.append(sorted(c))\nprint(len(comp))\nfor c in comp:\n    print(*c)",
              teste=[{"in": "7 4\n1 2\n2 3\n4 5\n6 7"}, {"in": "3 0"}, {"in": "4 3\n1 4\n4 2\n2 3"}]),
         dict(titlu="Lanțul minim", nivel="dificil", enunt=GRAF_IN + " Pe ultima linie se dau două noduri a și b. Afișează lungimea (în muchii) a celui mai scurt lanț de la a la b și lanțul (vecinii în ordine crescătoare, deci lanțul găsit de BFS), sau <code>-1</code> dacă nu există.",
-             sol="from collections import deque\nn, m = map(int, input().split())\nL = [[] for _ in range(n + 1)]\nfor _ in range(m):\n    x, y = map(int, input().split())\n    L[x].append(y); L[y].append(x)\nfor v in L: v.sort()\na, b = map(int, input().split())\ntata = [0] * (n + 1); d = [-1] * (n + 1); d[a] = 0\nq = deque([a])\nwhile q:\n    x = q.popleft()\n    for y in L[x]:\n        if d[y] == -1:\n            d[y] = d[x] + 1; tata[y] = x; q.append(y)\nif d[b] == -1:\n    print(-1)\nelse:\n    drum = [b]\n    while drum[-1] != a:\n        drum.append(tata[drum[-1]])\n    print(d[b])\n    print(*drum[::-1])",
+             sol="n, m = map(int, input().split())\nL = [[] for _ in range(n + 1)]\nfor _ in range(m):\n    x, y = map(int, input().split())\n    L[x].append(y); L[y].append(x)\nfor v in L: v.sort()\na, b = map(int, input().split())\ntata = [0] * (n + 1); d = [-1] * (n + 1); d[a] = 0\nq, h = [a], 0\nwhile h < len(q):\n    x = q[h]; h += 1\n    for y in L[x]:\n        if d[y] == -1:\n            d[y] = d[x] + 1; tata[y] = x; q.append(y)\nif d[b] == -1:\n    print(-1)\nelse:\n    drum = [b]\n    while drum[-1] != a:\n        drum.append(tata[drum[-1]])\n    print(d[b])\n    print(*drum[::-1])",
              teste=[{"in": "6 7\n1 2\n1 3\n2 4\n3 4\n4 5\n5 6\n3 6\n1 5"}, {"in": "4 2\n1 2\n3 4\n1 4"}, {"in": "2 1\n1 2\n2 2"}]),
         dict(titlu="Bipartit?", nivel="dificil", enunt=GRAF_IN + " Afișează <code>DA</code> dacă graful este bipartit, altfel <code>NU</code>. (Graful poate avea mai multe componente conexe.)",
-             sol="from collections import deque\nn, m = map(int, input().split())\nL = [[] for _ in range(n + 1)]\nfor _ in range(m):\n    x, y = map(int, input().split())\n    L[x].append(y); L[y].append(x)\nc = [-1] * (n + 1)\nok = True\nfor s in range(1, n + 1):\n    if c[s] == -1:\n        c[s] = 0; q = deque([s])\n        while q and ok:\n            x = q.popleft()\n            for y in L[x]:\n                if c[y] == -1:\n                    c[y] = 1 - c[x]; q.append(y)\n                elif c[y] == c[x]:\n                    ok = False\nprint('DA' if ok else 'NU')",
+             sol="n, m = map(int, input().split())\nL = [[] for _ in range(n + 1)]\nfor _ in range(m):\n    x, y = map(int, input().split())\n    L[x].append(y); L[y].append(x)\nc = [-1] * (n + 1)\nok = True\nfor s in range(1, n + 1):\n    if c[s] == -1:\n        c[s] = 0; q, h = [s], 0\n        while h < len(q) and ok:\n            x = q[h]; h += 1\n            for y in L[x]:\n                if c[y] == -1:\n                    c[y] = 1 - c[x]; q.append(y)\n                elif c[y] == c[x]:\n                    ok = False\nprint('DA' if ok else 'NU')",
              teste=[{"in": "4 4\n1 2\n2 3\n3 4\n4 1"}, {"in": "3 3\n1 2\n2 3\n3 1"}, {"in": "5 2\n1 2\n4 5"}]),
     ],
     quiz=[("Ce structură de date folosește BFS?", ["stivă", "coadă", "heap", "matrice"], 1, "Coada asigură ordinea pe niveluri."),
@@ -118,21 +118,29 @@ LECTII.append(dict(
     programa="Programa cap. 3: algoritmul lui Dijkstra, algoritmul Roy-Floyd, algoritmul Roy-Warshall",
     obiective=["Dijkstra pentru drumuri minime de la o sursă (costuri nenegative)", "Roy-Floyd pentru toate perechile", "Roy-Warshall pentru matricea drumurilor (închiderea tranzitivă)"],
     teorie=f"""
-{C('''import heapq
-def dijkstra(L, s, n):                  # L[x] = [(y, cost), ...]
+{CO('''def dijkstra(n, cost, s):             # cost[x][y] = costul arcului, None dacă nu există
     INF = float("inf")
     d = [INF] * (n + 1); d[s] = 0
-    pq = [(0, s)]
-    while pq:
-        dx, x = heapq.heappop(pq)
-        if dx > d[x]:
-            continue                    # intrare veche, deja îmbunătățită
-        for y, c in L[x]:
-            if d[x] + c < d[y]:
-                d[y] = d[x] + c
-                heapq.heappush(pq, (d[y], y))
-    return d''')}
-<p>Varianta clasică din manuale, fără heap: de n ori se alege nodul nefixat cu distanța minimă, se fixează și se relaxează muchiile lui – O(n²). Cu heap: O(m log n). <strong>Nu funcționează cu costuri negative.</strong></p>
+    fixat = [False] * (n + 1)
+    for _ in range(n):
+        x = -1                              # nodul nefixat cu distanța minimă
+        for i in range(1, n + 1):
+            if not fixat[i] and (x == -1 or d[i] < d[x]):
+                x = i
+        if d[x] == INF:
+            break                           # restul nodurilor sunt inaccesibile
+        fixat[x] = True
+        for y in range(1, n + 1):           # relaxarea arcelor care pleacă din x
+            if cost[x][y] is not None and d[x] + cost[x][y] < d[y]:
+                d[y] = d[x] + cost[x][y]
+    return d
+
+n = 4
+cost = [[None] * (n + 1) for _ in range(n + 1)]
+for x, y, c in [(1, 2, 4), (1, 3, 1), (3, 2, 2), (2, 4, 1), (3, 4, 5)]:
+    cost[x][y] = c
+print(dijkstra(n, cost, 1)[1:])''')}
+<p>Varianta clasică (cea de mai sus, scrisă doar cu elemente permise la examen): de n ori se alege nodul nefixat cu distanța minimă, se fixează și se relaxează arcele lui – O(n²). Cu un heap (de exemplu modulul <code>heapq</code>, care <strong>nu</strong> este permis la examen) se ajunge la O(m log n). <strong>Nu funcționează cu costuri negative.</strong></p>
 {C('''def roy_floyd(d, n):                  # d = matricea costurilor, INF unde nu există muchie, 0 pe diagonală
     for k in range(1, n + 1):           # k – nodul intermediar, OBLIGATORIU bucla exterioară
         for i in range(1, n + 1):
@@ -151,7 +159,7 @@ def roy_warshall(a, n):                 # a = matricea de adiacență (0/1)
     rezolvate=[],
     exercitii=[
         dict(titlu="Dijkstra", nivel="mediu", enunt="Graf <strong>orientat</strong> ponderat: pe prima linie n, m și sursa s, apoi m linii <code>x y c</code> (arc de la x la y cu costul c ≥ 0). Afișează costul minim de la s la fiecare nod 1..n, pe o linie, cu <code>-1</code> pentru nodurile inaccesibile.",
-             sol="import heapq\nn, m, s = map(int, input().split())\nL = [[] for _ in range(n + 1)]\nfor _ in range(m):\n    x, y, c = map(int, input().split())\n    L[x].append((y, c))\nINF = float('inf')\nd = [INF] * (n + 1); d[s] = 0\npq = [(0, s)]\nwhile pq:\n    dx, x = heapq.heappop(pq)\n    if dx > d[x]: continue\n    for y, c in L[x]:\n        if d[x] + c < d[y]:\n            d[y] = d[x] + c; heapq.heappush(pq, (d[y], y))\nprint(*[v if v < INF else -1 for v in d[1:]])",
+             sol="n, m, s = map(int, input().split())\nINF = float('inf')\ncost = [[INF] * (n + 1) for _ in range(n + 1)]\nfor _ in range(m):\n    x, y, c = map(int, input().split())\n    cost[x][y] = min(cost[x][y], c)\nd = [INF] * (n + 1); d[s] = 0\nfix = [False] * (n + 1)\nfor _ in range(n):\n    x = -1\n    for i in range(1, n + 1):\n        if not fix[i] and (x == -1 or d[i] < d[x]):\n            x = i\n    if d[x] == INF:\n        break\n    fix[x] = True\n    for y in range(1, n + 1):\n        if d[x] + cost[x][y] < d[y]:\n            d[y] = d[x] + cost[x][y]\nprint(*[v if v < INF else -1 for v in d[1:]])",
              teste=[{"in": "5 7 1\n1 2 4\n1 3 1\n3 2 2\n2 4 1\n3 4 5\n4 5 3\n5 1 1"}, {"in": "3 1 2\n1 2 5"}, {"in": "4 4 1\n1 2 0\n2 3 0\n3 4 7\n1 4 10"}]),
         dict(titlu="Roy-Floyd", nivel="mediu", enunt="Graf orientat ponderat: pe prima linie n și m, apoi m arce <code>x y c</code>. Afișează matricea drumurilor minime (n linii), cu <code>-</code> acolo unde nu există drum (pe diagonală 0).",
              sol="n, m = map(int, input().split())\nINF = float('inf')\nd = [[0 if i == j else INF for j in range(n + 1)] for i in range(n + 1)]\nfor _ in range(m):\n    x, y, c = map(int, input().split())\n    d[x][y] = min(d[x][y], c)\nfor k in range(1, n + 1):\n    for i in range(1, n + 1):\n        for j in range(1, n + 1):\n            if d[i][k] + d[k][j] < d[i][j]:\n                d[i][j] = d[i][k] + d[k][j]\nfor i in range(1, n + 1):\n    print(*['-' if d[i][j] == INF else d[i][j] for j in range(1, n + 1)])",
@@ -193,9 +201,9 @@ LECTII.append(dict(
         dict(titlu="Kruskal", nivel="mediu", enunt="Pe prima linie n și m, apoi m muchii <code>x y c</code> ale unui graf neorientat conex. Afișează costul arborelui parțial de cost minim.",
              sol="n, m = map(int, input().split())\nE = []\nfor _ in range(m):\n    x, y, c = map(int, input().split())\n    E.append((c, x, y))\nt = list(range(n + 1))\ndef r(x):\n    while t[x] != x:\n        t[x] = t[t[x]]; x = t[x]\n    return x\ncost = 0\nfor c, x, y in sorted(E):\n    a, b = r(x), r(y)\n    if a != b:\n        t[a] = b; cost += c\nprint(cost)",
              teste=[{"in": "6 9\n1 2 7\n1 3 9\n1 6 14\n2 3 10\n2 4 15\n3 4 11\n3 6 2\n4 5 6\n5 6 9"}, {"in": "2 1\n1 2 5"}, {"in": "4 6\n1 2 1\n1 3 1\n1 4 1\n2 3 1\n2 4 1\n3 4 1"}]),
-        dict(titlu="Prim, cu muchiile alese", nivel="dificil", enunt="Aceleași date ca mai sus. Aplică algoritmul lui Prim pornind din nodul 1 și afișează muchiile în ordinea în care sunt adăugate, ca <code>x y c</code> (x – nodul deja în arbore), apoi costul total. La costuri egale, alege muchia cu nodul nou cel mai mic. Folosește heapq cu tupluri (cost, nod_nou, nod_din_arbore).",
-             sol="import heapq\nn, m = map(int, input().split())\nL = [[] for _ in range(n + 1)]\nfor _ in range(m):\n    x, y, c = map(int, input().split())\n    L[x].append((y, c)); L[y].append((x, c))\nin_arb = [False] * (n + 1)\nin_arb[1] = True\npq = [(c, y, 1) for y, c in L[1]]\nheapq.heapify(pq)\ntotal = 0\nwhile pq:\n    c, y, x = heapq.heappop(pq)\n    if in_arb[y]: continue\n    in_arb[y] = True\n    print(x, y, c); total += c\n    for z, cz in L[y]:\n        if not in_arb[z]:\n            heapq.heappush(pq, (cz, z, y))\nprint(total)",
-             teste=[{"in": "6 9\n1 2 7\n1 3 9\n1 6 14\n2 3 10\n2 4 15\n3 4 11\n3 6 2\n4 5 6\n5 6 9"}, {"in": "3 3\n1 2 1\n2 3 1\n1 3 1"}]),
+        dict(titlu="Prim în O(n²)", nivel="dificil", enunt="Aceleași date ca mai sus. Aplică algoritmul lui Prim pornind din nodul 1, fără module: reține pentru fiecare nod din afara arborelui costul celei mai ieftine muchii spre arbore și, la fiecare pas, adaugă nodul cu acest cost minim (la egalitate, nodul cu numărul cel mai mic). Afișează nodurile în ordinea adăugării (începând cu 1), apoi costul total.",
+             sol="n, m = map(int, input().split())\nINF = float('inf')\nc = [[INF] * (n + 1) for _ in range(n + 1)]\nfor _ in range(m):\n    x, y, w = map(int, input().split())\n    c[x][y] = c[y][x] = min(c[x][y], w)\nd = [INF] * (n + 1); d[1] = 0\nin_arb = [False] * (n + 1)\nordine, total = [], 0\nfor _ in range(n):\n    x = -1\n    for i in range(1, n + 1):\n        if not in_arb[i] and (x == -1 or d[i] < d[x]):\n            x = i\n    in_arb[x] = True\n    ordine.append(x); total += d[x]\n    for y in range(1, n + 1):\n        if not in_arb[y] and c[x][y] < d[y]:\n            d[y] = c[x][y]\nprint(*ordine)\nprint(total)",
+             teste=[{"in": "6 9\n1 2 7\n1 3 9\n1 6 14\n2 3 10\n2 4 15\n3 4 11\n3 6 2\n4 5 6\n5 6 9"}, {"in": "3 3\n1 2 1\n2 3 1\n1 3 1"}, {"in": "1 0"}]),
         dict(titlu="Componente cu union-find", nivel="mediu", enunt="Pe prima linie n și q, apoi q operații: <code>U x y</code> (unește mulțimile lui x și y) sau <code>Q x y</code> (afișează <code>DA</code> dacă x și y sunt în aceeași mulțime, altfel <code>NU</code>). La final afișează numărul de mulțimi.",
              sol="n, q = map(int, input().split())\nt = list(range(n + 1))\ndef r(x):\n    while t[x] != x:\n        t[x] = t[t[x]]; x = t[x]\n    return x\nk = n\nfor _ in range(q):\n    op, x, y = input().split()\n    a, b = r(int(x)), r(int(y))\n    if op == 'U':\n        if a != b:\n            t[a] = b; k -= 1\n    else:\n        print('DA' if a == b else 'NU')\nprint(k)",
              teste=[{"in": "5 6\nU 1 2\nQ 1 2\nQ 1 3\nU 3 4\nU 2 4\nQ 1 3"}, {"in": "3 1\nQ 1 1"}]),
@@ -237,11 +245,12 @@ for k in [50, 30, 70, 20, 40, 60, 80, 35]:
     r = insereaza(r, k)
 print(preordine(r)); print(inordine(r)); print(postordine(r))
 
-import heapq
+import heapq                       # doar pentru ilustrare: heapq NU este permis la examen
 h = []
 for x in [5, 3, 8, 1, 9]:
     heapq.heappush(h, x)
 print(h, heapq.heappop(h), h)''')}
+<div class="note warn"><b>La examen:</b> modulul <code>heapq</code> nu este permis (doar builtins, io, math). Heap-ul se scrie de mână, ca în exercițiul „Min-heap scris de mână”.</div>
 """,
     rezolvate=[],
     exercitii=[
@@ -249,11 +258,11 @@ print(h, heapq.heappop(h), h)''')}
              sol="n = int(input())\nt = [0] + list(map(int, input().split()))\nrad = t.index(0, 1)\nfrunze = [i for i in range(1, n + 1) if i not in set(t[1:])]\ndef niv(i):\n    k = 0\n    while t[i]:\n        i = t[i]; k += 1\n    return k\nprint(rad)\nprint(*frunze)\nprint(max(niv(i) for i in range(1, n + 1)))",
              teste=[{"in": "6\n2 0 2 1 1 3"}, {"in": "1\n0"}, {"in": "5\n0 1 2 3 4"}]),
         dict(titlu="Parcurgerile unui ABC", nivel="mediu", enunt="Se citesc chei întregi distincte, pe o linie. Inserează-le, în ordine, într-un arbore binar de căutare inițial vid. Afișează parcurgerile în preordine, inordine și postordine (câte una pe linie) și înălțimea arborelui.",
-             sol="import sys\nsys.setrecursionlimit(10000)\nclass N:\n    def __init__(s, k): s.k = k; s.st = s.dr = None\ndef ins(r, k):\n    if r is None: return N(k)\n    if k < r.k: r.st = ins(r.st, k)\n    else: r.dr = ins(r.dr, k)\n    return r\ndef pre(r): return [] if r is None else [r.k] + pre(r.st) + pre(r.dr)\ndef ino(r): return [] if r is None else ino(r.st) + [r.k] + ino(r.dr)\ndef post(r): return [] if r is None else post(r.st) + post(r.dr) + [r.k]\ndef h(r): return -1 if r is None else 1 + max(h(r.st), h(r.dr))\nr = None\nfor k in map(int, input().split()):\n    r = ins(r, k)\nprint(*pre(r)); print(*ino(r)); print(*post(r)); print(h(r))",
+             sol="class N:\n    def __init__(s, k): s.k = k; s.st = s.dr = None\ndef ins(r, k):\n    if r is None: return N(k)\n    if k < r.k: r.st = ins(r.st, k)\n    else: r.dr = ins(r.dr, k)\n    return r\ndef pre(r): return [] if r is None else [r.k] + pre(r.st) + pre(r.dr)\ndef ino(r): return [] if r is None else ino(r.st) + [r.k] + ino(r.dr)\ndef post(r): return [] if r is None else post(r.st) + post(r.dr) + [r.k]\ndef h(r): return -1 if r is None else 1 + max(h(r.st), h(r.dr))\nr = None\nfor k in map(int, input().split()):\n    r = ins(r, k)\nprint(*pre(r)); print(*ino(r)); print(*post(r)); print(h(r))",
              teste=[{"in": "50 30 70 20 40 60 80 35"}, {"in": "1 2 3 4"}, {"in": "8"}]),
-        dict(titlu="Cele mai mici k valori (heap)", nivel="mediu", enunt="Pe prima linie n și k, pe a doua n numere întregi. Afișează cele mai mici k valori în ordine crescătoare, folosind <code>heapq</code> (heapify + heappop de k ori).",
-             sol="import heapq\nn, k = map(int, input().split())\nv = list(map(int, input().split()))\nheapq.heapify(v)\nprint(*[heapq.heappop(v) for _ in range(k)])",
-             teste=[{"in": "8 3\n5 1 9 3 7 2 8 6"}, {"in": "3 3\n3 2 1"}, {"in": "5 1\n-1 -5 0 4 2"}]),
+        dict(titlu="Este max-heap?", nivel="mediu", enunt="Pe prima linie n, pe a doua n numere întregi (un arbore binar complet memorat în vector, indexare de la 0). Afișează <code>DA</code> dacă vectorul este max-heap (fiecare părinte ≥ fiii lui), altfel <code>NU</code> și prima poziție i (de la 0) a unui fiu mai mare decât părintele.",
+             sol="n = int(input())\nv = list(map(int, input().split()))\nrez = 'DA'\nfor i in range(1, n):\n    if v[i] > v[(i - 1) // 2]:\n        rez = 'NU ' + str(i)\n        break\nprint(rez)",
+             teste=[{"in": "6\n9 8 7 1 3 5"}, {"in": "5\n9 3 8 4 1"}, {"in": "1\n4"}, {"in": "4\n5 5 5 5"}]),
         dict(titlu="Min-heap scris de mână", nivel="dificil", enunt="Implementează un min-heap într-o listă (fără heapq). Pe prima linie n, apoi n comenzi: <code>ins x</code> sau <code>ext</code> (afișează și elimină minimul; <code>gol</code> dacă heap-ul este vid). La final afișează lista internă a heap-ului (sau <code>vid</code>).",
              sol="h = []\ndef ins(x):\n    h.append(x); i = len(h) - 1\n    while i > 0 and h[(i - 1) // 2] > h[i]:\n        p = (i - 1) // 2; h[p], h[i] = h[i], h[p]; i = p\ndef ext():\n    m = h[0]; h[0] = h[-1]; h.pop(); i = 0\n    while True:\n        a, b, c = i, 2 * i + 1, 2 * i + 2\n        if b < len(h) and h[b] < h[a]: a = b\n        if c < len(h) and h[c] < h[a]: a = c\n        if a == i: break\n        h[a], h[i] = h[i], h[a]; i = a\n    return m\nn = int(input())\nfor _ in range(n):\n    c = input().split()\n    if c[0] == 'ins': ins(int(c[1]))\n    else: print(ext() if h else 'gol')\nprint(*h if h else ['vid'])",
              teste=[{"in": "8\nins 5\nins 3\nins 8\nins 1\next\nins 9\nins 2\next"}, {"in": "2\next\nins 4"}]),

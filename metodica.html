@@ -199,6 +199,20 @@ details.sol .body{margin-top:12px; padding-top:12px; border-top:1px dashed var(-
 .exam .ex.task{border-color:var(--navy-3)}
 @media (max-width:640px){ .exam-btn{padding:0 10px; font-size:.78rem} }
 code, pre, textarea, kbd{font-variant-ligatures:none; font-feature-settings:"liga" 0, "calt" 0}
+
+.trace-t table{min-width:0}
+.trace-t td{padding:4px}
+.trace-t input{width:100%; min-width:56px; font:15px var(--mono); padding:7px 8px; border:1.5px solid var(--line); border-radius:8px; background:var(--paper); color:var(--ink); text-align:center}
+.trace-t input.bun{border-color:var(--mint); background:var(--mint-soft)}
+.trace-t input.rau{border-color:#E8A39B; background:var(--red-soft)}
+.pz{list-style:none; counter-reset:pz; margin:12px 0 0; padding:0; display:grid; gap:6px}
+.pz li{counter-increment:pz; display:grid; grid-template-columns:28px minmax(0,1fr) auto; gap:8px; align-items:center; background:var(--code-bg); color:var(--code-ink); border-radius:10px; padding:6px 8px}
+.pz li::before{content:counter(pz); color:rgba(230,237,243,.5); font:700 .8rem var(--sans); text-align:right}
+.pz code{background:none; color:inherit; white-space:pre; overflow-x:auto; font-size:.9rem}
+.pz-b{display:flex; gap:4px}
+.pz-b button{width:34px; height:34px; border-radius:8px; border:0; background:rgba(255,255,255,.14); color:#fff; font-size:1rem; cursor:pointer}
+.pz-b button:disabled{opacity:.3; cursor:default}
+.ex.trace.ok, .ex.parsons.ok{border-color:var(--mint); box-shadow:0 0 0 3px var(--mint-soft)}
 </style>
 </head>
 <body>
@@ -211,7 +225,7 @@ code, pre, textarea, kbd{font-variant-ligatures:none; font-feature-settings:"lig
       <span class="prog" aria-live="polite"><span class="lbl">Exerciții rezolvate</span><span class="track" aria-hidden="true"><i id="progBar"></i></span><span id="progTxt">0/27</span></span>
     </div>
   </div>
-<nav class="site-nav" aria-label="Secțiuni"><div class="wrap"><ul><li><a href="./">Acasă</a></li><li><a href="python">1. Python</a></li><li><a href="culegere">Culegere Python</a></li><li><a href="algoritmi">2. Algoritmi</a></li><li><a href="cpp">3. C++</a></li><li><a href="metodica" aria-current="page">4. Metodică</a></li><li><a href="programa">5. Programa (TIC, BD, IA…)</a></li><li><a href="teste">Teste</a></li><li><a href="simulari">Simulări</a></li></ul></div></nav><script>(function(){var a=document.querySelector('.site-nav a[aria-current]');if(a&&a.parentNode.parentNode.scrollWidth>a.parentNode.parentNode.clientWidth)a.parentNode.parentNode.scrollLeft=a.offsetLeft-16;})();</script>
+<nav class="site-nav" aria-label="Secțiuni"><div class="wrap"><ul><li><a href="./">Acasă</a></li><li><a href="plan">Planul meu</a></li><li><a href="logica">Logică</a></li><li><a href="python">Python</a></li><li><a href="culegere">Culegere</a></li><li><a href="algoritmi">Algoritmi</a></li><li><a href="prezentari">Prezentări</a></li><li><a href="metodica" aria-current="page">Metodică</a></li><li><a href="programa">Programa</a></li><li><a href="cpp">C++</a></li><li><a href="teste">Teste</a></li><li><a href="simulari">Simulări</a></li></ul></div></nav><script>(function(){var a=document.querySelector('.site-nav a[aria-current]');if(a&&a.parentNode.parentNode.scrollWidth>a.parentNode.parentNode.clientWidth){var u=a.parentNode.parentNode;u.scrollLeft=a.getBoundingClientRect().left-u.getBoundingClientRect().left-16;}})();</script>
 </header>
 <main id="continut">
 <section class="hero">
@@ -535,6 +549,7 @@ def __run(code, stdin, files, echo):
 <script>
 var DATE = {};
 var APLICATII = ["m1-e1", "m1-e2", "m2-e1", "m2-e2", "m3-e1", "m3-e2", "m4-e1", "m4-e2", "m5-e1", "m5-e2", "m6-e1", "m6-e2", "m7-e1", "m7-e2", "m8-e1", "m8-e2", "m9-e1", "m9-e2", "m10-e1", "m10-e2", "m11-e1", "m11-e2", "m12-e1", "m12-e2", "m13-e1", "m13-e2", "m14-e1"];
+var EXTRA = {};
 (function(){
   document.documentElement.classList.add('js');
   var BASE = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
@@ -601,7 +616,7 @@ var APLICATII = ["m1-e1", "m1-e2", "m2-e1", "m2-e2", "m3-e1", "m3-e2", "m4-e1", 
 
   // ---------- Exerciții ----------
   var lessons = Array.prototype.slice.call(document.querySelectorAll('.lesson'));
-  var ALL = Object.keys(DATE).concat(APLICATII);
+  var ALL = Object.keys(DATE).concat(APLICATII, Object.keys(EXTRA));
   var totalEx = ALL.length;
   function counts(){
     var n = 0;
@@ -719,6 +734,54 @@ var APLICATII = ["m1-e1", "m1-e2", "m2-e1", "m2-e2", "m3-e1", "m3-e2", "m4-e1", 
     setExam(EXAM);
     setInterval(function(){ if (EXAM) marks.forEach(function(f){ f(); }); }, 1000);
   }
+
+  // ---------- Urmărire pas cu pas și puzzle de cod ----------
+  function normCell(v){ return String(v).trim().replace(/\s+/g, ' ').replace(/^"(.*)"$/, '$1').replace(/^'(.*)'$/, '$1'); }
+  document.querySelectorAll('.ex.trace, .ex.parsons').forEach(function(box){
+    var id = box.getAttribute('data-x'), X = EXTRA[id], res = box.querySelector('.res'), stEl = box.querySelector('.st');
+    st.ans = st.ans || {};
+    function mark(){ box.classList.toggle('ok', !!st.ok[id]); stEl.textContent = st.ok[id] ? '✓ rezolvat' : ''; }
+    function done(ok, msg){ res.hidden = false; res.className = 'res ' + (ok ? 'good' : 'bad'); res.innerHTML = msg; if (ok) { st.ok[id] = true; save(); } mark(); counts(); }
+    if (X.t === 'trace') {
+      var ins = box.querySelectorAll('input[data-i]'), sv = st.ans[id] || {};
+      ins.forEach(function(inp){ var k = inp.dataset.i + ',' + inp.dataset.j; if (sv[k] != null) inp.value = sv[k];
+        inp.addEventListener('input', function(){ sv[k] = inp.value; st.ans[id] = sv; save(); inp.classList.remove('bun', 'rau'); }); });
+      box.querySelector('.x-check').addEventListener('click', function(){
+        var gres = 0, gol = 0, primul = null;
+        ins.forEach(function(inp){ var ok = normCell(inp.value) === X.r[+inp.dataset.i][+inp.dataset.j];
+          if (!inp.value.trim()) gol++;
+          inp.classList.toggle('bun', ok); inp.classList.toggle('rau', !ok && !!inp.value.trim());
+          if (!ok) { gres++; if (primul === null) primul = +inp.dataset.i + 1; } });
+        if (!gres) done(true, '<h4>Perfect! Ai urmărit corect fiecare pas.</h4>');
+        else done(false, '<h4>' + (gres - gol) + ' celule greșite, ' + gol + ' necompletate</h4><p>Prima problemă apare la pasul ' + primul + '. Refă de acolo: scrie pe hârtie ce se execută, linie cu linie, și actualizează câte o singură variabilă odată.</p>');
+      });
+      box.querySelector('.x-show').addEventListener('click', function(){ ins.forEach(function(inp){ inp.value = X.r[+inp.dataset.i][+inp.dataset.j]; inp.classList.remove('rau'); }); });
+    } else {
+      var ol = box.querySelector('.pz'), ord = (st.ans[id] && st.ans[id].length === X.s.length) ? st.ans[id].slice() : X.s.slice();
+      function draw(){
+        ol.innerHTML = '';
+        ord.forEach(function(line, i){
+          var li = document.createElement('li');
+          li.innerHTML = '<code></code><span class="pz-b"><button type="button" aria-label="Mută în sus">↑</button><button type="button" aria-label="Mută în jos">↓</button></span>';
+          li.querySelector('code').textContent = line.replace(/ /g, ' ');
+          var b = li.querySelectorAll('button');
+          b[0].disabled = i === 0; b[1].disabled = i === ord.length - 1;
+          b[0].onclick = function(){ var t = ord[i - 1]; ord[i - 1] = ord[i]; ord[i] = t; st.ans[id] = ord; save(); draw(); ol.children[i - 1].querySelector('button').focus(); };
+          b[1].onclick = function(){ var t = ord[i + 1]; ord[i + 1] = ord[i]; ord[i] = t; st.ans[id] = ord; save(); draw(); ol.children[i + 1].querySelectorAll('button')[1].focus(); };
+          ol.appendChild(li);
+        });
+      }
+      draw();
+      box.querySelector('.x-check').addEventListener('click', function(){
+        var k = 0; while (k < ord.length && ord[k] === X.c[k]) k++;
+        if (k === ord.length) done(true, '<h4>Corect! Programul este în ordinea bună.</h4>');
+        else done(false, '<h4>Primele ' + k + ' linii sunt la locul lor</h4><p>Linia ' + (k + 1) + ' nu este cea potrivită. Întreabă-te: ce trebuie să existe <em>înainte</em> ca linia aceasta să poată rula (citire, inițializare, condiție)?</p>');
+      });
+      box.querySelector('.x-show').addEventListener('click', function(){ ord = X.c.slice(); st.ans[id] = ord; save(); draw(); });
+      box.querySelector('.x-reset').addEventListener('click', function(){ ord = X.s.slice(); st.ans[id] = ord; save(); draw(); res.hidden = true; });
+    }
+    mark();
+  });
 
   // ---------- Teste grilă ----------
   document.querySelectorAll('[data-quiz]').forEach(function(quiz){

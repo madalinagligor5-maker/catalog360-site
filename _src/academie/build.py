@@ -173,7 +173,7 @@ def randeaza_curs(C):
     for nume in sorted(f for f in os.listdir(AICI) if f.startswith(C["prefix"] + "_") and f.endswith(".py")):
         lectii.extend(importlib.import_module(nume[:-3]).LECTII)
     lang_curs = C.get("lang", "python")
-    exercitii_js, aplicatii, sectiuni, nav, banca = {}, [], [], [], []
+    exercitii_js, aplicatii, sectiuni, nav, banca, extra = {}, [], [], [], [], {}
     total_ex = 0
     for idx, L in enumerate(lectii):
         lid = L["id"]
@@ -189,7 +189,7 @@ def randeaza_curs(C):
                 parti.append(randeaza_rezolvata(L, k, R, lang_curs))
         auto = [E for E in L.get("exercitii", []) if E.get("tip", "auto") == "auto"]
         if L.get("exercitii"):
-            if auto:
+            if auto or any(E.get("tip") in ("trace", "parsons") for E in L["exercitii"]):
                 parti.append('<h3 class="sec">Exerciții</h3><p class="hint">La exercițiile de programare scrii codul în editor și apeși '
                              '<b>Verifică</b>: pagina îl rulează pe mai multe teste. Citește datele exact cum cere enunțul și afișează '
                              'doar ce se cere (mesajele din <code>input("...")</code> nu contează).</p>')
@@ -199,6 +199,37 @@ def randeaza_curs(C):
             for k, E in enumerate(L["exercitii"], 1):
                 total_ex += 1
                 eid = f'{lid}-e{k}'
+                if E.get("tip") == "trace":
+                    out, _ = ruleaza(E["trace_cod"], E.get("intrare", ""))
+                    randuri = [l.split() for l in norm(out).split("\n") if l.strip()]
+                    for r in randuri:
+                        if len(r) != len(E["coloane"]):
+                            raise SystemExit(f"{eid}: rândul de urmărire {r} nu are {len(E['coloane'])} valori")
+                    extra[eid] = {"t": "trace", "r": randuri}
+                    cap = "".join(f"<th>{c}</th>" for c in E["coloane"])
+                    rows = "".join("<tr>" + "".join(f'<td><input type="text" inputmode="text" aria-label="{E["coloane"][j]}, pasul {i + 1}" data-i="{i}" data-j="{j}"></td>' for j in range(len(r))) + "</tr>" for i, r in enumerate(randuri))
+                    parti.append(f'<div class="ex trace" id="{eid}" data-x="{eid}"><div class="ex-h"><b>Urmărire {L["nr"]}.{k}</b><span>{esc(E["titlu"])}</span><span class="lvl">{E.get("nivel", "pas cu pas")}</span><span class="st" aria-live="polite"></span></div>'
+                                 f'<div>{E["enunt"]}</div>{bloc_cod(E["cod"], E.get("lang", "python"))}'
+                                 + (f'<p class="io-lbl">Date de intrare</p>{bloc_iesire(E["intrare"], "intrare")}' if E.get("intrare") else "")
+                                 + f'<div class="tbl trace-t"><table><tr>{cap}</tr>{rows}</table></div>'
+                                 f'<div class="ide-bar"><button type="button" class="btn btn-primary x-check">Verifică tabelul</button><button type="button" class="btn btn-link x-show">Arată răspunsul</button></div><div class="res" hidden></div></div>')
+                    continue
+                if E.get("tip") == "parsons":
+                    linii = [l for l in E["linii"].strip("\n").split("\n")]
+                    import random as _r
+                    amest = linii[:]
+                    rr = _r.Random(eid)
+                    while amest == linii:
+                        rr.shuffle(amest)
+                    extra[eid] = {"t": "parsons", "c": linii, "s": amest}
+                    if E.get("verif_intrare") is not None:
+                        out, _ = ruleaza("\n".join(linii), E["verif_intrare"])
+                        if E.get("verif_iesire") is not None and norm(out) != norm(E["verif_iesire"]):
+                            raise SystemExit(f"{eid}: programul ordonat corect afișează {out!r}")
+                    parti.append(f'<div class="ex parsons" id="{eid}" data-x="{eid}"><div class="ex-h"><b>Puzzle {L["nr"]}.{k}</b><span>{esc(E["titlu"])}</span><span class="lvl">{E.get("nivel", "ordonează")}</span><span class="st" aria-live="polite"></span></div>'
+                                 f'<div>{E["enunt"]}</div><ol class="pz" aria-label="Liniile programului, în ordinea curentă"></ol>'
+                                 f'<div class="ide-bar"><button type="button" class="btn btn-primary x-check">Verifică ordinea</button><button type="button" class="btn btn-link x-show">Arată ordinea corectă</button><button type="button" class="btn btn-link x-reset">Amestecă din nou</button></div><div class="res" hidden></div></div>')
+                    continue
                 if E.get("tip", "auto") != "auto":
                     aplicatii.append(eid)
                     parti.append(randeaza_aplicatie(L, k, eid, E, lang_curs))
@@ -279,6 +310,7 @@ def randeaza_curs(C):
         "{{NAV}}": "\n".join(nav), "{{LECTII}}": "\n".join(sectiuni), "{{NR_EX}}": str(total_ex),
         "{{DATE_EX}}": json.dumps(exercitii_js, ensure_ascii=False).replace("</", "<\\/"),
         "{{APLICATII}}": json.dumps(aplicatii),
+        "{{EXTRA}}": json.dumps(extra, ensure_ascii=False).replace("</", "<\\/"),
     }.items():
         pagina = pagina.replace(k, v)
     with open(os.path.join(RADACINA, C["fisier"]), "w", encoding="utf-8") as f:
@@ -296,7 +328,7 @@ def nav_site(activ):
         h += f'<li><a href="{href}"{cur}>{eticheta}</a></li>'
     return h + ("</ul></div></nav><script>(function(){var a=document.querySelector('.site-nav a[aria-current]');"
                 "if(a&&a.parentNode.parentNode.scrollWidth>a.parentNode.parentNode.clientWidth)"
-                "a.parentNode.parentNode.scrollLeft=a.offsetLeft-16;})();</script>")
+                "{var u=a.parentNode.parentNode;u.scrollLeft=a.getBoundingClientRect().left-u.getBoundingClientRect().left-16;}})();</script>")
 
 
 # ---------------------------------------------------------------- programa.html → banca de întrebări
@@ -391,7 +423,7 @@ def randeaza_simulari():
     date = []
     for S in SIMULARI:
         total = 0
-        sim = {"id": S["id"], "titlu": S["titlu"], "tema": S["tema"], "subiecte": []}
+        sim = {"id": S["id"], "titlu": S["titlu"], "tema": S["tema"], "intro": S.get("intro", ""), "subiecte": []}
         for sub in S["subiecte"]:
             s_pct = sum(it["p"] for it in sub["itemi"])
             if s_pct != sub["punctaj"]:
@@ -433,6 +465,8 @@ def randeaza_simulari():
                     if it.get("intrare"):
                         model += '<p class="io-lbl">Date de test</p>' + bloc_iesire(it["intrare"], "intrare")
                     model += '<p class="io-lbl">Rezultatul rulării</p>' + bloc_iesire(out)
+                    if it.get("asteptat") is not None and norm(out) != norm(it["asteptat"]):
+                        raise SystemExit(f'{S["id"]} item {k}: programul-model afișează {out!r}, se aștepta {it["asteptat"]!r}')
                 if it.get("sql"):
                     script, qs = it["sql"]
                     for q, r in zip(qs, ruleaza_sql(script, qs)):
@@ -442,7 +476,7 @@ def randeaza_simulari():
                 if it.get("nota"):
                     model += f'<div class="note">{it["nota"]}</div>'
                 itemi.append({"t": "d", "e": it["enunt"] + cod_html, "p": it["p"], "b": it["barem"], "m": model})
-            sim["subiecte"].append({"titlu": sub["titlu"], "p": sub["punctaj"], "itemi": itemi})
+            sim["subiecte"].append({"titlu": sub["titlu"], "p": sub["punctaj"], "intro": sub.get("intro", ""), "itemi": itemi})
         if total != 90:
             raise SystemExit(f'{S["id"]}: total {total}, nu 90')
         date.append(sim)
@@ -458,6 +492,26 @@ def randeaza_simulari():
     print(f"simulari.html: {len(date)} simulări verificate")
 
 
+def randeaza_plan():
+    from plan import construieste
+    with open(os.path.join(AICI, "sablon.html"), encoding="utf-8") as f:
+        css = re.search(r"<style>.*?</style>", f.read(), re.S).group(0)
+    with open(os.path.join(AICI, "sablon_plan.html"), encoding="utf-8") as f:
+        t = f.read()
+    date = construieste()
+    for w in date["sapt"]:
+        for x in w["s"]:
+            pag = x["u"].split("#")[0]
+            if pag and not os.path.exists(os.path.join(RADACINA, pag + ".html")):
+                raise SystemExit(f"plan: pagina {pag}.html nu există")
+    t = (t.replace("{{CSS}}", css).replace("{{NAV_SITE}}", nav_site("plan.html"))
+          .replace("{{PLAN}}", json.dumps(date, ensure_ascii=False)))
+    with open(os.path.join(RADACINA, "plan.html"), "w", encoding="utf-8") as f:
+        f.write(t)
+    print(f"plan.html: {len(date['sapt'])} săptămâni")
+
+
 if __name__ == "__main__":
     main()
     randeaza_simulari()
+    randeaza_plan()

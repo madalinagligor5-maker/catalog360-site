@@ -9,7 +9,7 @@ def lista(n, a, b):
     return " ".join(str(R.randint(a, b)) for _ in range(n))
 
 
-SFAT = """<div class="note"><b>Cum lucrezi cu culegerea:</b> întâi scrii pe hârtie, apoi copiezi în editor. Pornește <b>Modul examen</b> (sus, în antet): soluțiile dispar, testele devin ascunse și se cronometrează fiecare problemă. Testele includ cazuri limită și, la unele probleme, date mari – o soluție corectă, dar prea lentă, depășește timpul.</div>"""
+SFAT = """<div class="note"><b>Cum lucrezi cu culegerea:</b> întâi scrii pe hârtie, apoi copiezi în editor. Pornește <b>Modul examen</b> (sus, în antet): soluțiile dispar, testele devin ascunse și se cronometrează fiecare problemă. Testele includ cazuri limită și, la unele probleme, date mari – o soluție corectă, dar prea lentă, depășește timpul. <b>Regula examenului:</b> doar modulele <code>builtins</code>, <code>io</code> și <code>math</code> – toate soluțiile-model respectă această regulă.</div>"""
 
 # ---------------------------------------------------------------- 1. Numere și cifre
 LECTII.append(dict(

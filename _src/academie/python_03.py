@@ -7,7 +7,7 @@ LECTII.append(dict(
     id="l13", nr="13", scurt="Algoritmi pentru proba practică", titlu="Algoritmi clasici pentru proba practică",
     programa="Programa capitolul 3 (*): serii de valori, prelucrări numerice, generare sistematică, sortări, căutare binară, interclasare",
     obiective=["ciurul lui Eratostene și exponențierea rapidă", "metoda bulelor și sortarea prin numărare", "căutarea binară iterativă și varianta „prima poziție ≥ x”",
-               "generarea cu itertools și fără", "alegerea algoritmului în funcție de dimensiunea datelor"],
+               "generarea sistematică (backtracking; itertools doar pentru verificare)", "alegerea algoritmului în funcție de dimensiunea datelor"],
     teorie=f"""
 <h3>Cât de mari pot fi datele?</h3>
 {T(["n până la aproximativ", "Complexitate acceptabilă în Python (câteva secunde)", "Exemple"],
@@ -48,8 +48,9 @@ def prima_poz(v, x):                # prima poziție cu v[i] >= x (v sortat)
 print(ciur(30))
 w = [5, 1, 4, 2]; bule(w); print(w)
 print(prima_poz([1, 3, 3, 7, 9], 3), prima_poz([1, 3, 3, 7, 9], 8), prima_poz([1, 3], 10))''')}
-<p>În biblioteca standard: <code>bisect.bisect_left(v, x)</code> face exact ce face <code>prima_poz</code>. La examen poți fi rugat să implementezi algoritmul, deci învață-l și „de mână”.</p>
+<p>În biblioteca standard, <code>bisect.bisect_left(v, x)</code> face exact ce face <code>prima_poz</code>, dar <code>bisect</code> <strong>nu</strong> este permis la examen – învață varianta scrisă de mână.</p>
 <h3>Generare sistematică</h3>
+<div class="note warn"><b>La examen</b> modulul <code>itertools</code> nu este permis: generarea se scrie cu backtracking (vezi exercițiul de mai jos și cursul de Algoritmi, lecția 4). Exemplul următor e doar pentru verificarea rezultatelor acasă.</div>
 {CO('''from itertools import product, permutations, combinations
 print(list(product([0, 1], repeat=2)))       # produs cartezian
 print(list(permutations("abc", 2))[:4])      # aranjamente
@@ -71,7 +72,7 @@ print(list(combinations(range(1, 5), 2)))    # combinări''')}
              sol="def prima(v, x):\n    st, dr = 0, len(v)\n    while st < dr:\n        m = (st + dr) // 2\n        if v[m] < x:\n            st = m + 1\n        else:\n            dr = m\n    return st\n\nv = list(map(int, input().split()))\nfor x in map(int, input().split()):\n    print(prima(v, x + 1) - prima(v, x))",
              teste=[{"in": "1 3 3 3 7 9 9\n3 9 4 0 10 1"}, {"in": "5\n5 6"}]),
         dict(titlu="Generarea șirurilor binare", nivel="mediu", enunt="Se citește n (1 ≤ n ≤ 10). Afișează în ordine lexicografică toate șirurile de n biți care <strong>nu</strong> conțin doi de 1 alăturați, câte unul pe linie.",
-             sol="from itertools import product\nn = int(input())\nfor t in product('01', repeat=n):\n    s = ''.join(t)\n    if '11' not in s:\n        print(s)",
+             sol="n = int(input())\nx = []\ndef bt():\n    if len(x) == n:\n        print(''.join(x)); return\n    for c in '01':\n        if not (c == '1' and x and x[-1] == '1'):\n            x.append(c); bt(); x.pop()\nbt()",
              teste=[{"in": "3"}, {"in": "1"}, {"in": "5"}]),
         dict(titlu="Interclasare fără duplicate", nivel="mediu", enunt="Se dau două liste sortate crescător (posibil cu valori repetate), pe două linii. Afișează valorile care apar în <strong>ambele</strong> liste, o singură dată fiecare, crescător, folosind un algoritm de tip interclasare (doi indici); dacă nu există, afișează <code>-</code>.",
              sol="a = list(map(int, input().split()))\nb = list(map(int, input().split()))\ni = j = 0\nrez = []\nwhile i < len(a) and j < len(b):\n    if a[i] < b[j]:\n        i += 1\n    elif a[i] > b[j]:\n        j += 1\n    else:\n        if not rez or rez[-1] != a[i]:\n            rez.append(a[i])\n        i += 1\n        j += 1\nprint(*rez if rez else ['-'])",

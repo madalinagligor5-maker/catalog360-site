@@ -100,7 +100,7 @@ print(merge_sort([38, 27, 43, 3, 9, 82, 10]), quick_sort([5, 1, 5, 0]))''')}
              sol="def ms(v):\n    if len(v) <= 1:\n        return v\n    m = len(v) // 2\n    a, b = ms(v[:m]), ms(v[m:])\n    i = j = 0\n    c = []\n    while i < len(a) and j < len(b):\n        if a[i] <= b[j]:\n            c.append(a[i]); i += 1\n        else:\n            c.append(b[j]); j += 1\n    return c + a[i:] + b[j:]\n\nprint(*ms(list(map(int, input().split()))))",
              teste=[{"in": "38 27 43 3 9 82 10"}, {"in": "1"}, {"in": "5 -1 5 0 -1"}]),
         dict(titlu="Numărul de inversiuni", nivel="dificil", enunt="O inversiune este o pereche de poziții i &lt; j cu v[i] &gt; v[j]. Pe prima linie n (n ≤ 100 000), pe a doua n numere. Afișează numărul de inversiuni. Indiciu: numără-le în timpul interclasării – când iei un element din jumătatea dreaptă, el formează inversiuni cu toate elementele rămase în stânga.",
-             sol="import sys\nsys.setrecursionlimit(10000)\ndef ms(v):\n    if len(v) <= 1:\n        return v, 0\n    m = len(v) // 2\n    a, x = ms(v[:m])\n    b, y = ms(v[m:])\n    i = j = 0\n    c = []\n    inv = x + y\n    while i < len(a) and j < len(b):\n        if a[i] <= b[j]:\n            c.append(a[i]); i += 1\n        else:\n            c.append(b[j]); j += 1\n            inv += len(a) - i\n    return c + a[i:] + b[j:], inv\n\nn = int(input())\nprint(ms(list(map(int, input().split())))[1])",
+             sol="def ms(v):\n    if len(v) <= 1:\n        return v, 0\n    m = len(v) // 2\n    a, x = ms(v[:m])\n    b, y = ms(v[m:])\n    i = j = 0\n    c = []\n    inv = x + y\n    while i < len(a) and j < len(b):\n        if a[i] <= b[j]:\n            c.append(a[i]); i += 1\n        else:\n            c.append(b[j]); j += 1\n            inv += len(a) - i\n    return c + a[i:] + b[j:], inv\n\nn = int(input())\nprint(ms(list(map(int, input().split())))[1])",
              teste=[{"in": "5\n2 4 1 3 5"}, {"in": "3\n1 2 3"}, {"in": "4\n4 3 2 1"}, {"in": "6\n1 1 1 0 0 0"}]),
         dict(titlu="Căutare binară recursivă", nivel="ușor", enunt="Pe prima linie o listă sortată crescător de numere distincte, pe a doua mai multe valori x. Pentru fiecare x afișează poziția lui (de la 0) sau -1, folosind o funcție <strong>recursivă</strong>.",
              sol="def cauta(v, x, st, dr):\n    if st > dr:\n        return -1\n    m = (st + dr) // 2\n    if v[m] == x:\n        return m\n    return cauta(v, x, m + 1, dr) if v[m] < x else cauta(v, x, st, m - 1)\n\nv = list(map(int, input().split()))\nprint(*[cauta(v, x, 0, len(v) - 1) for x in map(int, input().split())])",
@@ -227,11 +227,13 @@ LECTII.append(dict(
    ["Triunghi de numere", "S[i][j] = suma maximă de la (i, j) în jos", "S[i][j] = T[i][j] + max(S[i+1][j], S[i+1][j+1])"],
    ["Cel mai lung subșir comun", "C[i][j] pentru prefixele a[:i], b[:j]", "C[i−1][j−1] + 1 dacă a[i−1] = b[j−1], altfel max(C[i−1][j], C[i][j−1])"],
    ["Drumuri în grilă (doar dreapta/jos)", "D[i][j] = numărul de drumuri până la (i, j)", "D[i][j] = D[i−1][j] + D[i][j−1]"])}
-{CO('''from functools import lru_cache
-@lru_cache(maxsize=None)          # memoizare: varianta „de sus în jos”
+{CO('''memo = {0: 0, 1: 1}              # memoizare „de mână”: permisă la examen
 def fib(n):
-    return n if n < 2 else fib(n - 1) + fib(n - 2)
+    if n not in memo:
+        memo[n] = fib(n - 1) + fib(n - 2)
+    return memo[n]
 print(fib(80))''')}
+<p>Același efect îl are decoratorul <code>@functools.lru_cache</code>, dar modulul <code>functools</code> nu este permis la examen – folosește un dicționar.</p>
 """,
     rezolvate=[dict(titlu="Subșir crescător maximal cu reconstituire", cod='v = [5, 2, 8, 6, 3, 6, 9, 7]\nn = len(v)\nL, prec = [1] * n, [-1] * n\nfor i in range(n):\n    for j in range(i):\n        if v[j] < v[i] and L[j] + 1 > L[i]:\n            L[i], prec[i] = L[j] + 1, j\ni = L.index(max(L))\nsir = []\nwhile i != -1:\n    sir.append(v[i]); i = prec[i]\nprint(max(L), sir[::-1])',
                     explicatie="Vectorul <code>prec</code> memorează de unde am venit, ca să putem reconstitui subșirul de la final spre început.")],
@@ -255,7 +257,7 @@ print(fib(80))''')}
     quiz=[("Programarea dinamică se aplică atunci când subproblemele sunt:", ["independente", "suprapuse", "sortate", "de dimensiune egală"], 1, "Rezultatele lor se reutilizează."),
           ("La rucsacul 0/1 cu un singur vector d[c], capacitatea c se parcurge:", ["crescător", "descrescător", "în orice ordine", "doar pentru c par"], 1, "Altfel un obiect ar putea fi folosit de mai multe ori."),
           ("Ce valoare are C[i][j] pentru cel mai lung subșir comun dacă a[i−1] = b[j−1]?", ["C[i−1][j]", "C[i−1][j−1] + 1", "max(C[i−1][j], C[i][j−1])", "0"], 1, "Litera comună prelungește subșirul comun al prefixelor."),
-          ("Ce face decoratorul <code>@lru_cache</code>?", ["sortează", "memorează rezultatele apelurilor", "limitează recursivitatea", "paralelizează"], 1, "Memoizare: un apel cu aceiași parametri se calculează o singură dată.")],
+          ("Ce face un dicționar <code>memo</code> într-o funcție recursivă?", ["sortează", "memorează rezultatele apelurilor deja calculate", "limitează recursivitatea", "paralelizează"], 1, "Memoizare: un apel cu aceiași parametri se calculează o singură dată.")],
 ))
 
 LECTII.append(dict(
@@ -265,7 +267,7 @@ LECTII.append(dict(
     teorie=f"""
 {T(["Structură", "Principiu", "În Python", "Aplicații"],
    ["Stivă", "LIFO", "<code>list</code>: <code>append</code>, <code>pop()</code>, vârful <code>s[-1]</code>", "paranteze, anularea operațiilor (undo), recursivitate, evaluarea expresiilor"],
-   ["Coadă", "FIFO", "<code>collections.deque</code>: <code>append</code>, <code>popleft()</code>", "simulări de așteptare, parcurgerea în lățime (BFS)"],
+   ["Coadă", "FIFO", "listă + indicele primului element: <code>q.append(x)</code>, <code>x = q[h]; h += 1</code> (la examen nu se poate folosi <code>collections.deque</code>)", "simulări de așteptare, parcurgerea în lățime (BFS)"],
    ["Listă simplu înlănțuită", "nod = informație + legătură spre următorul", "clasă proprie <code>Nod</code>", "inserări/ștergeri O(1) după un nod cunoscut"])}
 {CO('''class Nod:
     def __init__(self, info, urm=None):
@@ -307,7 +309,7 @@ print(L)''')}
 <h3>Forma postfixată (poloneză inversă)</h3>
 <p>Expresia <code>(3 + 4) * 2</code> se scrie postfixat <code>3 4 + 2 *</code>. Evaluarea cu o stivă: numerele se pun pe stivă; la un operator se scot doi operanzi (întâi cel din dreapta), se calculează și se pune rezultatul.</p>
 """,
-    rezolvate=[dict(titlu="Simularea unei cozi la casă", cod='from collections import deque\ncoada = deque(["Ana", "Dan", "Ioana"])\ncoada.append("Radu")\nwhile coada:\n    print("servit:", coada.popleft())')],
+    rezolvate=[dict(titlu="Simularea unei cozi la casă", cod='coada = ["Ana", "Dan", "Ioana"]\ncoada.append("Radu")\nh = 0                       # indicele primului client neservit\nwhile h < len(coada):\n    print("servit:", coada[h])\n    h += 1')],
     exercitii=[
         dict(titlu="Paranteze corecte", nivel="mediu", enunt="Se citesc mai multe linii (prima: n, apoi n expresii) formate din parantezele <code>()[]{}</code>. Pentru fiecare afișează <code>DA</code> dacă parantezele sunt închise corect și în ordinea corectă, altfel <code>NU</code>.",
              sol="n = int(input())\npereche = {')': '(', ']': '[', '}': '{'}\nfor _ in range(n):\n    s = input().strip()\n    st = []\n    ok = True\n    for c in s:\n        if c in '([{':\n            st.append(c)\n        elif not st or st.pop() != pereche[c]:\n            ok = False; break\n    print('DA' if ok and not st else 'NU')",
@@ -315,8 +317,8 @@ print(L)''')}
         dict(titlu="Evaluarea formei postfixate", nivel="mediu", enunt="Se citește o expresie postfixată cu numere întregi și operatorii <code>+ - *</code>, separate prin spații. Afișează valoarea ei.",
              sol="st = []\nfor t in input().split():\n    if t in '+-*':\n        b = st.pop(); a = st.pop()\n        st.append(a + b if t == '+' else a - b if t == '-' else a * b)\n    else:\n        st.append(int(t))\nprint(st[0])",
              teste=[{"in": "3 4 + 2 *"}, {"in": "5 1 2 + 4 * + 3 -"}, {"in": "10 3 -"}, {"in": "7"}]),
-        dict(titlu="Josephus cu o coadă", nivel="mediu", enunt="n copii (numerotați 1..n) stau în cerc. Se numără din k în k și copilul la care se ajunge iese din joc; numărătoarea continuă cu următorul. Se citesc n și k. Afișează ordinea ieșirii din joc. Folosește o coadă (deque) ca listă circulară.",
-             sol="from collections import deque\nn, k = map(int, input().split())\nq = deque(range(1, n + 1))\nrez = []\nwhile q:\n    q.rotate(-(k - 1))\n    rez.append(q.popleft())\nprint(*rez)",
+        dict(titlu="Josephus", nivel="mediu", enunt="n copii (numerotați 1..n) stau în cerc. Se numără din k în k și copilul la care se ajunge iese din joc; numărătoarea continuă cu următorul. Se citesc n și k. Afișează ordinea ieșirii din joc. Folosește o listă și un indice care „se întoarce” la început cu operatorul %.",
+             sol="n, k = map(int, input().split())\nv = list(range(1, n + 1))\ni = 0\nrez = []\nwhile v:\n    i = (i + k - 1) % len(v)\n    rez.append(v.pop(i))\nprint(*rez)",
              teste=[{"in": "7 3"}, {"in": "1 5"}, {"in": "5 1"}, {"in": "6 2"}]),
         dict(titlu="Listă înlănțuită", nivel="dificil", enunt="Completează clasa <code>Lista</code> (simplu înlănțuită) cu metodele <code>adauga_final</code>, <code>inverseaza</code> (inversează legăturile, fără liste Python auxiliare) și <code>__str__</code> (elementele separate prin spațiu sau <code>vida</code>). Programul citește numere, le adaugă la final, afișează lista, o inversează și o afișează din nou.",
              start='class Nod:\n    def __init__(self, info, urm=None):\n        self.info = info\n        self.urm = urm\n\nclass Lista:\n    def __init__(self):\n        self.prim = None\n    # completează metodele\n\nL = Lista()\nfor x in map(int, input().split()):\n    L.adauga_final(x)\nprint(L)\nL.inverseaza()\nprint(L)\n',
@@ -325,6 +327,6 @@ print(L)''')}
     ],
     quiz=[("Ce structură folosește parcurgerea în lățime (BFS)?", ["stiva", "coada", "heap-ul", "dicționarul"], 1, "FIFO: nodurile se vizitează în ordinea descoperirii."),
           ("Cum se scrie postfixat <code>2 * (3 + 4)</code>?", ["2 3 4 + *", "2 3 * 4 +", "* 2 + 3 4", "2 3 4 * +"], 0, "Operanzii păstrează ordinea; operatorul vine după operanzii lui."),
-          ("De ce <code>list.pop(0)</code> este lent pentru o coadă mare?", ["nu este lent", "mută toate celelalte elemente: O(n)", "sortează lista", "creează o copie"], 1, "deque.popleft() este O(1)."),
+          ("De ce <code>list.pop(0)</code> este lent pentru o coadă mare?", ["nu este lent", "mută toate celelalte elemente: O(n)", "sortează lista", "creează o copie"], 1, "De aceea folosim un indice h pentru „capul” cozii: x = q[h]; h += 1 este O(1)."),
           ("Într-o listă circulară simplu înlănțuită, ultimul nod indică spre:", ["None", "primul nod", "el însuși", "nodul din mijloc"], 1, "De aceea nu există legătură nulă.")],
 ))

@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atelier de logică algoritmică – titularizare Informatică | Catalog360.ro</title>
+<meta name="description" content="Atelier pentru gândirea algoritmică: urmărirea pas cu pas, tiparele de algoritmi (numărare, maxim, căutare, cifre, frecvențe, secvențe, doi indici), subprogramul și fișierul ca la Subiectul II din modelul oficial 2027.">
+<link rel="canonical" href="https://catalog360.ro/logica">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0F2D44">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:site_name" content="Catalog360.ro">
+<meta property="og:title" content="Atelier de logică algoritmică – titularizare Informatică | Catalog360.ro">
+<meta property="og:url" content="https://catalog360.ro/logica">
+<link rel="icon" href="assets/logo-catalog360.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --navy:#0F2D44; --navy-3:#24506F; --paper:#FAF8F5; --paper-2:#F3EFE8; --white:#FFFFFF;
+  --ink:#0F2D44; --muted:#51667A; --line:#E4DED4;
+  --mint:#22C55E; --mint-ink:#15803D; --mint-soft:#E7F7EC;
+  --orange-ink:#9A5B00; --orange-soft:#FEF3DC; --red-ink:#B42318; --red-soft:#FDECEA;
+  --code-bg:#0E2233; --code-ink:#E6EDF3;
+  --serif:"Playfair Display", Georgia, serif;
+  --sans:"Manrope", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  --r-sm:10px; --r:16px; --r-lg:24px; --wrap:1240px; --gutter:clamp(16px, 4vw, 40px);
+  color-scheme: light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-padding-top:130px}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mint); outline-offset:3px; border-radius:6px}
+.wrap{max-width:var(--wrap); margin-inline:auto; padding-inline:var(--gutter)}
+.skip{position:absolute; left:-999px; top:8px; background:var(--navy); color:#fff; padding:10px 16px; border-radius:8px; z-index:100}
+.skip:focus{left:16px}
+h1,h2,h3,h4{font-family:var(--serif); font-weight:600; line-height:1.15; letter-spacing:-.01em; margin:0; text-wrap:balance}
+h1{font-size:clamp(2.2rem, 5vw, 3.6rem)}
+h2{font-size:clamp(1.6rem, 3vw, 2.2rem)}
+h3{font-size:1.25rem; margin:28px 0 10px}
+h4{font-family:var(--sans); font-size:1rem; font-weight:800; margin:18px 0 6px}
+p{margin:0 0 12px} ul,ol{margin:0 0 12px; padding-left:1.3em} li{margin-bottom:4px} li::marker{color:var(--mint-ink)}
+.eyebrow{font-size:.78rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--mint-ink); margin:0}
+.lede{font-size:clamp(1.02rem, 1.5vw, 1.15rem); color:var(--muted); max-width:70ch}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:0 18px; border-radius:999px; font:700 .94rem var(--sans); text-decoration:none; border:2px solid transparent; cursor:pointer; transition:background-color .2s, color .2s}
+.btn-primary{background:var(--mint); color:var(--navy)}
+.btn-primary:hover{background:#2FD46B}
+.btn-ghost{border-color:var(--navy); color:var(--navy); background:transparent}
+.btn-ghost:hover{background:var(--navy); color:#fff}
+.btn-link{background:none; color:var(--navy-3); padding:0 10px; text-decoration:underline; text-underline-offset:3px}
+.btn:disabled{opacity:.6; cursor:wait}
+
+.site-header{position:sticky; top:0; z-index:50; background:rgba(250,248,245,.94); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--line)}
+.nav{display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:70px}
+.brand-mark{display:block; width:180px; height:36px; overflow:hidden}
+.brand-mark img{width:180px; max-width:none; height:auto; transform:translateY(-12px)}
+.nav-right{display:flex; align-items:center; gap:14px; font-size:.9rem; font-weight:700}
+.nav-right a{text-decoration:none}
+.prog{display:flex; align-items:center; gap:8px; color:var(--muted)}
+.prog .track{width:110px; height:8px; border-radius:4px; background:var(--paper-2); border:1px solid var(--line); overflow:hidden}
+.prog .track i{display:block; height:100%; width:0; background:var(--mint); transition:width .3s}
+.show-s{display:none}
+@media (max-width:640px){ .hide-s{display:none} .show-s{display:inline} .prog .track, .prog .lbl{display:none} .brand-mark{width:150px; height:30px} .brand-mark img{width:150px; transform:translateY(-10px)} }
+
+.hero{padding-block:clamp(32px, 5vw, 64px) 28px}
+.hero-copy{display:grid; gap:16px}
+.hero-copy > *{max-width:900px}
+.hero h1 em{font-style:italic; color:var(--mint-ink)}
+.stats{display:flex; flex-wrap:wrap; gap:10px; margin-top:4px}
+.stats span{background:var(--white); border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:.88rem; font-weight:700}
+.stats b{color:var(--mint-ink)}
+
+.layout{display:grid; grid-template-columns:270px minmax(0,1fr); gap:clamp(20px, 3vw, 40px); align-items:start; padding-bottom:72px}
+.toc{position:sticky; top:128px; max-height:calc(100vh - 142px); overflow:auto; background:var(--white); border:1px solid var(--line); border-radius:var(--r); padding:14px 10px; font-size:.9rem}
+.toc h2{font-family:var(--sans); font-size:.72rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:4px 10px 8px}
+.toc ol{list-style:none; margin:0; padding:0; display:grid; gap:2px}
+.toc li{margin:0}
+.toc a{display:grid; grid-template-columns:28px 1fr auto; gap:6px; align-items:start; padding:7px 10px; border-radius:8px; text-decoration:none; font-weight:600; line-height:1.35}
+.toc a:hover{background:var(--paper-2)}
+.toc a.on{background:var(--navy); color:#fff}
+.toc a.on .n{color:var(--mint)}
+.toc .n{font-weight:800; color:var(--mint-ink); font-variant-numeric:tabular-nums}
+.toc .cnt{font-size:.74rem; font-weight:800; color:var(--muted); padding-top:2px}
+.toc a.on .cnt{color:rgba(255,255,255,.7)}
+.toc a.done .cnt::after{content:" ✓"; color:var(--mint-ink)}
+.toc a.on.done .cnt::after{color:var(--mint)}
+@media (max-width:1000px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .toc{position:static; max-height:none}
+  .toc ol{grid-template-columns:repeat(auto-fill, minmax(min(220px,100%),1fr))}
+}
+
+.lesson{background:var(--white); border:1px solid var(--line); border-radius:var(--r-lg); padding:clamp(18px, 3.5vw, 40px)}
+.js .lesson:not(.show){display:none}
+.les-head{display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:start; padding-bottom:18px; margin-bottom:18px; border-bottom:1px solid var(--line)}
+.les-nr{width:54px; height:54px; border-radius:16px; background:var(--navy); color:#fff; display:grid; place-items:center; font:600 1.5rem var(--serif)}
+.les-prog{font-size:.86rem; color:var(--muted); margin:6px 0 0}
+.obj{background:var(--mint-soft); border-radius:var(--r-sm); padding:14px 18px; margin-bottom:8px}
+.obj h3{margin:0 0 6px; font-size:1.05rem}
+.obj ul{margin:0}
+h3.sec{font-size:1.45rem; margin-top:40px; padding-top:20px; border-top:1px solid var(--line)}
+.hint{font-size:.93rem; color:var(--muted)}
+.note{background:var(--mint-soft); border-radius:var(--r-sm); padding:12px 16px; margin:12px 0; font-size:.95rem}
+.note.warn{background:var(--orange-soft)}
+.tbl{overflow-x:auto; margin:10px 0 16px; border:1px solid var(--line); border-radius:var(--r-sm)}
+table{width:100%; border-collapse:collapse; font-size:.92rem; min-width:520px}
+th,td{text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+th{background:var(--paper-2); font-weight:800; font-size:.84rem}
+tr:last-child td{border-bottom:0}
+td code{white-space:nowrap}
+p code, li code, legend code{overflow-wrap:anywhere}
+code{font-family:var(--mono); font-size:.86em; background:var(--paper-2); padding:1px 6px; border-radius:5px}
+pre{position:relative; background:var(--code-bg); color:var(--code-ink); border-radius:12px; padding:14px 16px; overflow-x:auto; font-size:.86rem; line-height:1.55; margin:8px 0 12px}
+pre code{background:none; padding:0; color:inherit; font-size:inherit; white-space:pre}
+pre[data-lang]::before{content:attr(data-lang); position:absolute; top:7px; right:12px; font:800 .66rem var(--sans); letter-spacing:.1em; text-transform:uppercase; color:rgba(230,237,243,.5)}
+pre.out{background:var(--paper-2); color:var(--ink); border:1px dashed #CFC6B8}
+pre.out::before{color:var(--muted)}
+.io-lbl{font-size:.8rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); margin:10px 0 2px}
+.io-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(220px,100%),1fr)); gap:0 14px}
+.io-grid .io-lbl{margin-top:2px}
+.io-grid pre::before{display:none}
+
+.ex{border:1px solid var(--line); border-radius:var(--r); padding:16px 18px; margin:14px 0; background:#FFFEFC}
+.ex-h{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:8px}
+.ex-h b{font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--mint-ink)}
+.ex-h span{font-weight:700}
+.ex-h .lvl{font-size:.7rem; font-weight:800; padding:2px 8px; border-radius:999px; background:var(--paper-2); color:var(--muted)}
+.ex-h .st{margin-left:auto; font-size:.8rem; font-weight:800; color:var(--mint-ink)}
+.ex.ok{border-color:var(--mint); box-shadow:0 0 0 3px var(--mint-soft)}
+.ide{margin-top:12px}
+.ide textarea{display:block; width:100%; min-height:190px; resize:vertical; font:15px/1.55 var(--mono); tab-size:4; color:var(--code-ink); background:var(--code-bg); border:0; border-radius:12px; padding:14px 16px; white-space:pre; overflow:auto}
+.ide textarea:focus{outline:3px solid var(--mint); outline-offset:2px}
+.ide-bar{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; align-items:center}
+.stdin{margin-top:10px}
+.stdin summary{cursor:pointer; font-size:.88rem; font-weight:700; color:var(--navy-3)}
+.stdin textarea{display:block; width:100%; min-height:70px; margin-top:6px; font:14px/1.5 var(--mono); border:1.5px solid var(--line); border-radius:10px; padding:10px 12px; background:var(--paper); color:var(--ink); resize:vertical}
+.res{margin-top:12px; border-radius:12px; padding:12px 14px; font-size:.92rem; background:var(--paper-2)}
+.res.good{background:var(--mint-soft)}
+.res.bad{background:var(--red-soft)}
+.res h4{margin:0 0 6px}
+.res pre{margin:6px 0}
+.res .tests{display:flex; flex-wrap:wrap; gap:6px; margin:6px 0}
+.res .tests span{font-size:.78rem; font-weight:800; padding:3px 9px; border-radius:999px; background:var(--white)}
+.res .tests .p{color:var(--mint-ink)} .res .tests .f{color:var(--red-ink)}
+.cmp{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(200px,100%),1fr)); gap:10px}
+
+.quiz{background:var(--paper); border:1px solid var(--line); border-radius:var(--r); padding:16px 18px; margin-top:32px}
+.quiz > h3{margin:0; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:baseline}
+.quiz .score{font:700 .86rem var(--sans); color:var(--muted)}
+.q{border:0; padding:0; margin:16px 0 0; min-width:0} .q legend{font-weight:700; padding:0; margin-bottom:8px; display:block; width:100%; max-width:100%}
+.q legend pre{font-weight:400}
+select{max-width:100%}
+.opts{display:grid; gap:8px}
+.opts button{font:inherit; font-size:.94rem; text-align:left; background:var(--white); border:1.5px solid var(--line); border-radius:10px; padding:9px 14px; cursor:pointer; color:var(--ink)}
+.opts button:hover:not(:disabled){border-color:var(--navy)}
+.opts button:disabled{cursor:default}
+.opts button.right{background:var(--mint-soft); border-color:var(--mint); font-weight:700}
+.opts button.wrong{background:var(--red-soft); border-color:#E8A39B}
+.q .why{margin-top:8px; font-size:.9rem; color:var(--muted)}
+.done-row{display:flex; justify-content:flex-end; margin-top:24px}
+.done-toggle{display:inline-flex; align-items:center; gap:10px; font-weight:700; font-size:.94rem; cursor:pointer; padding:9px 16px; border-radius:999px; border:1.5px solid var(--line); background:var(--white)}
+.done-toggle input{width:18px; height:18px; accent-color:var(--mint-ink)}
+.pn{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:18px; padding-top:18px; border-top:1px solid var(--line)}
+.pn .btn{white-space:normal; text-align:center; min-height:44px; padding-block:6px}
+
+.site-footer{background:#0B2335; color:rgba(255,255,255,.75); padding-block:36px 24px; font-size:.92rem}
+.site-footer a{text-decoration:none} .site-footer a:hover{color:#fff; text-decoration:underline}
+.foot-row{display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; align-items:center}
+.footer-brand-surface{display:inline-flex; background:#fff; border-radius:12px; padding:8px 12px}
+
+.site-nav{background:var(--navy)}
+.site-nav ul{list-style:none; margin:0; padding:0; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.site-nav ul::-webkit-scrollbar{display:none}
+.site-nav li{margin:0; flex:none}
+.site-nav a{display:block; padding:10px 12px; color:rgba(255,255,255,.82); text-decoration:none; font-size:.88rem; font-weight:700; white-space:nowrap; border-bottom:3px solid transparent}
+.site-nav a:hover{color:#fff}
+.site-nav a[aria-current="page"]{color:#fff; border-bottom-color:var(--mint)}
+.ex.app textarea.ans{display:block; width:100%; min-height:120px; margin-top:12px; font:15px/1.55 var(--sans); border:1.5px solid var(--line); border-radius:12px; padding:12px 14px; background:var(--paper); color:var(--ink); resize:vertical}
+.ex.app textarea.ans:focus{outline:3px solid var(--mint); outline-offset:2px}
+details.sol{margin-top:12px}
+details.sol summary{cursor:pointer; display:inline-flex; font-weight:700; font-size:.92rem; color:var(--navy); padding:8px 14px; border-radius:999px; border:1.5px solid var(--navy); list-style:none}
+details.sol summary::-webkit-details-marker{display:none}
+details.sol[open] summary, details.sol summary:hover{background:var(--navy); color:#fff}
+details.sol .body{margin-top:12px; padding-top:12px; border-top:1px dashed var(--line)}
+.crit{display:grid; gap:6px; margin-top:12px; padding:12px 14px; background:var(--paper); border-radius:12px}
+.crit label{display:flex; gap:10px; align-items:flex-start; font-size:.94rem; cursor:pointer}
+.crit input{margin-top:5px; width:16px; height:16px; accent-color:var(--mint-ink); flex:none}
+.done-toggle.sm{font-size:.86rem; padding:6px 12px; margin-top:10px}
+.ex.app.ok{border-color:var(--mint); box-shadow:0 0 0 3px var(--mint-soft)}
+.lesson table + p, .lesson .tbl + p{margin-top:4px}
+
+.exam-btn{min-height:38px; padding:0 14px; font-size:.84rem}
+.exam-btn[aria-pressed="true"]{background:var(--navy); color:#fff}
+.exam .b-sol, .exam .b-run, .exam .stdin{display:none}
+.exam .ex.task{border-color:var(--navy-3)}
+@media (max-width:640px){ .exam-btn{padding:0 10px; font-size:.78rem} }
+code, pre, textarea, kbd{font-variant-ligatures:none; font-feature-settings:"liga" 0, "calt" 0}
+
+.trace-t table{min-width:0}
+.trace-t td{padding:4px}
+.trace-t input{width:100%; min-width:56px; font:15px var(--mono); padding:7px 8px; border:1.5px solid var(--line); border-radius:8px; background:var(--paper); color:var(--ink); text-align:center}
+.trace-t input.bun{border-color:var(--mint); background:var(--mint-soft)}
+.trace-t input.rau{border-color:#E8A39B; background:var(--red-soft)}
+.pz{list-style:none; counter-reset:pz; margin:12px 0 0; padding:0; display:grid; gap:6px}
+.pz li{counter-increment:pz; display:grid; grid-template-columns:28px minmax(0,1fr) auto; gap:8px; align-items:center; background:var(--code-bg); color:var(--code-ink); border-radius:10px; padding:6px 8px}
+.pz li::before{content:counter(pz); color:rgba(230,237,243,.5); font:700 .8rem var(--sans); text-align:right}
+.pz code{background:none; color:inherit; white-space:pre; overflow-x:auto; font-size:.9rem}
+.pz-b{display:flex; gap:4px}
+.pz-b button{width:34px; height:34px; border-radius:8px; border:0; background:rgba(255,255,255,.14); color:#fff; font-size:1rem; cursor:pointer}
+.pz-b button:disabled{opacity:.3; cursor:default}
+.ex.trace.ok, .ex.parsons.ok{border-color:var(--mint); box-shadow:0 0 0 3px var(--mint-soft)}
+</style>
+</head>
+<body>
+<a class="skip" href="#continut">Sari la conținut</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="./" aria-label="Catalog360.ro – titularizare Informatică și TIC"><span class="brand-mark"><img src="assets/logo-catalog360.png" alt="Catalog360.ro" width="2172" height="724"></span></a>
+    <div class="nav-right">
+      <button type="button" class="btn btn-ghost exam-btn" id="examBtn" aria-pressed="false" hidden>Mod examen: oprit</button>
+      <span class="prog" aria-live="polite"><span class="lbl">Exerciții rezolvate</span><span class="track" aria-hidden="true"><i id="progBar"></i></span><span id="progTxt">0/49</span></span>
+    </div>
+  </div>
+<nav class="site-nav" aria-label="Secțiuni"><div class="wrap"><ul><li><a href="./">Acasă</a></li><li><a href="plan">Planul meu</a></li><li><a href="logica" aria-current="page">Logică</a></li><li><a href="python">Python</a></li><li><a href="culegere">Culegere</a></li><li><a href="algoritmi">Algoritmi</a></li><li><a href="prezentari">Prezentări</a></li><li><a href="metodica">Metodică</a></li><li><a href="programa">Programa</a></li><li><a href="cpp">C++</a></li><li><a href="teste">Teste</a></li><li><a href="simulari">Simulări</a></li></ul></div></nav><script>(function(){var a=document.querySelector('.site-nav a[aria-current]');if(a&&a.parentNode.parentNode.scrollWidth>a.parentNode.parentNode.clientWidth){var u=a.parentNode.parentNode;u.scrollLeft=a.getBoundingClientRect().left-u.getBoundingClientRect().left-16;}})();</script>
+</header>
+<main id="continut">
+<section class="hero">
+  <div class="wrap hero-copy">
+    <p class="eyebrow">Etapa 0 · Programare · Logica din spatele codului</p>
+    <h1>Atelier de <em>logică</em></h1>
+    <p class="lede">Pentru momentul în care știi cuvintele, dar logica „sare”: înveți să urmărești un program pas cu pas într-un tabel, să recunoști cele 9 tipare din care sunt construite aproape toate problemele și să le pui în ordine. Lecții de 10–15 minute, câte o singură idee.</p>
+    <div class="stats"><span><b>12</b> lecții scurte</span><span><b>49</b> tabele, puzzle-uri și probleme</span><span><b>36</b> întrebări</span></div>
+    <p class="hint">Tabelele de urmărire și puzzle-urile se verifică imediat. Fă-le întâi pe hârtie, apoi completează-le aici. Merge în paralel cu lecțiile 0–8 din cursul Python.</p>
+  </div>
+</section>
+<div class="wrap layout">
+  <nav class="toc" aria-label="Lecții"><h2>Lecții</h2><ol>
+<li><a href="#x1"><span class="n">1</span><span>Cum citești un program</span><span class="cnt" data-cnt="x1">0/4</span></a></li>
+<li><a href="#x2"><span class="n">2</span><span>Metoda în 5 pași</span><span class="cnt" data-cnt="x2">0/3</span></a></li>
+<li><a href="#x3"><span class="n">3</span><span>Tipar: numărare, sumă, produs</span><span class="cnt" data-cnt="x3">0/5</span></a></li>
+<li><a href="#x4"><span class="n">4</span><span>Tipar: minim și maxim</span><span class="cnt" data-cnt="x4">0/5</span></a></li>
+<li><a href="#x5"><span class="n">5</span><span>Tipar: căutare și verificare</span><span class="cnt" data-cnt="x5">0/4</span></a></li>
+<li><a href="#x6"><span class="n">6</span><span>Tipar: cifrele unui număr</span><span class="cnt" data-cnt="x6">0/5</span></a></li>
+<li><a href="#x7"><span class="n">7</span><span>Tipar: frecvențe</span><span class="cnt" data-cnt="x7">0/4</span></a></li>
+<li><a href="#x8"><span class="n">8</span><span>Tipar: vecini și secvențe</span><span class="cnt" data-cnt="x8">0/4</span></a></li>
+<li><a href="#x9"><span class="n">9</span><span>Tipar: doi indici, interclasare</span><span class="cnt" data-cnt="x9">0/4</span></a></li>
+<li><a href="#x10"><span class="n">10</span><span>Tipar: subprogram (Subiectul II.1)</span><span class="cnt" data-cnt="x10">0/3</span></a></li>
+<li><a href="#x11"><span class="n">11</span><span>Tipar: fișier + eficiență (II.2)</span><span class="cnt" data-cnt="x11">0/4</span></a></li>
+<li><a href="#x12"><span class="n">12</span><span>Recursivitate pas cu pas</span><span class="cnt" data-cnt="x12">0/4</span></a></li>
+  </ol></nav>
+  <div class="lessons">
+<section class="lesson" id="x1" aria-labelledby="x1-t"><div class="les-head"><span class="les-nr">1</span><div><h2 id="x1-t">Cum citești un program: urmărirea pas cu pas</h2><p class="les-prog">Fundament pentru toate capitolele de programare (programa cap. 2: algoritm, reprezentare, testare)</p></div></div>
+<div class="obj"><h3>La finalul lecției vei ști</h3><ul><li>să „execuți” un program pe hârtie, linie cu linie</li><li>să ții evidența variabilelor într-un tabel, nu în minte</li><li>să găsești singur(ă) unde greșește un program</li></ul></div>
+<div class="note"><b>Cum lucrezi aici (10–15 minute pe lecție):</b> o singură idee pe lecție. Citește „Semne”, apoi șablonul, apoi fă <b>întâi tabelul de urmărire</b> (cu pixul pe hârtie, apoi îl completezi aici), apoi puzzle-ul, abia apoi problema. Dacă te pierzi, revino la tabel: logica „sare” atunci când încercăm să ținem totul în minte – pe hârtie nu sare.</div>
+<h3>Variabila = o cutie cu o etichetă</h3>
+<p>O atribuire <code>x = x + 1</code> nu este o ecuație. Se citește de la dreapta la stânga: <b>1)</b> calculez partea din dreapta cu valorile de <em>acum</em>; <b>2)</b> pun rezultatul în cutia din stânga (valoarea veche dispare).</p>
+<h3>Tabelul de urmărire – unealta ta principală</h3>
+<p>Fă un tabel cu o coloană pentru fiecare variabilă. Execută programul linie cu linie și scrie un rând nou <b>de fiecare dată când trece printr-un punct fix</b> (de obicei la sfârșitul fiecărei iterații). Nu sări pași „pentru că e evident” – acolo se ascund greșelile.</p>
+<pre data-lang="python"><code>n = 2026
+s = 0
+while n &gt; 0:
+    s = s + n % 10     # adaug ultima cifră
+    n = n // 10        # tai ultima cifră
+    print(n, s)        # un rând din tabel</code></pre><pre class="out" data-lang="ieșire"><code>202 6
+20 8
+2 8
+0 10</code></pre>
+<p><b>Regula de aur:</b> la fiecare pas schimbă <em>o singură</em> valoare în tabel, citind exact ce scrie pe linie. Când rezultatul te surprinde, tabelul îți arată pasul exact unde ai „sărit”.</p>
+
+<h3 class="sec">Exerciții</h3><p class="hint">La exercițiile de programare scrii codul în editor și apeși <b>Verifică</b>: pagina îl rulează pe mai multe teste. Citește datele exact cum cere enunțul și afișează doar ce se cere (mesajele din <code>input("...")</code> nu contează).</p>
+<div class="ex trace" id="x1-e1" data-x="x1-e1"><div class="ex-h"><b>Urmărire 1.1</b><span>Interschimbare cu trei pahare</span><span class="lvl">ușor</span><span class="st" aria-live="polite"></span></div><div><p>Completează valorile lui a, b, aux după fiecare dintre ultimele trei linii (rândul 1 = după <code>aux = a</code>).</p></div><pre data-lang="python"><code>a = 5
+b = 8
+aux = a
+a = b
+b = aux</code></pre><div class="tbl trace-t"><table><tr><th>a</th><th>b</th><th>aux</th></tr><tr><td><input type="text" inputmode="text" aria-label="a, pasul 1" data-i="0" data-j="0"></td><td><input type="text" inputmode="text" aria-label="b, pasul 1" data-i="0" data-j="1"></td><td><input type="text" inputmode="text" aria-label="aux, pasul 1" data-i="0" data-j="2"></td></tr><tr><td><input type="text" inputmode="text" aria-label="a, pasul 2" data-i="1" data-j="0"></td><td><input type="text" inputmode="text" aria-label="b, pasul 2" data-i="1" data-j="1"></td><td><input type="text" inputmode="text" aria-label="aux, pasul 2" data-i="1" data-j="2"></td></tr><tr><td><input type="text" inputmode="text" aria-label="a, pasul 3" data-i="2" data-j="0"></td><td><input type="text" inputmode="text" aria-label="b, pasul 3" data-i="2" data-j="1"></td><td><input type="text" inputmode="text" aria-label="aux, pasul 3" data-i="2" data-j="2"></td></tr></table></div><div class="ide-bar"><button type="button" class="btn btn-primary x-check">Verifică tabelul</button><button type="button" class="btn btn-link x-show">Arată răspunsul</button></div><div class="res" hidden></div></div>
+<div class="ex trace" id="x1-e2" data-x="x1-e2"><div class="ex-h"><b>Urmărire 1.2</b><span>Suma cifrelor</span><span class="lvl">pas cu pas</span><span class="st" aria-live="polite"></span></div><div><p>Completează n și s după fiecare iterație a buclei, pentru n = 4072.</p></div><pre data-lang="python"><code>n = 4072
+s = 0
+while n &gt; 0:
+    s = s + n % 10
+    n = n // 10</code></pre><div class="tbl trace-t"><table><tr><th>n</th><th>s</th></tr><tr><td><input type="text" inputmode="text" aria-label="n, pasul 1" data-i="0" data-j="0"></td><td><input type="text" inputmode="text" aria-label="s, pasul 1" data-i="0" data-j="1"></td></tr><tr><td><input type="text" inputmode="text" aria-label="n, pasul 2" data-i="1" data-j="0"></td><td><input type="text" inputmode="text" aria-label="s, pasul 2" data-i="1" data-j="1"></td></tr><tr><td><input type="text" inputmode="text" aria-label="n, pasul 3" data-i="2" data-j="0"></td><td><input type="text" inputmode="text" aria-label="s, pasul 3" data-i="2" data-j="1"></td></tr><tr><td><input type="text" inputmode="text" aria-label="n, pasul 4" data-i="3" data-j="0"></td><td><input type="text" inputmode="text" aria-label="s, pasul 4" data-i="3" data-j="1"></td></tr></table></div><div class="ide-bar"><button type="button" class="btn btn-primary x-check">Verifică tabelul</button><button type="button" class="btn btn-link x-show">Arată răspunsul</button></div><div class="res" hidden></div></div>
+<div class="ex trace" id="x1-e3" data-x="x1-e3"><div class="ex-h"><b>Urmărire 1.3</b><span>Ce face bucla asta?</span><span class="lvl">pas cu pas</span><span class="st" aria-live="polite"></span></div><div><p>Completează i și p după fiecare iterație. Apoi răspunde în gând: ce calculează p?</p></div><pre data-lang="python"><code>p = 1
+for i in range(1, 6):
+    p = p * 2</code></pre><div class="tbl trace-t"><table><tr><th>i</th><th>p</th></tr><tr><td><input type="text" inputmode="text" aria-label="i, pasul 1" data-i="0" data-j="0"></td><td><input type="text" inputmode="text" aria-label="p, pasul 1" data-i="0" data-j="1"></td></tr><tr><td><input type="text" inputmode="text" aria-label="i, pasul 2" data-i="1" data-j="0"></td><td><input type="text" inputmode="text" aria-label="p, pasul 2" data-i="1" data-j="1"></td></tr><tr><td><input type="text" inputmode="text" aria-label="i, pasul 3" data-i="2" data-j="0"></td><td><input type="text" inputmode="text" aria-label="p, pasul 3" data-i="2" data-j="1"></td></tr><tr><td><input type="text" inputmode="text" aria-label="i, pasul 4" data-i="3" data-j="0"></td><td><input type="text" inputmode="text" aria-label="p, pasul 4" data-i="3" data-j="1"></td></tr><tr><td><input type="text" inputmode="text" aria-label="i, pasul 5" data-i="4" data-j="0"></td><td><input type="text" inputmode="text" aria-label="p, pasul 5" data-i="4" data-j="1"></td></tr></table></div><div class="ide-bar"><button type="button" class="btn btn-primary x-check">Verifică tabelul</button><button type="button" class="btn btn-link x-show">Arată răspunsul</button></div><div class="res" hidden></div></div>
+<div class="ex parsons" id="x1-e4" data-x="x1-e4"><div class="ex-h"><b>Puzzle 1.4</b><span>Primul program, în ordine</span><span class="lvl">ordonează</span><span class="st" aria-live="polite"></span></div><div><p>Ordonează liniile astfel încât programul să citească două numere și să afișeze suma, apoi produsul.</p></div><ol class="pz" aria-label="Liniile programului, în ordinea curentă"></ol><div class="ide-bar"><button type="button" class="btn btn-primary x-check">Verifică ordinea</button><button type="button" class="btn btn-link x-show">Arată ordinea corectă</button><button type="button" class="btn btn-link x-reset">Amestecă din nou</button></div><div class="res" hidden></div></div>
+<div class="quiz" data-quiz><h3>Test de verificare <span class="score"></span></h3><fieldset class="q" data-a="1"><legend>1. Ce valoare are x după <code>x = 3</code> urmat de <code>x = x * 2 + x</code>?</legend><div class="opts"><button type="button">6</button><button type="button">9</button><button type="button">3</button><button type="button">12</button></div><p class="why" hidden>Dreapta se calculează cu valoarea veche: 3 * 2 + 3 = 9.</p></fieldset><fieldset class="q" data-a="1"><legend>2. Când adaugi un rând nou în tabelul de urmărire?</legend><div class="opts"><button type="button">la fiecare caracter</button><button type="button">la un punct fix, de obicei la sfârșitul fiecărei iterații</button><button type="button">doar la final</button><button type="button">doar când apare print</button></div><p class="why" hidden>Un punct fix ales îți dă un ritm clar.</p></fieldset><fieldset class="q" data-a="1"><legend>3. Ce faci când rezultatul unui program te surprinde?</legend><div class="opts"><button type="button">rescrii tot programul</button><button type="button">cauți pasul din tabel unde valorile nu mai corespund</button><button type="button">schimbi aleator semnele</button><button type="button">adaugi mai multe print-uri peste tot</button></div><p class="why" hidden>Tabelul arată exact unde apare diferența.</p></fieldset></div>
+<div class="done-row"><label class="done-toggle"><input type="checkbox" data-done="x1"> Am terminat lecția</label></div><nav class="pn"><span></span><a href="#x2" class="btn btn-primary">2. Metoda în 5 pași →</a></nav></section>
+<section class="lesson" id="x2" aria-labelledby="x2-t"><div class="les-head"><span class="les-nr">2</span><div><h2 id="x2-t">Metoda în 5 pași pentru orice problemă</h2><p class="les-prog">Programa cap. 2: etape ale elaborării unui program, gândire computațională</p></div></div>
+<div class="obj"><h3>La finalul lecției vei ști</h3><ul><li>un traseu fix de la enunț la program</li><li>să nu începi cu codul</li><li>să verifici cu teste mici înainte de a preda</li></ul></div>
+<div class="note"><b>Cum lucrezi aici (10–15 minute pe lecție):</b> o singură idee pe lecție. Citește „Semne”, apoi șablonul, apoi fă <b>întâi tabelul de urmărire</b> (cu pixul pe hârtie, apoi îl completezi aici), apoi puzzle-ul, abia apoi problema. Dacă te pierzi, revino la tabel: logica „sare” atunci când încercăm să ținem totul în minte – pe hârtie nu sare.</div>
+<ol>
+<li><b>Înțeleg</b> – subliniez: ce primesc (date de intrare), ce dau (date de ieșire), ce condiții există. Scriu un exemplu mic, cu răspunsul lui.</li>
+<li><b>Rezolv de mână</b> exemplul și notez <em>ce am făcut</em> („am luat fiecare număr și…”).</li>
+<li><b>Recunosc tiparul</b> – numărare? maxim? căutare? cifre? frecvențe? (lecțiile următoare). 90% din probleme sunt 1–3 tipare lipite.</li>
+<li><b>Scriu pași în română / pseudocod</b> – fără sintaxă.</li>
+<li><b>Traduc în cod și testez</b> pe: exemplul din enunț, un caz limită (0, un element, toate egale), un caz „ciudat” (fără soluție).</li></ol>
+<h3>Exemplu complet</h3>
+<p><b>Enunț:</b> se citesc n numere; afișați media celor pozitive sau „nu exista”.</p>
+<p>1) intrare: n și n numere; ieșire: o medie sau un mesaj. Exemplu: 4 numere: 3 -2 5 0 → media lui 3 și 5 = 4.0. 2) De mână: am adunat doar pozitivele și le-am numărat. 3) Tipar: <b>sumă + numărare cu condiție</b>. 4) Pași: s ← 0, k ← 0; pentru fiecare x: dacă x &gt; 0 atunci s ← s + x, k ← k + 1; la final, dacă k = 0 „nu exista”, altfel s / k. 5) Cod:</p>
+<pre data-lang="python"><code>n = int(input())
+v = list(map(int, input().split()))
+s = k = 0
+for x in v:
+    if x &gt; 0:
+        s += x
+        k += 1
+print(s / k if k &gt; 0 else "nu exista")</code></pre>
+<div class="note warn"><b>Capcana ADHD:</b> impulsul de a scrie direct cod. Pune-ți o regulă: nicio linie de cod până nu ai exemplul rezolvat de mână (pasul 2). Durează 2 minute și economisește 20.</div>
+
+<h3 class="sec">Exerciții</h3><p class="hint">La exercițiile de programare scrii codul în editor și apeși <b>Verifică</b>: pagina îl rulează pe mai multe teste. Citește datele exact cum cere enunțul și afișează doar ce se cere (mesajele din <code>input("...")</code> nu contează).</p>
+<div class="ex parsons" id="x2-e1" data-x="x2-e1"><div class="ex-h"><b>Puzzle 2.1</b><span>Media pozitivelor</span><span class="lvl">ordonează</span><span class="st" aria-live="polite"></span></div><div><p>Ordonează programul din exemplul de mai sus.</p></div><ol class="pz" aria-label="Liniile programului, în ordinea curentă"></ol><div class="ide-bar"><button type="button" class="btn btn-primary x-check">Verifică ordinea</button><button type="button" class="btn btn-link x-show">Arată ordinea corectă</button><button type="button" class="btn btn-link x-reset">Amestecă din nou</button></div><div class="res" hidden></div></div>
+<div class="ex task" id="x2-e2" data-ex="x2-e2"><div class="ex-h"><b>Exercițiul 2.2</b><span>Câte sunt între a și b</span><span class="lvl">ușor</span><span class="st" aria-live="polite"></span></div><p>Se citesc a, b și apoi n numere (pe linia a doua: n, pe a treia: numerele). Afișează câte numere sunt în intervalul închis [a, b]. Aplică cei 5 pași: scrie întâi exemplul de mână.</p><p class="io-lbl ex-lbl">Exemplu</p><div class="io-grid"><div><p class="io-lbl">Intrare</p><pre class="out" data-lang="intrare"><code>3 7
+5
+1 3 9 7 4</code></pre></div><div><p class="io-lbl">Ieșire</p><pre class="out" data-lang="ieșire"><code>3</code></pre></div></div><div class="ide"><textarea placeholder="# Scrie programul aici" spellcheck="false" autocapitalize="off" aria-label="Editor de cod pentru exercițiul 2.2"></textarea><div class="ide-bar"><button type="button" class="btn btn-primary b-check">Verifică</button><button type="button" class="btn btn-ghost b-run">Rulează cu intrarea</button><button type="button" class="btn btn-link b-sol">Arată soluția</button><button type="button" class="btn btn-link b-reset">Resetează</button></div><details class="stdin"><summary>Intrare pentru „Rulează”</summary><textarea class="in" spellcheck="false" aria-label="Date de intrare">3 7
+5
+1 3 9 7 4</textarea></details><div class="res" hidden></div></div></div>
+<div class="ex task" id="x2-e3" data-ex="x2-e3"><div class="ex-h"><b>Exercițiul 2.3</b><span>Media notelor de trecere</span><span class="lvl">ușor</span><span class="st" aria-live="polite"></span></div><p>Pe prima linie n, pe a doua n note (1–10). Afișează media notelor de cel puțin 5, cu 2 zecimale, sau <code>nu exista</code>.</p><p class="io-lbl ex-lbl">Exemplu</p><div class="io-grid"><div><p class="io-lbl">Intrare</p><pre class="out" data-lang="intrare"><code>5
+4 9 10 3 6</code></pre></div><div><p class="io-lbl">Ieșire</p><pre class="out" data-lang="ieșire"><code>8.33</code></pre></div></div><div class="ide"><textarea placeholder="# Scrie programul aici" spellcheck="false" autocapitalize="off" aria-label="Editor de cod pentru exercițiul 2.3"></textarea><div class="ide-bar"><button type="button" class="btn btn-primary b-check">Verifică</button><button type="button" class="btn btn-ghost b-run">Rulează cu intrarea</button><button type="button" class="btn btn-link b-sol">Arată soluția</button><button type="button" class="btn btn-link b-reset">Resetează</button></div><details class="stdin"><summary>Intrare pentru „Rulează”</summary><textarea class="in" spellcheck="false" aria-label="Date de intrare">5
+4 9 10 3 6</textarea></details><div class="res" hidden></div></div></div>
+<div class="quiz" data-quiz><h3>Test de verificare <span class="score"></span></h3><fieldset class="q" data-a="1"><legend>1. Care este primul pas al metodei?</legend><div class="opts"><button type="button">scriu codul</button><button type="button">înțeleg enunțul și fac un exemplu mic</button><button type="button">caut pe internet</button><button type="button">aleg limbajul</button></div><p class="why" hidden>Fără exemplu nu știi ce trebuie să obții.</p></fieldset><fieldset class="q" data-a="1"><legend>2. Ce teste faci înainte de a preda?</legend><div class="opts"><button type="button">doar exemplul din enunț</button><button type="button">exemplul, un caz limită și un caz fără soluție</button><button type="button">niciunul</button><button type="button">doar date mari</button></div><p class="why" hidden>Cazurile limită prind majoritatea greșelilor.</p></fieldset><fieldset class="q" data-a="1"><legend>3. „Media celor pozitive” combină tiparele:</legend><div class="opts"><button type="button">maxim + căutare</button><button type="button">sumă + numărare cu condiție</button><button type="button">cifre + frecvențe</button><button type="button">doi indici</button></div><p class="why" hidden>Suma și numărul lor, apoi împărțirea.</p></fieldset></div>
+<div class="done-row"><label class="done-toggle"><input type="checkbox" data-done="x2"> Am terminat lecția</label></div><nav class="pn"><a href="#x1" class="btn btn-ghost">← 1. Cum citești un program</a><a href="#x3" class="btn btn-primary">3. Tipar: numărare, sumă, produs →</a></nav></section>
+<section class="lesson" id="x3" aria-labelledby="x3-t"><div class="les-head"><span class="les-nr">3</span><div><h2 id="x3-t">Tiparul 1: NUMĂRARE, SUMĂ, PRODUS (cu condiție)</h2><p class="les-prog">Programa cap. 3 (*): algoritmi de bază pentru prelucrarea seriilor de valori</p></div></div>
+<div class="obj"><h3>La finalul lecției vei ști</h3><ul><li>să recunoști tiparul din cuvintele enunțului</li><li>inițializarea corectă (0 pentru sumă/numărare, 1 pentru produs)</li><li>condiția pusă în locul potrivit</li></ul></div>
+<div class="note"><b>Cum lucrezi aici (10–15 minute pe lecție):</b> o singură idee pe lecție. Citește „Semne”, apoi șablonul, apoi fă <b>întâi tabelul de urmărire</b> (cu pixul pe hârtie, apoi îl completezi aici), apoi puzzle-ul, abia apoi problema. Dacă te pierzi, revino la tabel: logica „sare” atunci când încercăm să ținem totul în minte – pe hârtie nu sare.</div>
+<p><b>Semne în enunț:</b> „câte…”, „suma…”, „produsul…”, „media…”, „numărul de elemente care…”.</p><pre data-lang="șablon"><code>rezultat = 0                 # 0 pentru sumă/numărare, 1 pentru produs
+for x in valori:
+    if conditie(x):          # dacă se cer doar anumite valori
+        rezultat = rezultat + x      # sumă   (numărare: + 1; produs: * x)
+print(rezultat)</code></pre>
+<p><b>Greșeli tipice:</b> inițializarea în interiorul buclei (se resetează la fiecare pas); produs inițializat cu 0 (rămâne 0); media calculată cu numărul total, nu cu numărul celor selectate.</p>
+<h3 class="sec">Exerciții</h3><p class="hint">La exercițiile de programare scrii codul în editor și apeși <b>Verifică</b>: pagina îl rulează pe mai multe teste. Citește datele exact cum cere enunțul și afișează doar ce se cere (mesajele din <code>input("...")</code> nu contează).</p>
+<div class="ex trace" id="x3-e1" data-x="x3-e1"><div class="ex-h"><b>Urmărire 3.1</b><span>Numărarea pozitivelor</span><span class="lvl">pas cu pas</span><span class="st" aria-live="polite"></span></div><div><p>Completează x și k după fiecare iterație.</p></div><pre data-lang="python"><code>k = 0
+for x in [4, -1, 0, 7, -3]:
+    if x &gt; 0:
+        k = k + 1</code></pre><div class="tbl trace-t"><table><tr><th>x</th><th>k</th></tr><tr><td><input type="text" inputmode="text" aria-label="x, pasul 1" data-i="0" data-j="0"></td><td><input type="text" inputmode="text" aria-label="k, pasul 1" data-i="0" data-j="1"></td></tr><tr><td><input type="text" inputmode="text" aria-label="x, pasul 2" data-i="1" data-j="0"></td><td><input type="text" inputmode="text" aria-label="k, pasul 2" data-i="1" data-j="1"></td></tr><tr><td><input type="text" inputmode="text" aria-label="x, pasul 3" data-i="2" data-j="0"></td><td><input type="text" inputmode="text" aria-label="k, pasul 3" data-i="2" data-j="1"></td></tr><tr><td><input type="text" inputmode="text" aria-label="x, pasul 4" data-i="3" data-j="0"></td><td><input type="text" inputmode="text" aria-label="k, pasul 4" data-i="3" data-j="1"></td></tr><tr><td><input type="text" inputmode="text" aria-label="x, pasul 5" data-i="4" data-j="0"></td><td><input type="text" inputmode="text" aria-label="k, pasul 5" data-i="4" data-j="1"></td></tr></table></div><div class="ide-bar"><button type="button" class="btn btn-primary x-check">Verifică tabelul</button><button type="button" class="btn btn-link x-show">Arată răspunsul</button></div><div class="res" hidden></div></div>
+<div class="ex trace" id="x3-e2" data-x="x3-e2"><div class="ex-h"><b>Urmărire 3.2</b><span>Produsul imparelor</span><span class="lvl">pas cu pas</span><span class="st" aria-live="polite"></span></div><div><p>Completează x și p după fiecare iterație.</p></div><pre data-lang="python"><code>p = 1
+for x in [3, 2, 5, 4]:
+    if x % 2 == 1:
+        p = p * x</code></pre><div class="tbl trace-t"><table><tr><th>x</th><th>p</th></tr><tr><td><input type="text" inputmode="text" aria-label="x, pasul 1" data-i="0" data-j="0"></td><td><input type="text" inputmode="text" aria-label="p, pasul 1" data-i="0" data-j="1"></td></tr><tr><td><input type="text" inputmode="text" aria-label="x, pasul 2" data-i="1" data-j="0"></td><td><input type="text" inputmode="text" aria-label="p, pasul 2" data-i="1" data-j="1"></td></tr><tr><td><input type="text" inputmode="text" aria-label="x, pasul 3" data-i="2" data-j="0"></td><td><input type="text" inputmode="text" aria-label="p, pasul 3" data-i="2" data-j="1"></td></tr><tr><td><input type="text" inputmode="text" aria-label="x, pasul 4" data-i="3" data-j="0"></td><td><input type="text" inputmode="text" aria-label="p, pasul 4" data-i="3" data-j="1"></td></tr></table></div><div class="ide-bar"><button type="button" class="btn btn-primary x-check">Verifică tabelul</button><button type="button" class="btn btn-link x-show">Arată răspunsul</button></div><div class="res" hidden></div></div>
+<div class="ex parsons" id="x3-e3" data-x="x3-e3"><div class="ex-h"><b>Puzzle 3.3</b><span>Suma multiplilor lui 3</span><span class="lvl">ordonează</span><span class="st" aria-live="polite"></span></div><div><p>Programul citește n și n numere și afișează suma celor divizibile cu 3.</p></div><ol class="pz" aria-label="Liniile programului, în ordinea curentă"></ol><div class="ide-bar"><button type="button" class="btn btn-primary x-check">Verifică ordinea</button><button type="button" class="btn btn-link x-show">Arată ordinea corectă</button><button type="button" class="btn btn-link x-reset">Amestecă din nou</button></div><div class="res" hidden></div></div>
+<div class="ex task" id="x3-e4" data-ex="x3-e4"><div class="ex-h"><b>Exercițiul 3.4</b><span>Câte cifre pare</span><span class="lvl">ușor</span><span class="st" aria-live="polite"></span></div><p>Pe prima linie n, pe a doua n numere naturale de o cifră. Afișează câte sunt pare și suma celor impare, separate prin spațiu.</p><p class="io-lbl ex-lbl">Exemplu</p><div class="io-grid"><div><p class="io-lbl">Intrare</p><pre class="out" data-lang="intrare"><code>6
+1 2 3 4 5 0</code></pre></div><div><p class="io-lbl">Ieșire</p><pre class="out" data-lang="ieșire"><code>3 9</code></pre></div></div><div class="ide"><textarea placeholder="# Scrie programul aici" spellcheck="false" autocapitalize="off" aria-label="Editor de cod pentru exercițiul 3.4"></textarea><div class="ide-bar"><button type="button" class="btn btn-primary b-check">Verifică</button><button type="button" class="btn btn-ghost b-run">Rulează cu intrarea</button><button type="button" class="btn btn-link b-sol">Arată soluția</button><button type="button" class="btn btn-link b-reset">Resetează</button></div><details class="stdin"><summary>Intrare pentru „Rulează”</summary><textarea class="in" spellcheck="false" aria-label="Date de intrare">6
+1 2 3 4 5 0</textarea></details><div class="res" hidden></div></div></div>
+<div class="ex task" id="x3-e5" data-ex="x3-e5"><div class="ex-h"><b>Exercițiul 3.5</b><span>Produsul elementelor nenule</span><span class="lvl">mediu</span><span class="st" aria-live="polite"></span></div><p>Pe prima linie n, pe a doua n numere întregi. Afișează produsul elementelor nenule; dacă toate sunt 0, afișează <code>0</code>.</p><p class="io-lbl ex-lbl">Exemplu</p><div class="io-grid"><div><p class="io-lbl">Intrare</p><pre class="out" data-lang="intrare"><code>4
+2 0 -3 5</code></pre></div><div><p class="io-lbl">Ieșire</p><pre class="out" data-lang="ieșire"><code>-30</code></pre></div></div><div class="ide"><textarea placeholder="# Scrie programul aici" spellcheck="false" autocapitalize="off" aria-label="Editor de cod pentru exercițiul 3.5"></textarea><div class="ide-bar"><button type="button" class="btn btn-primary b-check">Verifică</button><button type="button" class="btn btn-ghost b-run">Rulează cu intrarea</button><button type="button" class="btn btn-link b-sol">Arată soluția</button><button type="button" class="btn btn-link b-reset">Resetează</button></div><details class="stdin"><summary>Intrare pentru „Rulează”</summary><textarea class="in" spellcheck="false" aria-label="Date de intrare">4
+2 0 -3 5</textarea></details><div class="res" hidden></div></div></div>
+<div class="quiz" data-quiz><h3>Test de verificare <span class="score"></span></h3><fieldset class="q" data-a="1"><legend>1. Cu ce inițializezi un produs?</legend><div class="opts"><button type="button">0</button><button type="button">1</button><button type="button">primul element</button><button type="button">-1</button></div><p class="why" hidden>1 este elementul neutru al înmulțirii.</p></fieldset><fieldset class="q" data-a="0"><legend>2. „Câte numere sunt pare?” este tiparul:</legend><div class="opts"><button type="button">numărare cu condiție</button><button type="button">maxim</button><button type="button">căutare</button><button type="button">cifre</button></div><p class="why" hidden>Contor + condiție.</p></fieldset><fieldset class="q" data-a="1"><legend>3. Ce se întâmplă dacă scrii <code>s = 0</code> în interiorul buclei?</legend><div class="opts"><button type="button">nimic</button><button type="button">suma se resetează la fiecare pas</button><button type="button">eroare</button><button type="button">suma se dublează</button></div><p class="why" hidden>Inițializarea se face o singură dată, înainte de buclă.</p></fieldset></div>
+<div class="done-row"><label class="done-toggle"><input type="checkbox" data-done="x3"> Am terminat lecția</label></div><nav class="pn"><a href="#x2" class="btn btn-ghost">← 2. Metoda în 5 pași</a><a href="#x4" class="btn btn-primary">4. Tipar: minim și maxim →</a></nav></section>
+<section class="lesson" id="x4" aria-labelledby="x4-t"><div class="les-head"><span class="les-nr">4</span><div><h2 id="x4-t">Tiparul 2: MINIM / MAXIM (și poziția lui)</h2><p class="les-prog">Programa cap. 3 (*): serii de valori</p></div></div>
+<div class="obj"><h3>La finalul lecției vei ști</h3><ul><li>inițializarea cu primul element</li><li>păstrarea primei sau ultimei poziții la egalitate (< vs <=)</li><li>maxim cu condiție</li></ul></div>
+<div class="note"><b>Cum lucrezi aici (10–15 minute pe lecție):</b> o singură idee pe lecție. Citește „Semne”, apoi șablonul, apoi fă <b>întâi tabelul de urmărire</b> (cu pixul pe hârtie, apoi îl completezi aici), apoi puzzle-ul, abia apoi problema. Dacă te pierzi, revino la tabel: logica „sare” atunci când încercăm să ținem totul în minte – pe hârtie nu sare.</div><p><b>Semne:</b> „cel mai mare/mic”, „primul/ultimul cu valoarea maximă”, „poziția”, „cea mai lungă/scurtă”.</p><pre data-lang="șablon"><code>mx = v[0]; poz = 0          # NU cu 0 – valorile pot fi negative
+for i in range(1, len(v)):
+    if v[i] &gt; mx:            # &gt;  păstrează PRIMA poziție la egalitate
+        mx = v[i]            # &gt;= ar păstra ULTIMA poziție
+        poz = i</code></pre>
+<p><b>Maxim cu condiție</b> (de ex. „cel mai mare număr par”): nu poți porni de la v[0] (poate fi impar) – pornești de la o valoare „inexistentă” (<code>None</code>) și verifici: <code>if x % 2 == 0 and (mx is None or x &gt; mx)</code>.</p>
+<h3 class="sec">Exerciții</h3><p class="hint">La exercițiile de programare scrii codul în editor și apeși <b>Verifică</b>: pagina îl rulează pe mai multe teste. Citește datele exact cum cere enunțul și afișează doar ce se cere (mesajele din <code>input("...")</code> nu contează).</p>
+<div class="ex trace" id="x4-e1" data-x="x4-e1"><div class="ex-h"><b>Urmărire 4.1</b><span>Maximul și poziția</span><span class="lvl">pas cu pas</span><span class="st" aria-live="polite"></span></div><div><p>Completează i, mx, poz după fiecare iterație (i de la 1).</p></div><pre data-lang="python"><code>v = [3, 8, 2, 8, 5]
+mx = v[0]; poz = 0
+for i in range(1, 5):
+    if v[i] &gt; mx:
+        mx = v[i]; poz = i</code></pre><div class="tbl trace-t"><table><tr><th>i</th><th>mx</th><th>poz</th></tr><tr><td><input type="text" inputmode="text" aria-label="i, pasul 1" data-i="0" data-j="0"></td><td><input type="text" inputmode="text" aria-label="mx, pasul 1" data-i="0" data-j="1"></td><td><input type="text" inputmode="text" aria-label="poz, pasul 1" data-i="0" data-j="2"></td></tr><tr><td><input type="text" inputmode="text" aria-label="i, pasul 2" data-i="1" data-j="0"></td><td><input type="text" inputmode="text" aria-label="mx, pasul 2" data-i="1" data-j="1"></td><td><input type="text" inputmode="text" aria-label="poz, pasul 2" data-i="1" data-j="2"></td></tr><tr><td><input type="text" inputmode="text" aria-label="i, pasul 3" data-i="2" data-j="0"></td><td><input type="text" inputmode="text" aria-label="mx, pasul 3" data-i="2" data-j="1"></td><td><input type="text" inputmode="text" aria-label="poz, pasul 3" data-i="2" data-j="2"></td></tr><tr><td><input type="text" inputmode="text" aria-label="i, pasul 4" data-i="3" data-j="0"></td><td><input type="text" inputmode="text" aria-label="mx, pasul 4" data-i="3" data-j="1"></td><td><input type="text" inputmode="text" aria-label="poz, pasul 4" data-i="3" data-j="2"></td></tr></table></div><div class="ide-bar"><button type="button" class="btn btn-primary x-check">Verifică tabelul</button><button type="button" class="btn btn-link x-show">Arată răspunsul</button></div><div class="res" hidden></div></div>
+<div class="ex trace" id="x4-e2" data-x="x4-e2"><div class="ex-h"><b>Urmărire 4.2</b><span>Același cod, cu &gt;=</span><span class="lvl">pas cu pas</span><span class="st" aria-live="polite"></span></div><div><p>Aceeași listă, dar condiția este <code>v[i] &gt;= mx</code>. Ce se schimbă?</p></div><pre data-lang="python"><code>v = [3, 8, 2, 8, 5]
+mx = v[0]; poz = 0
+for i in range(1, 5):
+    if v[i] &gt;= mx:
+        mx = v[i]; poz = i</code></pre><div class="tbl trace-t"><table><tr><th>i</th><th>mx</th><th>poz</th></tr><tr><td><input type="text" inputmode="text" aria-label="i, pasul 1" data-i="0" data-j="0"></td><td><input type="text" inputmode="text" aria-label="mx, pasul 1" data-i="0" data-j="1"></td><td><input type="text" inputmode="text" aria-label="poz, pasul 1" data-i="0" data-j="2"></td></tr><tr><td><input type="text" inputmode="text" aria-label="i, pasul 2" data-i="1" data-j="0"></td><td><input type="text" inputmode="text" aria-label="mx, pasul 2" data-i="1" data-j="1"></td><td><input type="text" inputmode="text" aria-label="poz, pasul 2" data-i="1" data-j="2"></td></tr><tr><td><input type="text" inputmode="text" aria-label="i, pasul 3" data-i="2" data-j="0"></td><td><input type="text" inputmode="text" aria-label="mx, pasul 3" data-i="2" data-j="1"></td><td><input type="text" inputmode="text" aria-label="poz, pasul 3" data-i="2" data-j="2"></td></tr><tr><td><input type="text" inputmode="text" aria-label="i, pasul 4" data-i="3" data-j="0"></td><td><input type="text" inputmode="text" aria-label="mx, pasul 4" data-i="3" data-j="1"></td><td><input type="text" inputmode="text" aria-label="poz, pasul 4" data-i="3" data-j="2"></td></tr></table></div><div class="ide-bar"><button type="button" class="btn btn-primary x-check">Verifică tabelul</button><button type="button" class="btn btn-link x-show">Arată răspunsul</button></div><div class="res" hidden></div></div>
+<div class="ex parsons" id="x4-e3" data-x="x4-e3"><div class="ex-h"><b>Puzzle 4.3</b><span>Cel mai mare număr par</span><span class="lvl">ordonează</span><span class="st" aria-live="polite"></span></div><div><p>Afișează cel mai mare număr par din listă sau <code>nu exista</code>.</p></div><ol class="pz" aria-label="Liniile programului, în ordinea curentă"></ol><div class="ide-bar"><button type="button" class="btn btn-primary x-check">Verifică ordinea</button><button type="button" class="btn btn-link x-show">Arată ordinea corectă</button><button type="button" class="btn btn-link x-reset">Amestecă din nou</button></div><div class="res" hidden></div></div>
+<div class="ex task" id="x4-e4" data-ex="x4-e4"><div class="ex-h"><b>Exercițiul 4.4</b><span>Ultima poziție a minimului</span><span class="lvl">ușor</span><span class="st" aria-live="polite"></span></div><p>Pe o linie, numere întregi. Afișează valoarea minimă și <strong>ultima</strong> poziție (de la 1) pe care apare.</p><p class="io-lbl ex-lbl">Exemplu</p><div class="io-grid"><div><p class="io-lbl">Intrare</p><pre class="out" data-lang="intrare"><code>4 1 7 1 9</code></pre></div><div><p class="io-lbl">Ieșire</p><pre class="out" data-lang="ieșire"><code>1 4</code></pre></div></div><div class="ide"><textarea placeholder="# Scrie programul aici" spellcheck="false" autocapitalize="off" aria-label="Editor de cod pentru exercițiul 4.4"></textarea><div class="ide-bar"><button type="button" class="btn btn-primary b-check">Verifică</button><button type="button" class="btn btn-ghost b-run">Rulează cu intrarea</button><button type="button" class="btn btn-link b-sol">Arată soluția</button><button type="button" class="btn btn-link b-reset">Resetează</button></div><details class="stdin"><summary>Intrare pentru „Rulează”</summary><textarea class="in" spellcheck="false" aria-label="Date de intrare">4 1 7 1 9</textarea></details><div class="res" hidden></div></div></div>
+<div class="ex task" id="x4-e5" data-ex="x4-e5"><div class="ex-h"><b>Exercițiul 4.5</b><span>Cea mai mare diferență între vecini</span><span class="lvl">mediu</span><span class="st" aria-live="polite"></span></div><p>Pe o linie, cel puțin două numere întregi. Afișează cea mai mare diferență, în valoare absolută, dintre două elemente alăturate, și poziția (de la 1) a primului element al perechii (prima, la egalitate).</p><p class="io-lbl ex-lbl">Exemplu</p><div class="io-grid"><div><p class="io-lbl">Intrare</p><pre class="out" data-lang="intrare"><code>3 10 4 4 12</code></pre></div><div><p class="io-lbl">Ieșire</p><pre class="out" data-lang="ieșire"><code>8 4</code></pre></div></div><div class="ide"><textarea placeholder="# Scrie programul aici" spellcheck="false" autocapitalize="off" aria-label="Editor de cod pentru exercițiul 4.5"></textarea><div class="ide-bar"><button type="button" class="btn btn-primary b-check">Verifică</button><button type="button" class="btn btn-ghost b-run">Rulează cu intrarea</button><button type="button" class="btn btn-link b-sol">Arată soluția</button><button type="button" class="btn btn-link b-reset">Resetează</button></div><details class="stdin"><summary>Intrare pentru „Rulează”</summary><textarea class="in" spellcheck="false" aria-label="Date de intrare">3 10 4 4 12</textarea></details><div class="res" hidden></div></div></div>
+<div class="quiz" data-quiz><h3>Test de verificare <span class="score"></span></h3><fieldset class="q" data-a="1"><legend>1. De ce nu inițializezi maximul cu 0?</legend><div class="opts"><button type="button">e mai lent</button><button type="button">toate valorile pot fi negative</button><button type="button">Python nu permite</button><button type="button">nu contează</button></div><p class="why" hidden>Pentru [-5, -2] ai obține 0, care nici nu e în listă.</p></fieldset><fieldset class="q" data-a="1"><legend>2. Ce condiție păstrează ULTIMA poziție a maximului?</legend><div class="opts"><button type="button">v[i] > mx</button><button type="button">v[i] >= mx</button><button type="button">v[i] < mx</button><button type="button">v[i] == mx</button></div><p class="why" hidden>Egalitatea actualizează poziția.</p></fieldset><fieldset class="q" data-a="2"><legend>3. Pentru „cel mai mic număr impar”, cum pornești?</legend><div class="opts"><button type="button">mn = v[0]</button><button type="button">mn = 0</button><button type="button">mn = None și verifici la fiecare impar</button><button type="button">mn = 10</button></div><p class="why" hidden>Primul element poate să nu fie impar.</p></fieldset></div>
+<div class="done-row"><label class="done-toggle"><input type="checkbox" data-done="x4"> Am terminat lecția</label></div><nav class="pn"><a href="#x3" class="btn btn-ghost">← 3. Tipar: numărare, sumă, produs</a><a href="#x5" class="btn btn-primary">5. Tipar: căutare și verificare →</a></nav></section>
+<section class="lesson" id="x5" aria-labelledby="x5-t"><div class="les-head"><span class="les-nr">5</span><div><h2 id="x5-t">Tiparul 3: CĂUTARE și VERIFICARE („există?”, „toate?”)</h2><p class="les-prog">Programa cap. 3 (*): serii de valori; cap. 2: structuri fundamentale</p></div></div>
+<div class="obj"><h3>La finalul lecției vei ști</h3><ul><li>variabila-fanion (True/False)</li><li>„există” = căutăm un exemplu; „toate” = căutăm un contraexemplu</li><li>oprirea la prima găsire (break)</li></ul></div>
+<div class="note"><b>Cum lucrezi aici (10–15 minute pe lecție):</b> o singură idee pe lecție. Citește „Semne”, apoi șablonul, apoi fă <b>întâi tabelul de urmărire</b> (cu pixul pe hârtie, apoi îl completezi aici), apoi puzzle-ul, abia apoi problema. Dacă te pierzi, revino la tabel: logica „sare” atunci când încercăm să ținem totul în minte – pe hârtie nu sare.</div><p><b>Semne:</b> „verificați dacă…”, „există…?”, „toate…?”, „este prim / palindrom / ordonat…?”, „prima poziție…”.</p><pre data-lang="șablon"><code># EXISTĂ un element cu proprietatea P?        # TOATE elementele au proprietatea P?
+gasit = False                                    ok = True
+for x in v:                                      for x in v:
+    if P(x):                                         if not P(x):        # un contraexemplu
+        gasit = True                                     ok = False
+        break                                            break
+print("DA" if gasit else "NU")                   print("DA" if ok else "NU")</code></pre>
+<p><b>Truc:</b> „toate sunt P” este același lucru cu „nu există niciunul care să nu fie P”. Nu decide „DA” în interiorul buclei la primul element bun – decizia pentru „toate” se ia abia după buclă.</p>
+<h3 class="sec">Exerciții</h3><p class="hint">La exercițiile de programare scrii codul în editor și apeși <b>Verifică</b>: pagina îl rulează pe mai multe teste. Citește datele exact cum cere enunțul și afișează doar ce se cere (mesajele din <code>input("...")</code> nu contează).</p>
+<div class="ex trace" id="x5-e1" data-x="x5-e1"><div class="ex-h"><b>Urmărire 5.1</b><span>Verificarea ordonării</span><span class="lvl">pas cu pas</span><span class="st" aria-live="polite"></span></div><div><p>Pentru v = [2, 5, 5, 9, 4, 10], completează i și ok după fiecare iterație (bucla se oprește la break).</p></div><pre data-lang="python"><code>v = [2, 5, 5, 9, 4, 10]
+ok = True
+for i in range(1, len(v)):
+    if v[i] &lt; v[i - 1]:
+        ok = False
+        break</code></pre><div class="tbl trace-t"><table><tr><th>i</th><th>ok</th></tr><tr><td><input type="text" inputmode="text" aria-label="i, pasul 1" data-i="0" data-j="0"></td><td><input type="text" inputmode="text" aria-label="ok, pasul 1" data-i="0" data-j="1"></td></tr><tr><td><input type="text" inputmode="text" aria-label="i, pasul 2" data-i="1" data-j="0"></td><td><input type="text" inputmode="text" aria-label="ok, pasul 2" data-i="1" data-j="1"></td></tr><tr><td><input type="text" inputmode="text" aria-label="i, pasul 3" data-i="2" data-j="0"></td><td><input type="text" inputmode="text" aria-label="ok, pasul 3" data-i="2" data-j="1"></td></tr><tr><td><input type="text" inputmode="text" aria-label="i, pasul 4" data-i="3" data-j="0"></td><td><input type="text" inputmode="text" aria-label="ok, pasul 4" data-i="3" data-j="1"></td></tr></table></div><div class="ide-bar"><button type="button" class="btn btn-primary x-check">Verifică tabelul</button><button type="button" class="btn btn-link x-show">Arată răspunsul</button></div><div class="res" hidden></div></div>
+<div class="ex parsons" id="x5-e2" data-x="x5-e2"><div class="ex-h"><b>Puzzle 5.2</b><span>Număr prim</span><span class="lvl">ordonează</span><span class="st" aria-live="polite"></span></div><div><p>Programul afișează DA dacă n este prim. Atenție la ordinea condițiilor.</p></div><ol class="pz" aria-label="Liniile programului, în ordinea curentă"></ol><div class="ide-bar"><button type="button" class="btn btn-primary x-check">Verifică ordinea</button><button type="button" class="btn btn-link x-show">Arată ordinea corectă</button><button type="button" class="btn btn-link x-reset">Amestecă din nou</button></div><div class="res" hidden></div></div>
+<div class="ex task" id="x5-e3" data-ex="x5-e3"><div class="ex-h"><b>Exercițiul 5.3</b><span>Toate pare?</span><span class="lvl">ușor</span><span class="st" aria-live="polite"></span></div><p>Pe o linie, numere întregi. Afișează <code>DA</code> dacă toate sunt pare, altfel <code>NU</code> și prima poziție (de la 1) a unui număr impar.</p><p class="io-lbl ex-lbl">Exemplu</p><div class="io-grid"><div><p class="io-lbl">Intrare</p><pre class="out" data-lang="intrare"><code>2 4 7 8 9</code></pre></div><div><p class="io-lbl">Ieșire</p><pre class="out" data-lang="ieșire"><code>NU 3</code></pre></div></div><div class="ide"><textarea placeholder="# Scrie programul aici" spellcheck="false" autocapitalize="off" aria-label="Editor de cod pentru exercițiul 5.3"></textarea><div class="ide-bar"><button type="button" class="btn btn-primary b-check">Verifică</button><button type="button" class="btn btn-ghost b-run">Rulează cu intrarea</button><button type="button" class="btn btn-link b-sol">Arată soluția</button><button type="button" class="btn btn-link b-reset">Resetează</button></div><details class="stdin"><summary>Intrare pentru „Rulează”</summary><textarea class="in" spellcheck="false" aria-label="Date de intrare">2 4 7 8 9</textarea></details><div class="res" hidden></div></div></div>
+<div class="ex task" id="x5-e4" data-ex="x5-e4"><div class="ex-h"><b>Exercițiul 5.4</b><span>Există o pereche de vecini egali?</span><span class="lvl">ușor</span><span class="st" aria-live="polite"></span></div><p>Pe o linie, numere întregi. Afișează <code>DA</code> dacă există două elemente alăturate egale, altfel <code>NU</code>.</p><p class="io-lbl ex-lbl">Exemplu</p><div class="io-grid"><div><p class="io-lbl">Intrare</p><pre class="out" data-lang="intrare"><code>1 2 2 3</code></pre></div><div><p class="io-lbl">Ieșire</p><pre class="out" data-lang="ieșire"><code>DA</code></pre></div></div><div class="ide"><textarea placeholder="# Scrie programul aici" spellcheck="false" autocapitalize="off" aria-label="Editor de cod pentru exercițiul 5.4"></textarea><div class="ide-bar"><button type="button" class="btn btn-primary b-check">Verifică</button><button type="button" class="btn btn-ghost b-run">Rulează cu intrarea</button><button type="button" class="btn btn-link b-sol">Arată soluția</button><button type="button" class="btn btn-link b-reset">Resetează</button></div><details class="stdin"><summary>Intrare pentru „Rulează”</summary><textarea class="in" spellcheck="false" aria-label="Date de intrare">1 2 2 3</textarea></details><div class="res" hidden></div></div></div>
+<div class="quiz" data-quiz><h3>Test de verificare <span class="score"></span></h3><fieldset class="q" data-a="1"><legend>1. Pentru „toate elementele sunt pozitive”, cauți:</legend><div class="opts"><button type="button">un element pozitiv</button><button type="button">un element care NU este pozitiv</button><button type="button">maximul</button><button type="button">suma</button></div><p class="why" hidden>Un singur contraexemplu e suficient pentru NU.</p></fieldset><fieldset class="q" data-a="1"><legend>2. Ce valoare inițială are fanionul pentru „există”?</legend><div class="opts"><button type="button">True</button><button type="button">False</button><button type="button">0</button><button type="button">None</button></div><p class="why" hidden>Presupui că nu există, până găsești.</p></fieldset><fieldset class="q" data-a="1"><legend>3. De ce e greșit să afișezi „DA” în buclă, la primul element bun, pentru „toate”?</legend><div class="opts"><button type="button">e prea lent</button><button type="button">următoarele elemente pot strica proprietatea</button><button type="button">nu e greșit</button><button type="button">Python nu permite</button></div><p class="why" hidden>Decizia pentru „toate” se ia după ce verifici tot.</p></fieldset></div>
+<div class="done-row"><label class="done-toggle"><input type="checkbox" data-done="x5"> Am terminat lecția</label></div><nav class="pn"><a href="#x4" class="btn btn-ghost">← 4. Tipar: minim și maxim</a><a href="#x6" class="btn btn-primary">6. Tipar: cifrele unui număr →</a></nav></section>
+<section class="lesson" id="x6" aria-labelledby="x6-t"><div class="les-head"><span class="les-nr">6</span><div><h2 id="x6-t">Tiparul 4: CIFRE – extragere și construire de numere</h2><p class="les-prog">Programa cap. 3 (*): cifre ale unui număr</p></div></div>
+<div class="obj"><h3>La finalul lecției vei ști</h3><ul><li>extragerea cifrelor cu % 10 și // 10</li><li>construirea oglinditului (r = r * 10 + c)</li><li>construirea unui număr din cifrele selectate, în ordinea inițială (cu p = 1, 10, 100…)</li></ul></div>
+<div class="note"><b>Cum lucrezi aici (10–15 minute pe lecție):</b> o singură idee pe lecție. Citește „Semne”, apoi șablonul, apoi fă <b>întâi tabelul de urmărire</b> (cu pixul pe hârtie, apoi îl completezi aici), apoi puzzle-ul, abia apoi problema. Dacă te pierzi, revino la tabel: logica „sare” atunci când încercăm să ținem totul în minte – pe hârtie nu sare.</div><pre data-lang="șablon"><code>while n &gt; 0:
+    c = n % 10        # ultima cifră
+    # ... prelucrez cifra c ...
+    n = n // 10       # tai ultima cifră
+
+# OGLINDIT:                       # CIFRELE SELECTATE, în ordinea din n:
+r = 0                             r, p = 0, 1
+while n &gt; 0:                      while n &gt; 0:
+    r = r * 10 + n % 10               c = n % 10
+    n //= 10                          if conditie(c):
+                                          r = r + c * p
+                                          p = p * 10
+                                      n //= 10</code></pre>
+<p><b>De ce două formule?</b> Cifrele vin de la dreapta la stânga. <code>r * 10 + c</code> le pune <em>în dreapta</em> rezultatului (deci inversează ordinea); <code>c * p</code> le pune <em>în stânga</em> (deci păstrează ordinea). <b>Capcane:</b> n = 0 (bucla nu rulează); bucla „distruge” n – salvează o copie dacă mai ai nevoie de el.</p>
+<h3 class="sec">Exerciții</h3><p class="hint">La exercițiile de programare scrii codul în editor și apeși <b>Verifică</b>: pagina îl rulează pe mai multe teste. Citește datele exact cum cere enunțul și afișează doar ce se cere (mesajele din <code>input("...")</code> nu contează).</p>
+<div class="ex trace" id="x6-e1" data-x="x6-e1"><div class="ex-h"><b>Urmărire 6.1</b><span>Oglinditul lui 3504</span><span class="lvl">pas cu pas</span><span class="st" aria-live="polite"></span></div><div><p>Completează n și r după fiecare iterație.</p></div><pre data-lang="python"><code>n = 3504
+r = 0
+while n &gt; 0:
+    r = r * 10 + n % 10
+    n = n // 10</code></pre><div class="tbl trace-t"><table><tr><th>n</th><th>r</th></tr><tr><td><input type="text" inputmode="text" aria-label="n, pasul 1" data-i="0" data-j="0"></td><td><input type="text" inputmode="text" aria-label="r, pasul 1" data-i="0" data-j="1"></td></tr><tr><td><input type="text" inputmode="text" aria-label="n, pasul 2" data-i="1" data-j="0"></td><td><input type="text" inputmode="text" aria-label="r, pasul 2" data-i="1" data-j="1"></td></tr><tr><td><input type="text" inputmode="text" aria-label="n, pasul 3" data-i="2" data-j="0"></td><td><input type="text" inputmode="text" aria-label="r, pasul 3" data-i="2" data-j="1"></td></tr><tr><td><input type="text" inputmode="text" aria-label="n, pasul 4" data-i="3" data-j="0"></td><td><input type="text" inputmode="text" aria-label="r, pasul 4" data-i="3" data-j="1"></td></tr></table></div><div class="ide-bar"><button type="button" class="btn btn-primary x-check">Verifică tabelul</button><button type="button" class="btn btn-link x-show">Arată răspunsul</button></div><div class="res" hidden></div></div>
+<div class="ex trace" id="x6-e2" data-x="x6-e2"><div class="ex-h"><b>Urmărire 6.2</b><span>Cifrele impare, în ordine</span><span class="lvl">pas cu pas</span><span class="st" aria-live="polite"></span></div><div><p>Pentru n = 52381, completează c, r, p, n după fiecare iterație.</p></div><pre data-lang="python"><code>n = 52381
+r, p = 0, 1
+while n &gt; 0:
+    c = n % 10
+    if c % 2 == 1:
+        r = r + c * p
+        p = p * 10
+    n = n // 10</code></pre><div class="tbl trace-t"><table><tr><th>c</th><th>r</th><th>p</th><th>n</th></tr><tr><td><input type="text" inputmode="text" aria-label="c, pasul 1" data-i="0" data-j="0"></td><td><input type="text" inputmode="text" aria-label="r, pasul 1" data-i="0" data-j="1"></td><td><input type="text" inputmode="text" aria-label="p, pasul 1" data-i="0" data-j="2"></td><td><input type="text" inputmode="text" aria-label="n, pasul 1" data-i="0" data-j="3"></td></tr><tr><td><input type="text" inputmode="text" aria-label="c, pasul 2" data-i="1" data-j="0"></td><td><input type="text" inputmode="text" aria-label="r, pasul 2" data-i="1" data-j="1"></td><td><input type="text" inputmode="text" aria-label="p, pasul 2" data-i="1" data-j="2"></td><td><input type="text" inputmode="text" aria-label="n, pasul 2" data-i="1" data-j="3"></td></tr><tr><td><input type="text" inputmode="text" aria-label="c, pasul 3" data-i="2" data-j="0"></td><td><input type="text" inputmode="text" aria-label="r, pasul 3" data-i="2" data-j="1"></td><td><input type="text" inputmode="text" aria-label="p, pasul 3" data-i="2" data-j="2"></td><td><input type="text" inputmode="text" aria-label="n, pasul 3" data-i="2" data-j="3"></td></tr><tr><td><input type="text" inputmode="text" aria-label="c, pasul 4" data-i="3" data-j="0"></td><td><input type="text" inputmode="text" aria-label="r, pasul 4" data-i="3" data-j="1"></td><td><input type="text" inputmode="text" aria-label="p, pasul 4" data-i="3" data-j="2"></td><td><input type="text" inputmode="text" aria-label="n, pasul 4" data-i="3" data-j="3"></td></tr><tr><td><input type="text" inputmode="text" aria-label="c, pasul 5" data-i="4" data-j="0"></td><td><input type="text" inputmode="text" aria-label="r, pasul 5" data-i="4" data-j="1"></td><td><input type="text" inputmode="text" aria-label="p, pasul 5" data-i="4" data-j="2"></td><td><input type="text" inputmode="text" aria-label="n, pasul 5" data-i="4" data-j="3"></td></tr></table></div><div class="ide-bar"><button type="button" class="btn btn-primary x-check">Verifică tabelul</button><button type="button" class="btn btn-link x-show">Arată răspunsul</button></div><div class="res" hidden></div></div>
+<div class="ex parsons" id="x6-e3" data-x="x6-e3"><div class="ex-h"><b>Puzzle 6.3</b><span>Palindrom</span><span class="lvl">ordonează</span><span class="st" aria-live="polite"></span></div><div><p>Afișează DA dacă n este palindrom.</p></div><ol class="pz" aria-label="Liniile programului, în ordinea curentă"></ol><div class="ide-bar"><button type="button" class="btn btn-primary x-check">Verifică ordinea</button><button type="button" class="btn btn-link x-show">Arată ordinea corectă</button><button type="button" class="btn btn-link x-reset">Amestecă din nou</button></div><div class="res" hidden></div></div>
+<div class="ex task" id="x6-e4" data-ex="x6-e4"><div class="ex-h"><b>Exercițiul 6.4</b><span>Cifra maximă și de câte ori apare</span><span class="lvl">ușor</span><span class="st" aria-live="polite"></span></div><p>Se citește n natural (poate fi 0). Afișează cifra maximă și numărul ei de apariții.</p><p class="io-lbl ex-lbl">Exemplu</p><div class="io-grid"><div><p class="io-lbl">Intrare</p><pre class="out" data-lang="intrare"><code>39193</code></pre></div><div><p class="io-lbl">Ieșire</p><pre class="out" data-lang="ieșire"><code>9 2</code></pre></div></div><div class="ide"><textarea placeholder="# Scrie programul aici" spellcheck="false" autocapitalize="off" aria-label="Editor de cod pentru exercițiul 6.4"></textarea><div class="ide-bar"><button type="button" class="btn btn-primary b-check">Verifică</button><button type="button" class="btn btn-ghost b-run">Rulează cu intrarea</button><button type="button" class="btn btn-link b-sol">Arată soluția</button><button type="button" class="btn btn-link b-reset">Resetează</button></div><details class="stdin"><summary>Intrare pentru „Rulează”</summary><textarea class="in" spellcheck="false" aria-label="Date de intrare">39193</textarea></details><div class="res" hidden></div></div></div>
+<div class="ex task" id="x6-e5" data-ex="x6-e5"><div class="ex-h"><b>Exercițiul 6.5</b><span>Dublarea cifrelor pare</span><span class="lvl">mediu</span><span class="st" aria-live="polite"></span></div><p>Se citește n natural. Afișează numărul obținut prin scrierea de două ori a fiecărei cifre pare (în ordinea din n). Exemplu: 2306 → 2230066.</p><p class="io-lbl ex-lbl">Exemplu</p><div class="io-grid"><div><p class="io-lbl">Intrare</p><pre class="out" data-lang="intrare"><code>2306</code></pre></div><div><p class="io-lbl">Ieșire</p><pre class="out" data-lang="ieșire"><code>2230066</code></pre></div></div><div class="ide"><textarea placeholder="# Scrie programul aici" spellcheck="false" autocapitalize="off" aria-label="Editor de cod pentru exercițiul 6.5"></textarea><div class="ide-bar"><button type="button" class="btn btn-primary b-check">Verifică</button><button type="button" class="btn btn-ghost b-run">Rulează cu intrarea</button><button type="button" class="btn btn-link b-sol">Arată soluția</button><button type="button" class="btn btn-link b-reset">Resetează</button></div><details class="stdin"><summary>Intrare pentru „Rulează”</summary><textarea class="in" spellcheck="false" aria-label="Date de intrare">2306</textarea></details><div class="res" hidden></div></div></div>
+<div class="quiz" data-quiz><h3>Test de verificare <span class="score"></span></h3><fieldset class="q" data-a="1"><legend>1. Ce întoarce <code>4072 // 10</code>?</legend><div class="opts"><button type="button">2</button><button type="button">407</button><button type="button">4072</button><button type="button">40</button></div><p class="why" hidden>Taie ultima cifră.</p></fieldset><fieldset class="q" data-a="1"><legend>2. Cu ce formulă construiești oglinditul?</legend><div class="opts"><button type="button">r = r + c * p</button><button type="button">r = r * 10 + c</button><button type="button">r = c * 10 + r</button><button type="button">r = r // 10</button></div><p class="why" hidden>Fiecare cifră nouă se pune în dreapta.</p></fieldset><fieldset class="q" data-a="1"><legend>3. Câte iterații face bucla de cifre pentru n = 0?</legend><div class="opts"><button type="button">1</button><button type="button">0</button><button type="button">10</button><button type="button">infinit</button></div><p class="why" hidden>Condiția n > 0 este falsă de la început.</p></fieldset></div>
+<div class="done-row"><label class="done-toggle"><input type="checkbox" data-done="x6"> Am terminat lecția</label></div><nav class="pn"><a href="#x5" class="btn btn-ghost">← 5. Tipar: căutare și verificare</a><a href="#x7" class="btn btn-primary">7. Tipar: frecvențe →</a></nav></section>
+<section class="lesson" id="x7" aria-labelledby="x7-t"><div class="les-head"><span class="les-nr">7</span><div><h2 id="x7-t">Tiparul 5: FRECVENȚE (vector sau dicționar de apariții)</h2><p class="les-prog">Programa cap. 1 (*): listă de frecvențe, dicționar; cap. 3 (*): sortare cu listă de frecvențe</p></div></div>
+<div class="obj"><h3>La finalul lecției vei ști</h3><ul><li>când folosești o listă de frecvențe (valori mici) și când un dicționar</li><li>„cea mai frecventă valoare”, „valori care nu apar”, „sortare prin numărare”</li><li>de ce este eficient (o singură parcurgere)</li></ul></div>
+<div class="note"><b>Cum lucrezi aici (10–15 minute pe lecție):</b> o singură idee pe lecție. Citește „Semne”, apoi șablonul, apoi fă <b>întâi tabelul de urmărire</b> (cu pixul pe hârtie, apoi îl completezi aici), apoi puzzle-ul, abia apoi problema. Dacă te pierzi, revino la tabel: logica „sare” atunci când încercăm să ținem totul în minte – pe hârtie nu sare.</div><p><b>Semne:</b> „de câte ori apare”, „cea mai frecventă”, „care nu apar”, „distincte”, valori dintr-un interval mic (cifre, note, numere de două cifre), „algoritm eficient”.</p><pre data-lang="șablon"><code>f = [0] * 10                 # câte o cutie pentru fiecare valoare posibilă 0..9
+for x in v:
+    f[x] = f[x] + 1          # „pun o bilă” în cutia lui x
+# după o singură parcurgere știu totul despre apariții:
+for val in range(10):
+    if f[val] &gt; 0:
+        print(val, "apare de", f[val], "ori")</code></pre>
+<p>Pentru valori mari sau texte se folosește un dicționar: <code>f[x] = f.get(x, 0) + 1</code>. La Subiectul II.2, „vectorul de frecvență” este răspunsul clasic pentru „algoritm eficient”: timp liniar, memorie cât numărul de valori posibile.</p>
+<h3 class="sec">Exerciții</h3><p class="hint">La exercițiile de programare scrii codul în editor și apeși <b>Verifică</b>: pagina îl rulează pe mai multe teste. Citește datele exact cum cere enunțul și afișează doar ce se cere (mesajele din <code>input("...")</code> nu contează).</p>
+<div class="ex trace" id="x7-e1" data-x="x7-e1"><div class="ex-h"><b>Urmărire 7.1</b><span>Lista de frecvențe</span><span class="lvl">pas cu pas</span><span class="st" aria-live="polite"></span></div><div><p>Pentru notele [7, 9, 7, 10, 9, 7], completează x, f[7], f[9], f[10] după fiecare iterație.</p></div><pre data-lang="python"><code>f = [0] * 11
+for x in [7, 9, 7, 10, 9, 7]:
+    f[x] = f[x] + 1</code></pre><div class="tbl trace-t"><table><tr><th>x</th><th>f[7]</th><th>f[9]</th><th>f[10]</th></tr><tr><td><input type="text" inputmode="text" aria-label="x, pasul 1" data-i="0" data-j="0"></td><td><input type="text" inputmode="text" aria-label="f[7], pasul 1" data-i="0" data-j="1"></td><td><input type="text" inputmode="text" aria-label="f[9], pasul 1" data-i="0" data-j="2"></td><td><input type="text" inputmode="text" aria-label="f[10], pasul 1" data-i="0" data-j="3"></td></tr><tr><td><input type="text" inputmode="text" aria-label="x, pasul 2" data-i="1" data-j="0"></td><td><input type="text" inputmode="text" aria-label="f[7], pasul 2" data-i="1" data-j="1"></td><td><input type="text" inputmode="text" aria-label="f[9], pasul 2" data-i="1" data-j="2"></td><td><input type="text" inputmode="text" aria-label="f[10], pasul 2" data-i="1" data-j="3"></td></tr><tr><td><input type="text" inputmode="text" aria-label="x, pasul 3" data-i="2" data-j="0"></td><td><input type="text" inputmode="text" aria-label="f[7], pasul 3" data-i="2" data-j="1"></td><td><input type="text" inputmode="text" aria-label="f[9], pasul 3" data-i="2" data-j="2"></td><td><input type="text" inputmode="text" aria-label="f[10], pasul 3" data-i="2" data-j="3"></td></tr><tr><td><input type="text" inputmode="text" aria-label="x, pasul 4" data-i="3" data-j="0"></td><td><input type="text" inputmode="text" aria-label="f[7], pasul 4" data-i="3" data-j="1"></td><td><input type="text" inputmode="text" aria-label="f[9], pasul 4" data-i="3" data-j="2"></td><td><input type="text" inputmode="text" aria-label="f[10], pasul 4" data-i="3" data-j="3"></td></tr><tr><td><input type="text" inputmode="text" aria-label="x, pasul 5" data-i="4" data-j="0"></td><td><input type="text" inputmode="text" aria-label="f[7], pasul 5" data-i="4" data-j="1"></td><td><input type="text" inputmode="text" aria-label="f[9], pasul 5" data-i="4" data-j="2"></td><td><input type="text" inputmode="text" aria-label="f[10], pasul 5" data-i="4" data-j="3"></td></tr><tr><td><input type="text" inputmode="text" aria-label="x, pasul 6" data-i="5" data-j="0"></td><td><input type="text" inputmode="text" aria-label="f[7], pasul 6" data-i="5" data-j="1"></td><td><input type="text" inputmode="text" aria-label="f[9], pasul 6" data-i="5" data-j="2"></td><td><input type="text" inputmode="text" aria-label="f[10], pasul 6" data-i="5" data-j="3"></td></tr></table></div><div class="ide-bar"><button type="button" class="btn btn-primary x-check">Verifică tabelul</button><button type="button" class="btn btn-link x-show">Arată răspunsul</button></div><div class="res" hidden></div></div>
+<div class="ex parsons" id="x7-e2" data-x="x7-e2"><div class="ex-h"><b>Puzzle 7.2</b><span>Cifrele care nu apar</span><span class="lvl">ordonează</span><span class="st" aria-live="polite"></span></div><div><p>Afișează cifrele care nu apar în n (crescător).</p></div><ol class="pz" aria-label="Liniile programului, în ordinea curentă"></ol><div class="ide-bar"><button type="button" class="btn btn-primary x-check">Verifică ordinea</button><button type="button" class="btn btn-link x-show">Arată ordinea corectă</button><button type="button" class="btn btn-link x-reset">Amestecă din nou</button></div><div class="res" hidden></div></div>
+<div class="ex task" id="x7-e3" data-ex="x7-e3"><div class="ex-h"><b>Exercițiul 7.3</b><span>Nota cea mai frecventă</span><span class="lvl">ușor</span><span class="st" aria-live="polite"></span></div><p>Pe prima linie n, pe a doua n note (1–10). Afișează nota cea mai frecventă (cea mai mare, la egalitate) și frecvența ei.</p><p class="io-lbl ex-lbl">Exemplu</p><div class="io-grid"><div><p class="io-lbl">Intrare</p><pre class="out" data-lang="intrare"><code>8
+7 9 10 7 5 9 7 8</code></pre></div><div><p class="io-lbl">Ieșire</p><pre class="out" data-lang="ieșire"><code>7 3</code></pre></div></div><div class="ide"><textarea placeholder="# Scrie programul aici" spellcheck="false" autocapitalize="off" aria-label="Editor de cod pentru exercițiul 7.3"></textarea><div class="ide-bar"><button type="button" class="btn btn-primary b-check">Verifică</button><button type="button" class="btn btn-ghost b-run">Rulează cu intrarea</button><button type="button" class="btn btn-link b-sol">Arată soluția</button><button type="button" class="btn btn-link b-reset">Resetează</button></div><details class="stdin"><summary>Intrare pentru „Rulează”</summary><textarea class="in" spellcheck="false" aria-label="Date de intrare">8
+7 9 10 7 5 9 7 8</textarea></details><div class="res" hidden></div></div></div>
+<div class="ex task" id="x7-e4" data-ex="x7-e4"><div class="ex-h"><b>Exercițiul 7.4</b><span>Sortare prin numărare</span><span class="lvl">mediu</span><span class="st" aria-live="polite"></span></div><p>Pe prima linie n, pe a doua n numere din [0, 100]. Afișează-le sortate crescător folosind o listă de frecvențe (fără sort).</p><p class="io-lbl ex-lbl">Exemplu</p><div class="io-grid"><div><p class="io-lbl">Intrare</p><pre class="out" data-lang="intrare"><code>6
+5 100 0 5 42 7</code></pre></div><div><p class="io-lbl">Ieșire</p><pre class="out" data-lang="ieșire"><code>0 5 5 7 42 100</code></pre></div></div><div class="ide"><textarea placeholder="# Scrie programul aici" spellcheck="false" autocapitalize="off" aria-label="Editor de cod pentru exercițiul 7.4"></textarea><div class="ide-bar"><button type="button" class="btn btn-primary b-check">Verifică</button><button type="button" class="btn btn-ghost b-run">Rulează cu intrarea</button><button type="button" class="btn btn-link b-sol">Arată soluția</button><button type="button" class="btn btn-link b-reset">Resetează</button></div><details class="stdin"><summary>Intrare pentru „Rulează”</summary><textarea class="in" spellcheck="false" aria-label="Date de intrare">6
+5 100 0 5 42 7</textarea></details><div class="res" hidden></div></div></div>
+<div class="quiz" data-quiz><h3>Test de verificare <span class="score"></span></h3><fieldset class="q" data-a="1"><legend>1. Pentru note de la 1 la 10, câte cutii are lista de frecvențe dacă folosești direct nota ca indice?</legend><div class="opts"><button type="button">10</button><button type="button">11 (indicii 0..10)</button><button type="button">100</button><button type="button">n</button></div><p class="why" hidden>Indicele 10 trebuie să existe.</p></fieldset><fieldset class="q" data-a="1"><legend>2. Care este avantajul listei de frecvențe?</legend><div class="opts"><button type="button">sortează orice tip de date</button><button type="button">o singură parcurgere a datelor, acces direct după valoare</button><button type="button">folosește memorie zero</button><button type="button">nu are</button></div><p class="why" hidden>Timp liniar.</p></fieldset><fieldset class="q" data-a="1"><legend>3. Pentru cuvinte, în loc de listă de frecvențe folosești:</legend><div class="opts"><button type="button">o mulțime</button><button type="button">un dicționar</button><button type="button">un tuplu</button><button type="button">un șir</button></div><p class="why" hidden>Cheia este cuvântul.</p></fieldset></div>
+<div class="done-row"><label class="done-toggle"><input type="checkbox" data-done="x7"> Am terminat lecția</label></div><nav class="pn"><a href="#x6" class="btn btn-ghost">← 6. Tipar: cifrele unui număr</a><a href="#x8" class="btn btn-primary">8. Tipar: vecini și secvențe →</a></nav></section>
+<section class="lesson" id="x8" aria-labelledby="x8-t"><div class="les-head"><span class="les-nr">8</span><div><h2 id="x8-t">Tiparul 6: ELEMENTE VECINE și SECVENȚE (platou, crescătoare, cea mai lungă)</h2><p class="les-prog">Programa cap. 3 (*): serii de valori</p></div></div>
+<div class="obj"><h3>La finalul lecției vei ști</h3><ul><li>compararea fiecărui element cu cel anterior</li><li>contorul curent + maximul (secvența cea mai lungă)</li><li>unde actualizezi maximul ca să nu ratezi ultima secvență</li></ul></div>
+<div class="note"><b>Cum lucrezi aici (10–15 minute pe lecție):</b> o singură idee pe lecție. Citește „Semne”, apoi șablonul, apoi fă <b>întâi tabelul de urmărire</b> (cu pixul pe hârtie, apoi îl completezi aici), apoi puzzle-ul, abia apoi problema. Dacă te pierzi, revino la tabel: logica „sare” atunci când încercăm să ținem totul în minte – pe hârtie nu sare.</div><p><b>Semne:</b> „consecutive”, „alăturate”, „secvență”, „cea mai lungă”, „platou”, „crescător”.</p><pre data-lang="șablon"><code>cur = best = 1
+for i in range(1, len(v)):
+    if v[i] &gt; v[i - 1]:      # condiția de „continuare” a secvenței
+        cur = cur + 1
+    else:
+        cur = 1              # secvența se rupe, încep una nouă
+    if cur &gt; best:           # verific la FIECARE pas (nu doar la rupere!)
+        best = cur</code></pre><p><b>Capcana clasică:</b> dacă actualizezi <code>best</code> doar în ramura <code>else</code> (când secvența se rupe), pierzi cea mai lungă secvență dacă ea este chiar la final.</p>
+<h3 class="sec">Exerciții</h3><p class="hint">La exercițiile de programare scrii codul în editor și apeși <b>Verifică</b>: pagina îl rulează pe mai multe teste. Citește datele exact cum cere enunțul și afișează doar ce se cere (mesajele din <code>input("...")</code> nu contează).</p>
+<div class="ex trace" id="x8-e1" data-x="x8-e1"><div class="ex-h"><b>Urmărire 8.1</b><span>Cea mai lungă secvență crescătoare</span><span class="lvl">pas cu pas</span><span class="st" aria-live="polite"></span></div><div><p>Pentru v = [1, 3, 5, 2, 4, 6, 8, 0], completează i, cur, best după fiecare iterație.</p></div><pre data-lang="python"><code>v = [1, 3, 5, 2, 4, 6, 8, 0]
+cur = best = 1
+for i in range(1, len(v)):
+    if v[i] &gt; v[i - 1]:
+        cur = cur + 1
+    else:
+        cur = 1
+    if cur &gt; best:
+        best = cur</code></pre><div class="tbl trace-t"><table><tr><th>i</th><th>cur</th><th>best</th></tr><tr><td><input type="text" inputmode="text" aria-label="i, pasul 1" data-i="0" data-j="0"></td><td><input type="text" inputmode="text" aria-label="cur, pasul 1" data-i="0" data-j="1"></td><td><input type="text" inputmode="text" aria-label="best, pasul 1" data-i="0" data-j="2"></td></tr><tr><td><input type="text" inputmode="text" aria-label="i, pasul 2" data-i="1" data-j="0"></td><td><input type="text" inputmode="text" aria-label="cur, pasul 2" data-i="1" data-j="1"></td><td><input type="text" inputmode="text" aria-label="best, pasul 2" data-i="1" data-j="2"></td></tr><tr><td><input type="text" inputmode="text" aria-label="i, pasul 3" data-i="2" data-j="0"></td><td><input type="text" inputmode="text" aria-label="cur, pasul 3" data-i="2" data-j="1"></td><td><input type="text" inputmode="text" aria-label="best, pasul 3" data-i="2" data-j="2"></td></tr><tr><td><input type="text" inputmode="text" aria-label="i, pasul 4" data-i="3" data-j="0"></td><td><input type="text" inputmode="text" aria-label="cur, pasul 4" data-i="3" data-j="1"></td><td><input type="text" inputmode="text" aria-label="best, pasul 4" data-i="3" data-j="2"></td></tr><tr><td><input type="text" inputmode="text" aria-label="i, pasul 5" data-i="4" data-j="0"></td><td><input type="text" inputmode="text" aria-label="cur, pasul 5" data-i="4" data-j="1"></td><td><input type="text" inputmode="text" aria-label="best, pasul 5" data-i="4" data-j="2"></td></tr><tr><td><input type="text" inputmode="text" aria-label="i, pasul 6" data-i="5" data-j="0"></td><td><input type="text" inputmode="text" aria-label="cur, pasul 6" data-i="5" data-j="1"></td><td><input type="text" inputmode="text" aria-label="best, pasul 6" data-i="5" data-j="2"></td></tr><tr><td><input type="text" inputmode="text" aria-label="i, pasul 7" data-i="6" data-j="0"></td><td><input type="text" inputmode="text" aria-label="cur, pasul 7" data-i="6" data-j="1"></td><td><input type="text" inputmode="text" aria-label="best, pasul 7" data-i="6" data-j="2"></td></tr></table></div><div class="ide-bar"><button type="button" class="btn btn-primary x-check">Verifică tabelul</button><button type="button" class="btn btn-link x-show">Arată răspunsul</button></div><div class="res" hidden></div></div>
+<div class="ex parsons" id="x8-e2" data-x="x8-e2"><div class="ex-h"><b>Puzzle 8.2</b><span>Câte platouri</span><span class="lvl">ordonează</span><span class="st" aria-live="polite"></span></div><div><p>Afișează numărul de platouri (secvențe maximale de cel puțin două elemente egale).</p></div><ol class="pz" aria-label="Liniile programului, în ordinea curentă"></ol><div class="ide-bar"><button type="button" class="btn btn-primary x-check">Verifică ordinea</button><button type="button" class="btn btn-link x-show">Arată ordinea corectă</button><button type="button" class="btn btn-link x-reset">Amestecă din nou</button></div><div class="res" hidden></div></div>
+<div class="ex task" id="x8-e3" data-ex="x8-e3"><div class="ex-h"><b>Exercițiul 8.3</b><span>Schimbări de semn</span><span class="lvl">ușor</span><span class="st" aria-live="polite"></span></div><p>Pe o linie, numere întregi nenule. Afișează de câte ori două elemente alăturate au semne diferite.</p><p class="io-lbl ex-lbl">Exemplu</p><div class="io-grid"><div><p class="io-lbl">Intrare</p><pre class="out" data-lang="intrare"><code>3 -1 -4 2 5 -6</code></pre></div><div><p class="io-lbl">Ieșire</p><pre class="out" data-lang="ieșire"><code>3</code></pre></div></div><div class="ide"><textarea placeholder="# Scrie programul aici" spellcheck="false" autocapitalize="off" aria-label="Editor de cod pentru exercițiul 8.3"></textarea><div class="ide-bar"><button type="button" class="btn btn-primary b-check">Verifică</button><button type="button" class="btn btn-ghost b-run">Rulează cu intrarea</button><button type="button" class="btn btn-link b-sol">Arată soluția</button><button type="button" class="btn btn-link b-reset">Resetează</button></div><details class="stdin"><summary>Intrare pentru „Rulează”</summary><textarea class="in" spellcheck="false" aria-label="Date de intrare">3 -1 -4 2 5 -6</textarea></details><div class="res" hidden></div></div></div>
+<div class="ex task" id="x8-e4" data-ex="x8-e4"><div class="ex-h"><b>Exercițiul 8.4</b><span>Cea mai lungă secvență de pare</span><span class="lvl">mediu</span><span class="st" aria-live="polite"></span></div><p>Pe o linie, numere naturale. Afișează lungimea celei mai lungi secvențe de elemente pare aflate pe poziții consecutive și poziția (de la 1) a primului ei element (prima, la egalitate; <code>0 0</code> dacă nu există).</p><p class="io-lbl ex-lbl">Exemplu</p><div class="io-grid"><div><p class="io-lbl">Intrare</p><pre class="out" data-lang="intrare"><code>1 2 4 3 6 8 10 5</code></pre></div><div><p class="io-lbl">Ieșire</p><pre class="out" data-lang="ieșire"><code>3 5</code></pre></div></div><div class="ide"><textarea placeholder="# Scrie programul aici" spellcheck="false" autocapitalize="off" aria-label="Editor de cod pentru exercițiul 8.4"></textarea><div class="ide-bar"><button type="button" class="btn btn-primary b-check">Verifică</button><button type="button" class="btn btn-ghost b-run">Rulează cu intrarea</button><button type="button" class="btn btn-link b-sol">Arată soluția</button><button type="button" class="btn btn-link b-reset">Resetează</button></div><details class="stdin"><summary>Intrare pentru „Rulează”</summary><textarea class="in" spellcheck="false" aria-label="Date de intrare">1 2 4 3 6 8 10 5</textarea></details><div class="res" hidden></div></div></div>
+<div class="quiz" data-quiz><h3>Test de verificare <span class="score"></span></h3><fieldset class="q" data-a="1"><legend>1. Unde actualizezi lungimea maximă?</legend><div class="opts"><button type="button">doar când secvența se rupe</button><button type="button">la fiecare pas</button><button type="button">doar la final</button><button type="button">înainte de buclă</button></div><p class="why" hidden>Altfel pierzi secvența de la final.</p></fieldset><fieldset class="q" data-a="0"><legend>2. „Elemente alăturate” înseamnă că lucrezi cu:</legend><div class="opts"><button type="button">v[i] și v[i - 1]</button><button type="button">v[0] și v[n - 1]</button><button type="button">v[i] și v[2i]</button><button type="button">maximul și minimul</button></div><p class="why" hidden>Vecinul anterior.</p></fieldset><fieldset class="q" data-a="1"><legend>3. Cu cât pornește lungimea secvenței curente pentru un șir nevid?</legend><div class="opts"><button type="button">0</button><button type="button">1</button><button type="button">n</button><button type="button">-1</button></div><p class="why" hidden>Primul element formează o secvență de lungime 1.</p></fieldset></div>
+<div class="done-row"><label class="done-toggle"><input type="checkbox" data-done="x8"> Am terminat lecția</label></div><nav class="pn"><a href="#x7" class="btn btn-ghost">← 7. Tipar: frecvențe</a><a href="#x9" class="btn btn-primary">9. Tipar: doi indici, interclasare →</a></nav></section>
+<section class="lesson" id="x9" aria-labelledby="x9-t"><div class="les-head"><span class="les-nr">9</span><div><h2 id="x9-t">Tiparul 7: DOI INDICI și INTERCLASARE</h2><p class="les-prog">Programa cap. 3 (*): metode de prelucrare a listelor sortate – interclasare, căutare binară</p></div></div>
+<div class="obj"><h3>La finalul lecției vei ști</h3><ul><li>doi indici care avansează independent</li><li>interclasarea a două liste sortate</li><li>căutarea binară ca „doi indici care se apropie”</li></ul></div>
+<div class="note"><b>Cum lucrezi aici (10–15 minute pe lecție):</b> o singură idee pe lecție. Citește „Semne”, apoi șablonul, apoi fă <b>întâi tabelul de urmărire</b> (cu pixul pe hârtie, apoi îl completezi aici), apoi puzzle-ul, abia apoi problema. Dacă te pierzi, revino la tabel: logica „sare” atunci când încercăm să ținem totul în minte – pe hârtie nu sare.</div><p><b>Semne:</b> „două liste sortate”, „reuniune/intersecție”, „ordonate crescător”, „pereche cu suma S”, „eficient” pe date sortate.</p><pre data-lang="șablon"><code>i = j = 0
+c = []
+while i &lt; len(a) and j &lt; len(b):     # cât timp ambele mai au elemente
+    if a[i] &lt;= b[j]:
+        c.append(a[i]); i += 1       # avansez doar indicele din care am luat
+    else:
+        c.append(b[j]); j += 1
+c = c + a[i:] + b[j:]                # una s-a terminat: copiez restul celeilalte</code></pre>
+<h3 class="sec">Exerciții</h3><p class="hint">La exercițiile de programare scrii codul în editor și apeși <b>Verifică</b>: pagina îl rulează pe mai multe teste. Citește datele exact cum cere enunțul și afișează doar ce se cere (mesajele din <code>input("...")</code> nu contează).</p>
+<div class="ex trace" id="x9-e1" data-x="x9-e1"><div class="ex-h"><b>Urmărire 9.1</b><span>Interclasare pas cu pas</span><span class="lvl">pas cu pas</span><span class="st" aria-live="polite"></span></div><div><p>a = [2, 5, 9], b = [3, 4, 10]. Completează i, j și elementul adăugat după fiecare iterație a buclei while.</p></div><pre data-lang="python"><code>a = [2, 5, 9]; b = [3, 4, 10]
+i = j = 0; c = []
+while i &lt; 3 and j &lt; 3:
+    if a[i] &lt;= b[j]:
+        c.append(a[i]); i += 1
+    else:
+        c.append(b[j]); j += 1</code></pre><div class="tbl trace-t"><table><tr><th>i</th><th>j</th><th>adăugat</th></tr><tr><td><input type="text" inputmode="text" aria-label="i, pasul 1" data-i="0" data-j="0"></td><td><input type="text" inputmode="text" aria-label="j, pasul 1" data-i="0" data-j="1"></td><td><input type="text" inputmode="text" aria-label="adăugat, pasul 1" data-i="0" data-j="2"></td></tr><tr><td><input type="text" inputmode="text" aria-label="i, pasul 2" data-i="1" data-j="0"></td><td><input type="text" inputmode="text" aria-label="j, pasul 2" data-i="1" data-j="1"></td><td><input type="text" inputmode="text" aria-label="adăugat, pasul 2" data-i="1" data-j="2"></td></tr><tr><td><input type="text" inputmode="text" aria-label="i, pasul 3" data-i="2" data-j="0"></td><td><input type="text" inputmode="text" aria-label="j, pasul 3" data-i="2" data-j="1"></td><td><input type="text" inputmode="text" aria-label="adăugat, pasul 3" data-i="2" data-j="2"></td></tr><tr><td><input type="text" inputmode="text" aria-label="i, pasul 4" data-i="3" data-j="0"></td><td><input type="text" inputmode="text" aria-label="j, pasul 4" data-i="3" data-j="1"></td><td><input type="text" inputmode="text" aria-label="adăugat, pasul 4" data-i="3" data-j="2"></td></tr><tr><td><input type="text" inputmode="text" aria-label="i, pasul 5" data-i="4" data-j="0"></td><td><input type="text" inputmode="text" aria-label="j, pasul 5" data-i="4" data-j="1"></td><td><input type="text" inputmode="text" aria-label="adăugat, pasul 5" data-i="4" data-j="2"></td></tr></table></div><div class="ide-bar"><button type="button" class="btn btn-primary x-check">Verifică tabelul</button><button type="button" class="btn btn-link x-show">Arată răspunsul</button></div><div class="res" hidden></div></div>
+<div class="ex trace" id="x9-e2" data-x="x9-e2"><div class="ex-h"><b>Urmărire 9.2</b><span>Căutare binară</span><span class="lvl">pas cu pas</span><span class="st" aria-live="polite"></span></div><div><p>Căutăm x = 16 în v = [1, 4, 7, 9, 16, 20, 25]. Completează st, dr, m după fiecare iterație.</p></div><pre data-lang="python"><code>v = [1, 4, 7, 9, 16, 20, 25]
+x = 16
+st, dr = 0, 6
+while st &lt;= dr:
+    m = (st + dr) // 2
+    if v[m] == x:
+        break
+    if v[m] &lt; x:
+        st = m + 1
+    else:
+        dr = m - 1</code></pre><div class="tbl trace-t"><table><tr><th>st</th><th>dr</th><th>m</th></tr><tr><td><input type="text" inputmode="text" aria-label="st, pasul 1" data-i="0" data-j="0"></td><td><input type="text" inputmode="text" aria-label="dr, pasul 1" data-i="0" data-j="1"></td><td><input type="text" inputmode="text" aria-label="m, pasul 1" data-i="0" data-j="2"></td></tr><tr><td><input type="text" inputmode="text" aria-label="st, pasul 2" data-i="1" data-j="0"></td><td><input type="text" inputmode="text" aria-label="dr, pasul 2" data-i="1" data-j="1"></td><td><input type="text" inputmode="text" aria-label="m, pasul 2" data-i="1" data-j="2"></td></tr><tr><td><input type="text" inputmode="text" aria-label="st, pasul 3" data-i="2" data-j="0"></td><td><input type="text" inputmode="text" aria-label="dr, pasul 3" data-i="2" data-j="1"></td><td><input type="text" inputmode="text" aria-label="m, pasul 3" data-i="2" data-j="2"></td></tr></table></div><div class="ide-bar"><button type="button" class="btn btn-primary x-check">Verifică tabelul</button><button type="button" class="btn btn-link x-show">Arată răspunsul</button></div><div class="res" hidden></div></div>
+<div class="ex parsons" id="x9-e3" data-x="x9-e3"><div class="ex-h"><b>Puzzle 9.3</b><span>Pereche cu suma S</span><span class="lvl">ordonează</span><span class="st" aria-live="polite"></span></div><div><p>Lista sortată, valori distincte. Afișează prima pereche (a, b) cu a + b = S găsită cu doi indici, sau <code>-1</code>.</p></div><ol class="pz" aria-label="Liniile programului, în ordinea curentă"></ol><div class="ide-bar"><button type="button" class="btn btn-primary x-check">Verifică ordinea</button><button type="button" class="btn btn-link x-show">Arată ordinea corectă</button><button type="button" class="btn btn-link x-reset">Amestecă din nou</button></div><div class="res" hidden></div></div>
+<div class="ex task" id="x9-e4" data-ex="x9-e4"><div class="ex-h"><b>Exercițiul 9.4</b><span>Intersecția a două liste sortate</span><span class="lvl">mediu</span><span class="st" aria-live="polite"></span></div><p>Se dau două liste sortate crescător cu valori distincte, pe două linii. Afișează valorile comune, crescător, folosind doi indici, sau <code>-</code>.</p><p class="io-lbl ex-lbl">Exemplu</p><div class="io-grid"><div><p class="io-lbl">Intrare</p><pre class="out" data-lang="intrare"><code>1 3 5 7 9
+2 3 4 7 10</code></pre></div><div><p class="io-lbl">Ieșire</p><pre class="out" data-lang="ieșire"><code>3 7</code></pre></div></div><div class="ide"><textarea placeholder="# Scrie programul aici" spellcheck="false" autocapitalize="off" aria-label="Editor de cod pentru exercițiul 9.4"></textarea><div class="ide-bar"><button type="button" class="btn btn-primary b-check">Verifică</button><button type="button" class="btn btn-ghost b-run">Rulează cu intrarea</button><button type="button" class="btn btn-link b-sol">Arată soluția</button><button type="button" class="btn btn-link b-reset">Resetează</button></div><details class="stdin"><summary>Intrare pentru „Rulează”</summary><textarea class="in" spellcheck="false" aria-label="Date de intrare">1 3 5 7 9
+2 3 4 7 10</textarea></details><div class="res" hidden></div></div></div>
+<div class="quiz" data-quiz><h3>Test de verificare <span class="score"></span></h3><fieldset class="q" data-a="1"><legend>1. În interclasare, după ce copiezi a[i], avansezi:</legend><div class="opts"><button type="button">ambii indici</button><button type="button">doar i</button><button type="button">doar j</button><button type="button">niciunul</button></div><p class="why" hidden>Doar indicele listei din care ai luat.</p></fieldset><fieldset class="q" data-a="1"><legend>2. Ce faci când una dintre liste se termină?</legend><div class="opts"><button type="button">te oprești</button><button type="button">copiezi restul celeilalte</button><button type="button">o iei de la capăt</button><button type="button">sortezi</button></div><p class="why" hidden>Restul celeilalte este deja sortat.</p></fieldset><fieldset class="q" data-a="1"><legend>3. Căutarea binară funcționează doar dacă lista este:</legend><div class="opts"><button type="button">scurtă</button><button type="button">sortată</button><button type="button">fără numere negative</button><button type="button">de lungime pară</button></div><p class="why" hidden>Altfel înjumătățirea nu e corectă.</p></fieldset></div>
+<div class="done-row"><label class="done-toggle"><input type="checkbox" data-done="x9"> Am terminat lecția</label></div><nav class="pn"><a href="#x8" class="btn btn-ghost">← 8. Tipar: vecini și secvențe</a><a href="#x10" class="btn btn-primary">10. Tipar: subprogram (Subiectul II.1) →</a></nav></section>
+<section class="lesson" id="x10" aria-labelledby="x10-t"><div class="les-head"><span class="les-nr">10</span><div><h2 id="x10-t">Tiparul 8: SUBPROGRAMUL – de la enunț la funcție (ca la Subiectul II.1)</h2><p class="les-prog">Programa cap. 5.A (*): subprograme; modelul oficial 2027, Subiectul al II-lea, 1</p></div></div>
+<div class="obj"><h3>La finalul lecției vei ști</h3><ul><li>citirea antetului din enunț: nume, parametri, ce se returnează și în ce ordine</li><li>separarea: subprogramul face un lucru, programul îl folosește</li><li>cum se punctează (antet, calcul, return, apeluri utile)</li></ul></div>
+<div class="note"><b>Cum lucrezi aici (10–15 minute pe lecție):</b> o singură idee pe lecție. Citește „Semne”, apoi șablonul, apoi fă <b>întâi tabelul de urmărire</b> (cu pixul pe hârtie, apoi îl completezi aici), apoi puzzle-ul, abia apoi problema. Dacă te pierzi, revino la tabel: logica „sare” atunci când încercăm să ținem totul în minte – pe hârtie nu sare.</div>
+<p>La Subiectul II.1 primești <b>specificația</b> unui subprogram („are parametrii n și s…, returnează, în această ordine, …”) și o problemă în care trebuie să-l folosești. Baremul dă puncte separat pentru: antet corect (1 p), calculul din subprogram (3 p), <code>return</code> în ordinea cerută (1 p), citire, prelucrare, <b>apeluri utile</b> (1 p), afișare, sintaxă.</p><pre data-lang="șablon"><code>def numarare(n, s):              # 1) antet: EXACT numele și parametrii din enunț
+    unu = minus = 0                # 2) calculul (aici: tiparul NUMĂRARE)
+    for i in range(n):
+        if s[i] == 1:
+            unu += 1
+        elif s[i] == -1:
+            minus += 1
+    return unu, minus              # 3) returnare, în ORDINEA cerută
+
+# 4) programul: citește, apelează subprogramul unde ajută, prelucrează, afișează
+m, n = map(int, input().split())
+for _ in range(m):
+    rand = list(map(int, input().split()))
+    a, b = numarare(n, rand)       # apel util: îmi dă exact ce-mi trebuie
+    print(n - a - b)               # locuri libere pe rând</code></pre>
+<p><b>Strategie:</b> scrie întâi subprogramul (puncte sigure), apoi programul. Chiar dacă nu termini partea grea, antetul + calculul + return + citirea + un apel util + afișarea aduc deja jumătate din punctaj.</p>
+<h3 class="sec">Exerciții</h3><p class="hint">La exercițiile de programare scrii codul în editor și apeși <b>Verifică</b>: pagina îl rulează pe mai multe teste. Citește datele exact cum cere enunțul și afișează doar ce se cere (mesajele din <code>input("...")</code> nu contează).</p>
+<div class="ex parsons" id="x10-e1" data-x="x10-e1"><div class="ex-h"><b>Puzzle 10.1</b><span>Subprogramul și programul</span><span class="lvl">ordonează</span><span class="st" aria-live="polite"></span></div><div><p>Subprogramul <code>cifre(n)</code> returnează, în această ordine, numărul de cifre pare și numărul de cifre impare ale lui n (n &gt; 0). Programul citește un număr și afișează rezultatele.</p></div><ol class="pz" aria-label="Liniile programului, în ordinea curentă"></ol><div class="ide-bar"><button type="button" class="btn btn-primary x-check">Verifică ordinea</button><button type="button" class="btn btn-link x-show">Arată ordinea corectă</button><button type="button" class="btn btn-link x-reset">Amestecă din nou</button></div><div class="res" hidden></div></div>
+<div class="ex task" id="x10-e2" data-ex="x10-e2"><div class="ex-h"><b>Exercițiul 10.2</b><span>Subprogramul divizori</span><span class="lvl">mediu</span><span class="st" aria-live="polite"></span></div><p>Subprogramul <code>divizori(n)</code> returnează numărul de divizori ai lui n (n ≥ 1). Scrie subprogramul și un program care citește m numere (pe prima linie m, pe a doua numerele) și afișează numerele care au exact 3 divizori, separate prin spațiu, sau <code>nu exista</code>.</p><p class="io-lbl ex-lbl">Exemplu</p><div class="io-grid"><div><p class="io-lbl">Intrare</p><pre class="out" data-lang="intrare"><code>6
+4 9 10 25 7 49</code></pre></div><div><p class="io-lbl">Ieșire</p><pre class="out" data-lang="ieșire"><code>4 9 25 49</code></pre></div></div><div class="ide"><textarea placeholder="# Scrie programul aici" spellcheck="false" autocapitalize="off" aria-label="Editor de cod pentru exercițiul 10.2"></textarea><div class="ide-bar"><button type="button" class="btn btn-primary b-check">Verifică</button><button type="button" class="btn btn-ghost b-run">Rulează cu intrarea</button><button type="button" class="btn btn-link b-sol">Arată soluția</button><button type="button" class="btn btn-link b-reset">Resetează</button></div><details class="stdin"><summary>Intrare pentru „Rulează”</summary><textarea class="in" spellcheck="false" aria-label="Date de intrare">6
+4 9 10 25 7 49</textarea></details><div class="res" hidden></div></div></div>
+<div class="ex task" id="x10-e3" data-ex="x10-e3"><div class="ex-h"><b>Exercițiul 10.3</b><span>Ca la examen: numărare + reorganizare</span><span class="lvl">dificil</span><span class="st" aria-live="polite"></span></div><p>Subprogramul <code>numarare(n, s)</code> returnează, în această ordine, câte valori din lista s (n elemente din [-1, 1]) sunt egale cu 1 și câte cu -1. Programul citește n și lista, apoi afișează lista reorganizată: întâi toate valorile -1, apoi toate 0, apoi toate 1 (fără sort), folosind subprogramul.</p><p class="io-lbl ex-lbl">Exemplu</p><div class="io-grid"><div><p class="io-lbl">Intrare</p><pre class="out" data-lang="intrare"><code>9
+1 1 -1 0 -1 0 0 1 0</code></pre></div><div><p class="io-lbl">Ieșire</p><pre class="out" data-lang="ieșire"><code>-1 -1 0 0 0 0 1 1 1</code></pre></div></div><div class="ide"><textarea placeholder="# Scrie programul aici" spellcheck="false" autocapitalize="off" aria-label="Editor de cod pentru exercițiul 10.3"></textarea><div class="ide-bar"><button type="button" class="btn btn-primary b-check">Verifică</button><button type="button" class="btn btn-ghost b-run">Rulează cu intrarea</button><button type="button" class="btn btn-link b-sol">Arată soluția</button><button type="button" class="btn btn-link b-reset">Resetează</button></div><details class="stdin"><summary>Intrare pentru „Rulează”</summary><textarea class="in" spellcheck="false" aria-label="Date de intrare">9
+1 1 -1 0 -1 0 0 1 0</textarea></details><div class="res" hidden></div></div></div>
+<div class="quiz" data-quiz><h3>Test de verificare <span class="score"></span></h3><fieldset class="q" data-a="1"><legend>1. Enunțul spune „returnează, în această ordine, minimul și maximul”. Care return este corect?</legend><div class="opts"><button type="button">return mx, mn</button><button type="button">return mn, mx</button><button type="button">print(mn, mx)</button><button type="button">return [mx]</button></div><p class="why" hidden>Ordinea contează la barem.</p></fieldset><fieldset class="q" data-a="1"><legend>2. Ce înseamnă „apeluri utile ale subprogramului”?</legend><div class="opts"><button type="button">un apel oarecare, oriunde</button><button type="button">apeluri al căror rezultat este folosit în rezolvare</button><button type="button">apeluri recursive</button><button type="button">cel puțin 10 apeluri</button></div><p class="why" hidden>Rezultatul trebuie folosit.</p></fieldset><fieldset class="q" data-a="1"><legend>3. Ce scrii întâi la Subiectul II.1?</legend><div class="opts"><button type="button">programul principal</button><button type="button">subprogramul (puncte sigure)</button><button type="button">comentariile</button><button type="button">nimic</button></div><p class="why" hidden>Antet + calcul + return = puncte sigure.</p></fieldset></div>
+<div class="done-row"><label class="done-toggle"><input type="checkbox" data-done="x10"> Am terminat lecția</label></div><nav class="pn"><a href="#x9" class="btn btn-ghost">← 9. Tipar: doi indici, interclasare</a><a href="#x11" class="btn btn-primary">11. Tipar: fișier + eficiență (II.2) →</a></nav></section>
+<section class="lesson" id="x11" aria-labelledby="x11-t"><div class="les-head"><span class="les-nr">11</span><div><h2 id="x11-t">Tiparul 9: FIȘIER + ALGORITM EFICIENT + JUSTIFICARE (ca la Subiectul II.2)</h2><p class="les-prog">Programa cap. 5.A (*): fișiere text; cap. 2: eficiența algoritmilor; modelul oficial 2027, Subiectul al II-lea, 2</p></div></div>
+<div class="obj"><h3>La finalul lecției vei ști</h3><ul><li>cum citești dintr-un fișier, inclusiv doar câteva caractere</li><li>ideea „nu construi tot, calculează doar ce trebuie” (ca la șirul de „cuvinte” din model)</li><li>un șablon de descriere a metodei și de justificare a eficienței</li></ul></div>
+<div class="note"><b>Cum lucrezi aici (10–15 minute pe lecție):</b> o singură idee pe lecție. Citește „Semne”, apoi șablonul, apoi fă <b>întâi tabelul de urmărire</b> (cu pixul pe hârtie, apoi îl completezi aici), apoi puzzle-ul, abia apoi problema. Dacă te pierzi, revino la tabel: logica „sare” atunci când încercăm să ținem totul în minte – pe hârtie nu sare.</div>
+<p>La II.2 baremul dă 4 puncte doar pe text: <b>descrierea metodei (2 p)</b> și <b>justificarea eficienței (2 p)</b>, plus 2 p dacă algoritmul este liniar și economic la memorie. Le poți lua chiar dacă programul nu e perfect.</p>
+<h3>Șablon de descriere (completează golurile)</h3>
+<p>„Citesc datele o singură dată, [cum: număr cu număr / linie cu linie]. Pentru fiecare valoare [ce fac: actualizez un vector de frecvență / compar cu valoarea anterioară / …]. La final [ce determin]. <b>Eficiență:</b> fiecare valoare este prelucrată o singură dată, deci timpul este liniar în numărul de valori; memoria folosită este [constantă / cât numărul de valori posibile], pentru că nu păstrez [toate numerele / termenii șirului], ci doar [ce păstrez].”</p>
+<h3>Ideea din modelul oficial: calculează doar lungimile</h3><pre data-lang="python"><code>f = open("titu2027.in")
+x = f.readline().strip()
+n = int(f.readline())
+a, b = len(x), len(x) + 1     # lungimile lui s1 și s2 – NU construim cuvintele
+while b != n:
+    a, b = b, a + b           # ca la Fibonacci
+print(f.read(a))              # termenul anterior = primele a caractere ale celui dat
+f.close()</code></pre>
+<p><b>Semne de „eficient”:</b> date mari (10<sup>6</sup>), valori dintr-un interval mic (→ vector de frecvență), date ordonate (→ doi indici / căutare binară), un șir definit recursiv (→ calculezi doar ce trebuie, nu tot).</p>
+<h3 class="sec">Exerciții</h3><p class="hint">La exercițiile de programare scrii codul în editor și apeși <b>Verifică</b>: pagina îl rulează pe mai multe teste. Citește datele exact cum cere enunțul și afișează doar ce se cere (mesajele din <code>input("...")</code> nu contează).</p>
+<div class="ex parsons" id="x11-e1" data-x="x11-e1"><div class="ex-h"><b>Puzzle 11.1</b><span>Citirea din fișier</span><span class="lvl">ordonează</span><span class="st" aria-live="polite"></span></div><div><p>Fișierul <code>numere.in</code> conține numere naturale; afișează câte sunt pare. Ordonează liniile.</p></div><ol class="pz" aria-label="Liniile programului, în ordinea curentă"></ol><div class="ide-bar"><button type="button" class="btn btn-primary x-check">Verifică ordinea</button><button type="button" class="btn btn-link x-show">Arată ordinea corectă</button><button type="button" class="btn btn-link x-reset">Amestecă din nou</button></div><div class="res" hidden></div></div>
+<div class="ex task" id="x11-e2" data-ex="x11-e2"><div class="ex-h"><b>Exercițiul 11.2</b><span>Termenul anterior (modelul 2027)</span><span class="lvl">dificil</span><span class="st" aria-live="polite"></span></div><p>Exact cerința din modelul oficial: fișierul <code>titu2027.in</code> conține x (una sau două litere mari), n (n ≥ 4) și un termen de n caractere al șirului s<sub>1</sub> = x, s<sub>2</sub> = x*, s<sub>k</sub> = s<sub>k−1</sub>s<sub>k−2</sub>. Afișează termenul care îl precede.</p><p class="io-lbl ex-lbl">Exemplu</p><div class="io-grid"><div><p class="io-lbl">Fișierul <code>titu2027.in</code></p><pre class="out" data-lang="fișier"><code>DA
+13
+DA*DADA*DA*DA</code></pre></div><div><p class="io-lbl">Ieșire</p><pre class="out" data-lang="ieșire"><code>DA*DADA*</code></pre></div></div><div class="ide"><textarea placeholder="# Scrie programul aici" spellcheck="false" autocapitalize="off" aria-label="Editor de cod pentru exercițiul 11.2"></textarea><div class="ide-bar"><button type="button" class="btn btn-primary b-check">Verifică</button><button type="button" class="btn btn-ghost b-run">Rulează cu intrarea</button><button type="button" class="btn btn-link b-sol">Arată soluția</button><button type="button" class="btn btn-link b-reset">Resetează</button></div><details class="stdin"><summary>Intrare pentru „Rulează”</summary><textarea class="in" spellcheck="false" aria-label="Date de intrare"></textarea></details><div class="res" hidden></div></div></div>
+<div class="ex task" id="x11-e3" data-ex="x11-e3"><div class="ex-h"><b>Exercițiul 11.3</b><span>Numerele de două cifre lipsă</span><span class="lvl">mediu</span><span class="st" aria-live="polite"></span></div><p>Fișierul <code>bac.txt</code> conține numere naturale din [0, 100]. Afișează, crescător, numerele de exact două cifre care nu apar în fișier (vector de frecvență, o singură parcurgere).</p><p class="io-lbl ex-lbl">Exemplu</p><div class="io-grid"><div><p class="io-lbl">Fișierul <code>bac.txt</code></p><pre class="out" data-lang="fișier"><code>1 2 3 4 5 6 7 8 10 11 12 13 14 15 16 17 19 20 21 22 23 24 25 26 28 29 30 31 32 33 34 35 37 38 39 40 41 42 43 44 46 47 48 49 50 51 52 53 55 56 57 58 59 60 61 62 64 65 66 67 68 69 70 71 73 74 75 76 77 78 79 80 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 100</code></pre></div><div><p class="io-lbl">Ieșire</p><pre class="out" data-lang="ieșire"><code>18 27 36 45 54 63 72 81 90 99</code></pre></div></div><div class="ide"><textarea placeholder="# Scrie programul aici" spellcheck="false" autocapitalize="off" aria-label="Editor de cod pentru exercițiul 11.3"></textarea><div class="ide-bar"><button type="button" class="btn btn-primary b-check">Verifică</button><button type="button" class="btn btn-ghost b-run">Rulează cu intrarea</button><button type="button" class="btn btn-link b-sol">Arată soluția</button><button type="button" class="btn btn-link b-reset">Resetează</button></div><details class="stdin"><summary>Intrare pentru „Rulează”</summary><textarea class="in" spellcheck="false" aria-label="Date de intrare"></textarea></details><div class="res" hidden></div></div></div>
+<div class="ex app" id="x11-e4" data-app="x11-e4"><div class="ex-h"><b>Aplicația 11.4</b><span>Scrie descrierea și justificarea</span><span class="lvl">tip subiect</span><span class="st" aria-live="polite"></span></div><div><p>Pentru problema „Numerele de două cifre lipsă” de mai sus, scrie descrierea metodei și justificarea eficienței, folosind șablonul din teorie (4–6 rânduri).</p></div><textarea class="ans" placeholder="Scrie aici răspunsul tău (se salvează doar în acest browser)" aria-label="Răspunsul tău la aplicația 11.4"></textarea><details class="sol"><summary>Vezi rezolvarea-model</summary><div class="body"><p>„Folosesc un vector <code>ap</code> cu 101 componente, inițial nule, indexat după valoare. Citesc numerele din fișier o singură dată și, pentru fiecare număr x, marchez <code>ap[x] = 1</code>. La final parcurg valorile de la 10 la 99 și le afișez pe cele nemarcate. <b>Eficiență:</b> fiecare număr din fișier este prelucrat o singură dată, deci timpul este liniar în numărul de valori; memoria este constantă (101 componente), independentă de numărul de valori, pentru că nu păstrez numerele citite, ci doar dacă au apărut.”</p><div class="crit"><p class="io-lbl">Autoevaluare – bifează ce ai în răspunsul tău</p><label><input type="checkbox"> am descris structura folosită (vectorul de apariții) și cum se actualizează</label><label><input type="checkbox"> am spus că datele se parcurg o singură dată</label><label><input type="checkbox"> am justificat timpul (liniar)</label><label><input type="checkbox"> am justificat memoria (constantă / nu păstrez numerele)</label></div></div></details><div class="ide-bar"><label class="done-toggle sm"><input type="checkbox" class="app-ok"> Am rezolvat și am verificat</label></div></div>
+<div class="quiz" data-quiz><h3>Test de verificare <span class="score"></span></h3><fieldset class="q" data-a="2"><legend>1. Cât valorează, în baremul modelului, descrierea metodei + justificarea eficienței la II.2?</legend><div class="opts"><button type="button">1 p</button><button type="button">2 p</button><button type="button">4 p</button><button type="button">6 p</button></div><p class="why" hidden>2 p + 2 p.</p></fieldset><fieldset class="q" data-a="1"><legend>2. Numere dintr-un interval mic, citite dintr-un fișier mare – ce structură folosești?</legend><div class="opts"><button type="button">o listă cu toate numerele, apoi sort</button><button type="button">un vector de frecvență</button><button type="button">un dicționar de liste</button><button type="button">recursivitate</button></div><p class="why" hidden>Timp liniar, memorie constantă.</p></fieldset><fieldset class="q" data-a="1"><legend>3. Ce citește <code>f.read(5)</code>?</legend><div class="opts"><button type="button">5 linii</button><button type="button">următoarele 5 caractere</button><button type="button">al cincilea număr</button><button type="button">tot fișierul</button></div><p class="why" hidden>Exact 5 caractere de la poziția curentă.</p></fieldset></div>
+<div class="done-row"><label class="done-toggle"><input type="checkbox" data-done="x11"> Am terminat lecția</label></div><nav class="pn"><a href="#x10" class="btn btn-ghost">← 10. Tipar: subprogram (Subiectul II.1)</a><a href="#x12" class="btn btn-primary">12. Recursivitate pas cu pas →</a></nav></section>
+<section class="lesson" id="x12" aria-labelledby="x12-t"><div class="les-head"><span class="les-nr">12</span><div><h2 id="x12-t">Recursivitatea urmărită pas cu pas: stiva de apeluri</h2><p class="les-prog">Programa cap. 5.A (*): subprograme recursive; cap. 4: Divide et impera, Backtracking</p></div></div>
+<div class="obj"><h3>La finalul lecției vei ști</h3><ul><li>ce se întâmplă la fiecare apel (o „fișă” nouă pe stivă)</li><li>ordinea: coborâre (apeluri) și urcare (revenire)</li><li>urmărirea unui backtracking ca la Subiectul I.1</li></ul></div>
+<div class="note"><b>Cum lucrezi aici (10–15 minute pe lecție):</b> o singură idee pe lecție. Citește „Semne”, apoi șablonul, apoi fă <b>întâi tabelul de urmărire</b> (cu pixul pe hârtie, apoi îl completezi aici), apoi puzzle-ul, abia apoi problema. Dacă te pierzi, revino la tabel: logica „sare” atunci când încercăm să ținem totul în minte – pe hârtie nu sare.</div>
+<p>Imaginează fiecare apel ca pe un post-it lipit peste cel vechi: are propriile valori ale parametrilor. Când apelul se termină, post-it-ul se dezlipește și continui pe cel de dedesubt, <em>exact de unde ai rămas</em>.</p><pre data-lang="python"><code>def f(n):
+    print("intru", n)
+    if n == 0:
+        return 0
+    r = n % 10 + f(n // 10)
+    print("ies", n, "-&gt;", r)
+    return r
+
+f(352)</code></pre><pre class="out" data-lang="ieșire"><code>intru 352
+intru 35
+intru 3
+intru 0
+ies 3 -&gt; 3
+ies 35 -&gt; 8
+ies 352 -&gt; 10</code></pre>
+<p><b>Regulă practică:</b> desenează apelurile unul sub altul (coborâre), apoi completează rezultatele de jos în sus (urcare).</p>
+<h3 class="sec">Exerciții</h3><p class="hint">La exercițiile de programare scrii codul în editor și apeși <b>Verifică</b>: pagina îl rulează pe mai multe teste. Citește datele exact cum cere enunțul și afișează doar ce se cere (mesajele din <code>input("...")</code> nu contează).</p>
+<div class="ex trace" id="x12-e1" data-x="x12-e1"><div class="ex-h"><b>Urmărire 12.1</b><span>Stiva de apeluri</span><span class="lvl">pas cu pas</span><span class="st" aria-live="polite"></span></div><div><p>Pentru <code>f(352)</code> de mai sus, completează, în ordinea în care se termină apelurile, valoarea lui n și ce returnează apelul.</p></div><pre data-lang="python"><code>def f(n):
+    if n == 0:
+        return 0
+    return n % 10 + f(n // 10)
+
+f(352)</code></pre><div class="tbl trace-t"><table><tr><th>n</th><th>returnează</th></tr><tr><td><input type="text" inputmode="text" aria-label="n, pasul 1" data-i="0" data-j="0"></td><td><input type="text" inputmode="text" aria-label="returnează, pasul 1" data-i="0" data-j="1"></td></tr><tr><td><input type="text" inputmode="text" aria-label="n, pasul 2" data-i="1" data-j="0"></td><td><input type="text" inputmode="text" aria-label="returnează, pasul 2" data-i="1" data-j="1"></td></tr><tr><td><input type="text" inputmode="text" aria-label="n, pasul 3" data-i="2" data-j="0"></td><td><input type="text" inputmode="text" aria-label="returnează, pasul 3" data-i="2" data-j="1"></td></tr><tr><td><input type="text" inputmode="text" aria-label="n, pasul 4" data-i="3" data-j="0"></td><td><input type="text" inputmode="text" aria-label="returnează, pasul 4" data-i="3" data-j="1"></td></tr></table></div><div class="ide-bar"><button type="button" class="btn btn-primary x-check">Verifică tabelul</button><button type="button" class="btn btn-link x-show">Arată răspunsul</button></div><div class="res" hidden></div></div>
+<div class="ex trace" id="x12-e2" data-x="x12-e2"><div class="ex-h"><b>Urmărire 12.2</b><span>Backtracking: combinări de 4 luate câte 2</span><span class="lvl">pas cu pas</span><span class="st" aria-live="polite"></span></div><div><p>Completează, în ordine, primele soluții generate (x1 și x2).</p></div><pre data-lang="python"><code>x = []
+def bt(start):
+    if len(x) == 2:
+        print(*x); return
+    for v in range(start, 5):
+        x.append(v); bt(v + 1); x.pop()
+bt(1)</code></pre><div class="tbl trace-t"><table><tr><th>x1</th><th>x2</th></tr><tr><td><input type="text" inputmode="text" aria-label="x1, pasul 1" data-i="0" data-j="0"></td><td><input type="text" inputmode="text" aria-label="x2, pasul 1" data-i="0" data-j="1"></td></tr><tr><td><input type="text" inputmode="text" aria-label="x1, pasul 2" data-i="1" data-j="0"></td><td><input type="text" inputmode="text" aria-label="x2, pasul 2" data-i="1" data-j="1"></td></tr><tr><td><input type="text" inputmode="text" aria-label="x1, pasul 3" data-i="2" data-j="0"></td><td><input type="text" inputmode="text" aria-label="x2, pasul 3" data-i="2" data-j="1"></td></tr><tr><td><input type="text" inputmode="text" aria-label="x1, pasul 4" data-i="3" data-j="0"></td><td><input type="text" inputmode="text" aria-label="x2, pasul 4" data-i="3" data-j="1"></td></tr><tr><td><input type="text" inputmode="text" aria-label="x1, pasul 5" data-i="4" data-j="0"></td><td><input type="text" inputmode="text" aria-label="x2, pasul 5" data-i="4" data-j="1"></td></tr><tr><td><input type="text" inputmode="text" aria-label="x1, pasul 6" data-i="5" data-j="0"></td><td><input type="text" inputmode="text" aria-label="x2, pasul 6" data-i="5" data-j="1"></td></tr></table></div><div class="ide-bar"><button type="button" class="btn btn-primary x-check">Verifică tabelul</button><button type="button" class="btn btn-link x-show">Arată răspunsul</button></div><div class="res" hidden></div></div>
+<div class="ex parsons" id="x12-e3" data-x="x12-e3"><div class="ex-h"><b>Puzzle 12.3</b><span>Suma recursivă a cifrelor pare</span><span class="lvl">ordonează</span><span class="st" aria-live="polite"></span></div><div><p>Funcția recursivă returnează suma cifrelor pare ale lui n.</p></div><ol class="pz" aria-label="Liniile programului, în ordinea curentă"></ol><div class="ide-bar"><button type="button" class="btn btn-primary x-check">Verifică ordinea</button><button type="button" class="btn btn-link x-show">Arată ordinea corectă</button><button type="button" class="btn btn-link x-reset">Amestecă din nou</button></div><div class="res" hidden></div></div>
+<div class="ex task" id="x12-e4" data-ex="x12-e4"><div class="ex-h"><b>Exercițiul 12.4</b><span>Recursiv: cifra maximă</span><span class="lvl">mediu</span><span class="st" aria-live="polite"></span></div><p>Scrie o funcție <strong>recursivă</strong> <code>cmax(n)</code> care returnează cifra maximă a lui n (n ≥ 0) și un program care o folosește pentru numărul citit.</p><p class="io-lbl ex-lbl">Exemplu</p><div class="io-grid"><div><p class="io-lbl">Intrare</p><pre class="out" data-lang="intrare"><code>39193</code></pre></div><div><p class="io-lbl">Ieșire</p><pre class="out" data-lang="ieșire"><code>9</code></pre></div></div><div class="ide"><textarea placeholder="# Scrie programul aici" spellcheck="false" autocapitalize="off" aria-label="Editor de cod pentru exercițiul 12.4"></textarea><div class="ide-bar"><button type="button" class="btn btn-primary b-check">Verifică</button><button type="button" class="btn btn-ghost b-run">Rulează cu intrarea</button><button type="button" class="btn btn-link b-sol">Arată soluția</button><button type="button" class="btn btn-link b-reset">Resetează</button></div><details class="stdin"><summary>Intrare pentru „Rulează”</summary><textarea class="in" spellcheck="false" aria-label="Date de intrare">39193</textarea></details><div class="res" hidden></div></div></div>
+<div class="quiz" data-quiz><h3>Test de verificare <span class="score"></span></h3><fieldset class="q" data-a="0"><legend>1. Ce valori are n în apelurile succesive pentru f(352)?</legend><div class="opts"><button type="button">352, 35, 3, 0</button><button type="button">352, 52, 2, 0</button><button type="button">3, 5, 2</button><button type="button">352, 35, 3</button></div><p class="why" hidden>Se taie câte o cifră, până la cazul de bază 0.</p></fieldset><fieldset class="q" data-a="1"><legend>2. Ce se execută după ce un apel recursiv se termină?</legend><div class="opts"><button type="button">programul se oprește</button><button type="button">instrucțiunile de după apel, în apelul anterior</button><button type="button">se reia de la început</button><button type="button">nimic</button></div><p class="why" hidden>Revenirea continuă exact de unde a rămas.</p></fieldset><fieldset class="q" data-a="1"><legend>3. La backtracking pentru combinări, de ce apelăm bt(v + 1)?</legend><div class="opts"><button type="button">ca să sară peste soluții</button><button type="button">ca următorul element să fie mai mare (fără repetări)</button><button type="button">ca să crească viteza</button><button type="button">din obișnuință</button></div><p class="why" hidden>Condiția x1 < x2 < … garantează că fiecare combinare apare o singură dată.</p></fieldset></div>
+<div class="done-row"><label class="done-toggle"><input type="checkbox" data-done="x12"> Am terminat lecția</label></div><nav class="pn"><a href="#x11" class="btn btn-ghost">← 11. Tipar: fișier + eficiență (II.2)</a><a href="python" class="btn btn-primary">Python de la zero →</a></nav></section>
+  </div>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap foot-row">
+  <a class="footer-brand-surface" href="./" aria-label="Catalog360.ro"><span class="brand-mark"><img src="assets/logo-catalog360.png" alt="Catalog360.ro" width="2172" height="724" loading="lazy"></span></a>
+  <p style="margin:0;max-width:62ch">Material de pregătire independent, după programa de concurs (Anexa 49, MO nr. 972 bis/23.XI.2026). Nu este un document oficial al Ministerului Educației. Exercițiile Python rulează local, în browser, cu Pyodide.</p>
+</div></footer>
+
+<script type="text/plain" id="runner">
+import sys, io, os, traceback
+
+def __run(code, stdin, files, echo):
+    os.chdir('/home/pyodide')
+    for n in os.listdir('.'):
+        if os.path.isfile(n):
+            os.remove(n)
+    for n, c in files.items():
+        with open(n, 'w', encoding='utf-8') as f:
+            f.write(c)
+    sin = io.StringIO(stdin)
+    out = io.StringIO()
+
+    def inp(prompt=''):
+        if echo and prompt:
+            out.write(str(prompt))
+        linie = sin.readline()
+        if not linie:
+            raise EOFError('nu mai sunt date de intrare')
+        linie = linie.rstrip('\n')
+        if echo:
+            out.write(linie + '\n')
+        return linie
+
+    g = {'__name__': '__main__', 'input': inp}
+    vechi = (sys.stdin, sys.stdout)
+    sys.stdin, sys.stdout = sin, out
+    err = ''
+    try:
+        exec(compile(code, 'program.py', 'exec'), g)
+    except SystemExit:
+        pass
+    except SyntaxError as e:
+        err = f'SyntaxError: {e.msg} (linia {e.lineno})'
+    except BaseException as e:
+        cadre = [f for f in traceback.extract_tb(e.__traceback__) if f.filename == 'program.py']
+        err = f'{type(e).__name__}: {e}' + (f' (linia {cadre[-1].lineno})' if cadre else '')
+    finally:
+        sys.stdin, sys.stdout = vechi
+    fo = {}
+    for n in os.listdir('.'):
+        if n not in files and os.path.isfile(n):
+            try:
+                with open(n, encoding='utf-8') as f:
+                    fo[n] = f.read()
+            except Exception:
+                pass
+    return out.getvalue(), err, fo
+</script>
+<script>
+var DATE = {"x2-e2": {"teste": [{"in": "3 7\n5\n1 3 9 7 4", "fis": {}, "out": "3"}, {"in": "0 0\n3\n0 0 1", "fis": {}, "out": "2"}, {"in": "10 20\n2\n1 2", "fis": {}, "out": "0"}], "sol": "a, b = map(int, input().split())\nn = int(input())\nv = list(map(int, input().split()))\nk = 0\nfor x in v:\n    if a <= x <= b:\n        k += 1\nprint(k)\n", "start": ""}, "x2-e3": {"teste": [{"in": "5\n4 9 10 3 6", "fis": {}, "out": "8.33"}, {"in": "2\n1 2", "fis": {}, "out": "nu exista"}, {"in": "1\n5", "fis": {}, "out": "5.00"}], "sol": "n = int(input())\nv = list(map(int, input().split()))\ns = k = 0\nfor x in v:\n    if x >= 5:\n        s += x\n        k += 1\nprint(f'{s / k:.2f}' if k else 'nu exista')\n", "start": ""}, "x3-e4": {"teste": [{"in": "6\n1 2 3 4 5 0", "fis": {}, "out": "3 9"}, {"in": "1\n7", "fis": {}, "out": "0 7"}, {"in": "3\n2 4 6", "fis": {}, "out": "3 0"}], "sol": "n = int(input())\nv = list(map(int, input().split()))\nk = s = 0\nfor x in v:\n    if x % 2 == 0:\n        k += 1\n    else:\n        s += x\nprint(k, s)\n", "start": ""}, "x3-e5": {"teste": [{"in": "4\n2 0 -3 5", "fis": {}, "out": "-30"}, {"in": "3\n0 0 0", "fis": {}, "out": "0"}, {"in": "1\n-7", "fis": {}, "out": "-7"}], "sol": "n = int(input())\nv = list(map(int, input().split()))\np, gasit = 1, False\nfor x in v:\n    if x != 0:\n        p *= x\n        gasit = True\nprint(p if gasit else 0)\n", "start": ""}, "x4-e4": {"teste": [{"in": "4 1 7 1 9", "fis": {}, "out": "1 4"}, {"in": "5", "fis": {}, "out": "5 1"}, {"in": "-3 -3 -3", "fis": {}, "out": "-3 3"}], "sol": "v = list(map(int, input().split()))\nmn, poz = v[0], 1\nfor i in range(1, len(v)):\n    if v[i] <= mn:\n        mn, poz = v[i], i + 1\nprint(mn, poz)\n", "start": ""}, "x4-e5": {"teste": [{"in": "3 10 4 4 12", "fis": {}, "out": "8 4"}, {"in": "1 1", "fis": {}, "out": "0 1"}, {"in": "5 -5 5", "fis": {}, "out": "10 1"}], "sol": "v = list(map(int, input().split()))\nbest, poz = abs(v[1] - v[0]), 1\nfor i in range(1, len(v) - 1):\n    d = abs(v[i + 1] - v[i])\n    if d > best:\n        best, poz = d, i + 1\nprint(best, poz)\n", "start": ""}, "x5-e3": {"teste": [{"in": "2 4 7 8 9", "fis": {}, "out": "NU 3"}, {"in": "0 -2 6", "fis": {}, "out": "DA"}, {"in": "1", "fis": {}, "out": "NU 1"}], "sol": "v = list(map(int, input().split()))\nrez = 'DA'\nfor i in range(len(v)):\n    if v[i] % 2 != 0:\n        rez = 'NU ' + str(i + 1)\n        break\nprint(rez)\n", "start": ""}, "x5-e4": {"teste": [{"in": "1 2 2 3", "fis": {}, "out": "DA"}, {"in": "1 2 1", "fis": {}, "out": "NU"}, {"in": "5", "fis": {}, "out": "NU"}], "sol": "v = list(map(int, input().split()))\ngasit = False\nfor i in range(1, len(v)):\n    if v[i] == v[i - 1]:\n        gasit = True\n        break\nprint('DA' if gasit else 'NU')\n", "start": ""}, "x6-e4": {"teste": [{"in": "39193", "fis": {}, "out": "9 2"}, {"in": "0", "fis": {}, "out": "0 1"}, {"in": "7", "fis": {}, "out": "7 1"}], "sol": "n = int(input())\nif n == 0:\n    print(0, 1)\nelse:\n    mx, k = -1, 0\n    while n > 0:\n        c = n % 10\n        if c > mx:\n            mx, k = c, 1\n        elif c == mx:\n            k += 1\n        n //= 10\n    print(mx, k)\n", "start": ""}, "x6-e5": {"teste": [{"in": "2306", "fis": {}, "out": "2230066"}, {"in": "135", "fis": {}, "out": "135"}, {"in": "0", "fis": {}, "out": "0"}, {"in": "48", "fis": {}, "out": "4488"}], "sol": "n = int(input())\nif n == 0:\n    print(0)\nelse:\n    r, p = 0, 1\n    while n > 0:\n        c = n % 10\n        r += c * p\n        p *= 10\n        if c % 2 == 0:\n            r += c * p\n            p *= 10\n        n //= 10\n    print(r)\n", "start": ""}, "x7-e3": {"teste": [{"in": "8\n7 9 10 7 5 9 7 8", "fis": {}, "out": "7 3"}, {"in": "3\n4 5 6", "fis": {}, "out": "6 1"}, {"in": "1\n10", "fis": {}, "out": "10 1"}], "sol": "n = int(input())\nf = [0] * 11\nfor x in map(int, input().split()):\n    f[x] += 1\nbest = 10\nfor nota in range(10, 0, -1):\n    if f[nota] > f[best]:\n        best = nota\nprint(best, f[best])\n", "start": ""}, "x7-e4": {"teste": [{"in": "6\n5 100 0 5 42 7", "fis": {}, "out": "0 5 5 7 42 100"}, {"in": "1\n3", "fis": {}, "out": "3"}], "sol": "n = int(input())\nf = [0] * 101\nfor x in map(int, input().split()):\n    f[x] += 1\nrez = []\nfor x in range(101):\n    rez += [x] * f[x]\nprint(*rez)\n", "start": ""}, "x8-e3": {"teste": [{"in": "3 -1 -4 2 5 -6", "fis": {}, "out": "3"}, {"in": "1 2 3", "fis": {}, "out": "0"}, {"in": "-1", "fis": {}, "out": "0"}], "sol": "v = list(map(int, input().split()))\nk = 0\nfor i in range(1, len(v)):\n    if v[i] * v[i - 1] < 0:\n        k += 1\nprint(k)\n", "start": ""}, "x8-e4": {"teste": [{"in": "1 2 4 3 6 8 10 5", "fis": {}, "out": "3 5"}, {"in": "1 3", "fis": {}, "out": "0 0"}, {"in": "2 4", "fis": {}, "out": "2 1"}, {"in": "0", "fis": {}, "out": "1 1"}], "sol": "v = list(map(int, input().split()))\ncur = best = 0\nst = bst = 0\nfor i, x in enumerate(v):\n    if x % 2 == 0:\n        if cur == 0:\n            st = i + 1\n        cur += 1\n        if cur > best:\n            best, bst = cur, st\n    else:\n        cur = 0\nprint(best, bst)\n", "start": ""}, "x9-e4": {"teste": [{"in": "1 3 5 7 9\n2 3 4 7 10", "fis": {}, "out": "3 7"}, {"in": "1 2\n3 4", "fis": {}, "out": "-"}, {"in": "5\n5", "fis": {}, "out": "5"}], "sol": "a = list(map(int, input().split()))\nb = list(map(int, input().split()))\ni = j = 0\nr = []\nwhile i < len(a) and j < len(b):\n    if a[i] == b[j]:\n        r.append(a[i]); i += 1; j += 1\n    elif a[i] < b[j]:\n        i += 1\n    else:\n        j += 1\nprint(*r if r else ['-'])\n", "start": ""}, "x10-e2": {"teste": [{"in": "6\n4 9 10 25 7 49", "fis": {}, "out": "4 9 25 49"}, {"in": "3\n2 3 6", "fis": {}, "out": "nu exista"}, {"in": "1\n1", "fis": {}, "out": "nu exista"}], "sol": "def divizori(n):\n    k = 0\n    d = 1\n    while d * d <= n:\n        if n % d == 0:\n            k += 1 if d * d == n else 2\n        d += 1\n    return k\n\n\nm = int(input())\nv = list(map(int, input().split()))\nrez = [x for x in v if divizori(x) == 3]\nprint(*rez if rez else ['nu exista'])\n", "start": ""}, "x10-e3": {"teste": [{"in": "9\n1 1 -1 0 -1 0 0 1 0", "fis": {}, "out": "-1 -1 0 0 0 0 1 1 1"}, {"in": "1\n0", "fis": {}, "out": "0"}, {"in": "3\n1 1 1", "fis": {}, "out": "1 1 1"}], "sol": "def numarare(n, s):\n    a = b = 0\n    for i in range(n):\n        if s[i] == 1:\n            a += 1\n        elif s[i] == -1:\n            b += 1\n    return a, b\n\n\nn = int(input())\ns = list(map(int, input().split()))\na, b = numarare(n, s)\nrez = [-1] * b + [0] * (n - a - b) + [1] * a\nprint(*rez)\n", "start": ""}, "x11-e2": {"teste": [{"in": "", "fis": {"titu2027.in": "DA\n13\nDA*DADA*DA*DA\n"}, "out": "DA*DADA*"}, {"in": "", "fis": {"titu2027.in": "B\n5\nB*BB*\n"}, "out": "B*B"}, {"in": "", "fis": {"titu2027.in": "XY\n8\nXY*XYXY*\n"}, "out": "XY*XY"}], "sol": "f = open('titu2027.in')\nx = f.readline().strip()\nn = int(f.readline())\na, b = len(x), len(x) + 1\nwhile b != n:\n    a, b = b, a + b\nprint(f.read(a))\nf.close()\n", "start": ""}, "x11-e3": {"teste": [{"in": "", "fis": {"bac.txt": "1 2 3 4 5 6 7 8 10 11 12 13 14 15 16 17 19 20 21 22 23 24 25 26 28 29 30 31 32 33 34 35 37 38 39 40 41 42 43 44 46 47 48 49 50 51 52 53 55 56 57 58 59 60 61 62 64 65 66 67 68 69 70 71 73 74 75 76 77 78 79 80 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 100\n"}, "out": "18 27 36 45 54 63 72 81 90 99"}, {"in": "", "fis": {"bac.txt": "10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99\n"}, "out": "50"}], "sol": "ap = [0] * 101\nwith open('bac.txt') as f:\n    for linie in f:\n        for t in linie.split():\n            ap[int(t)] = 1\nprint(*[x for x in range(10, 100) if not ap[x]])\n", "start": ""}, "x12-e4": {"teste": [{"in": "39193", "fis": {}, "out": "9"}, {"in": "0", "fis": {}, "out": "0"}, {"in": "7", "fis": {}, "out": "7"}, {"in": "102", "fis": {}, "out": "2"}], "sol": "def cmax(n):\n    if n < 10:\n        return n\n    return max(n % 10, cmax(n // 10))\n\n\nprint(cmax(int(input())))\n", "start": ""}};
+var APLICATII = ["x11-e4"];
+var EXTRA = {"x1-e1": {"t": "trace", "r": [["5", "8", "5"], ["8", "8", "5"], ["8", "5", "5"]]}, "x1-e2": {"t": "trace", "r": [["407", "2"], ["40", "9"], ["4", "9"], ["0", "13"]]}, "x1-e3": {"t": "trace", "r": [["1", "2"], ["2", "4"], ["3", "8"], ["4", "16"], ["5", "32"]]}, "x1-e4": {"t": "parsons", "c": ["a = int(input())", "b = int(input())", "s = a + b", "p = a * b", "print(s)", "print(p)"], "s": ["s = a + b", "p = a * b", "print(s)", "b = int(input())", "a = int(input())", "print(p)"]}, "x2-e1": {"t": "parsons", "c": ["n = int(input())", "v = list(map(int, input().split()))", "s = k = 0", "for x in v:", "    if x > 0:", "        s += x", "        k += 1", "print(s / k if k > 0 else \"nu exista\")"], "s": ["s = k = 0", "        k += 1", "v = list(map(int, input().split()))", "print(s / k if k > 0 else \"nu exista\")", "n = int(input())", "    if x > 0:", "        s += x", "for x in v:"]}, "x3-e1": {"t": "trace", "r": [["4", "1"], ["-1", "1"], ["0", "1"], ["7", "2"], ["-3", "2"]]}, "x3-e2": {"t": "trace", "r": [["3", "3"], ["2", "3"], ["5", "15"], ["4", "15"]]}, "x3-e3": {"t": "parsons", "c": ["n = int(input())", "v = list(map(int, input().split()))", "s = 0", "for x in v:", "    if x % 3 == 0:", "        s = s + x", "print(s)"], "s": ["        s = s + x", "    if x % 3 == 0:", "print(s)", "for x in v:", "n = int(input())", "v = list(map(int, input().split()))", "s = 0"]}, "x4-e1": {"t": "trace", "r": [["1", "8", "1"], ["2", "8", "1"], ["3", "8", "1"], ["4", "8", "1"]]}, "x4-e2": {"t": "trace", "r": [["1", "8", "1"], ["2", "8", "1"], ["3", "8", "3"], ["4", "8", "3"]]}, "x4-e3": {"t": "parsons", "c": ["v = list(map(int, input().split()))", "mx = None", "for x in v:", "    if x % 2 == 0 and (mx is None or x > mx):", "        mx = x", "print(mx if mx is not None else 'nu exista')"], "s": ["mx = None", "        mx = x", "print(mx if mx is not None else 'nu exista')", "v = list(map(int, input().split()))", "    if x % 2 == 0 and (mx is None or x > mx):", "for x in v:"]}, "x5-e1": {"t": "trace", "r": [["1", "True"], ["2", "True"], ["3", "True"], ["4", "False"]]}, "x5-e2": {"t": "parsons", "c": ["n = int(input())", "prim = n >= 2", "d = 2", "while d * d <= n and prim:", "    if n % d == 0:", "        prim = False", "    d = d + 1", "print('DA' if prim else 'NU')"], "s": ["n = int(input())", "d = 2", "while d * d <= n and prim:", "print('DA' if prim else 'NU')", "    if n % d == 0:", "    d = d + 1", "        prim = False", "prim = n >= 2"]}, "x6-e1": {"t": "trace", "r": [["350", "4"], ["35", "40"], ["3", "405"], ["0", "4053"]]}, "x6-e2": {"t": "trace", "r": [["1", "1", "10", "5238"], ["8", "1", "10", "523"], ["3", "31", "100", "52"], ["2", "31", "100", "5"], ["5", "531", "1000", "0"]]}, "x6-e3": {"t": "parsons", "c": ["n = int(input())", "copie = n", "r = 0", "while n > 0:", "    r = r * 10 + n % 10", "    n = n // 10", "print('DA' if r == copie else 'NU')"], "s": ["    r = r * 10 + n % 10", "r = 0", "copie = n", "while n > 0:", "print('DA' if r == copie else 'NU')", "n = int(input())", "    n = n // 10"]}, "x7-e1": {"t": "trace", "r": [["7", "1", "0", "0"], ["9", "1", "1", "0"], ["7", "2", "1", "0"], ["10", "2", "1", "1"], ["9", "2", "2", "1"], ["7", "3", "2", "1"]]}, "x7-e2": {"t": "parsons", "c": ["n = int(input())", "f = [0] * 10", "if n == 0:", "    f[0] = 1", "while n > 0:", "    f[n % 10] += 1", "    n //= 10", "print(*[c for c in range(10) if f[c] == 0])"], "s": ["n = int(input())", "    f[0] = 1", "    n //= 10", "while n > 0:", "f = [0] * 10", "print(*[c for c in range(10) if f[c] == 0])", "    f[n % 10] += 1", "if n == 0:"]}, "x8-e1": {"t": "trace", "r": [["1", "2", "2"], ["2", "3", "3"], ["3", "1", "3"], ["4", "2", "3"], ["5", "3", "3"], ["6", "4", "4"], ["7", "1", "4"]]}, "x8-e2": {"t": "parsons", "c": ["v = list(map(int, input().split()))", "k = 0", "for i in range(1, len(v)):", "    if v[i] == v[i - 1] and (i == 1 or v[i - 1] != v[i - 2]):", "        k += 1", "print(k)"], "s": ["for i in range(1, len(v)):", "v = list(map(int, input().split()))", "print(k)", "        k += 1", "k = 0", "    if v[i] == v[i - 1] and (i == 1 or v[i - 1] != v[i - 2]):"]}, "x9-e1": {"t": "trace", "r": [["1", "0", "2"], ["1", "1", "3"], ["1", "2", "4"], ["2", "2", "5"], ["3", "2", "9"]]}, "x9-e2": {"t": "trace", "r": [["4", "6", "3"], ["4", "4", "5"], ["4", "4", "4"]]}, "x9-e3": {"t": "parsons", "c": ["v = list(map(int, input().split()))", "S = int(input())", "i, j = 0, len(v) - 1", "rez = -1", "while i < j:", "    if v[i] + v[j] == S:", "        rez = (v[i], v[j])", "        break", "    elif v[i] + v[j] < S:", "        i += 1", "    else:", "        j -= 1", "print(*rez if rez != -1 else [-1])"], "s": ["    elif v[i] + v[j] < S:", "i, j = 0, len(v) - 1", "    else:", "S = int(input())", "    if v[i] + v[j] == S:", "print(*rez if rez != -1 else [-1])", "        i += 1", "v = list(map(int, input().split()))", "rez = -1", "while i < j:", "        j -= 1", "        rez = (v[i], v[j])", "        break"]}, "x10-e1": {"t": "parsons", "c": ["def cifre(n):", "    p = i = 0", "    while n > 0:", "        if n % 10 % 2 == 0:", "            p += 1", "        else:", "            i += 1", "        n //= 10", "    return p, i", "", "", "x = int(input())", "a, b = cifre(x)", "print(a, b)"], "s": ["x = int(input())", "print(a, b)", "        else:", "def cifre(n):", "", "            p += 1", "    while n > 0:", "        if n % 10 % 2 == 0:", "            i += 1", "a, b = cifre(x)", "    return p, i", "    p = i = 0", "        n //= 10", ""]}, "x11-e1": {"t": "parsons", "c": ["f = open('numere.in')", "k = 0", "for linie in f:", "    for t in linie.split():", "        if int(t) % 2 == 0:", "            k += 1", "f.close()", "print(k)"], "s": ["        if int(t) % 2 == 0:", "k = 0", "    for t in linie.split():", "for linie in f:", "            k += 1", "print(k)", "f.close()", "f = open('numere.in')"]}, "x12-e1": {"t": "trace", "r": [["0", "0"], ["3", "3"], ["35", "8"], ["352", "10"]]}, "x12-e2": {"t": "trace", "r": [["1", "2"], ["1", "3"], ["1", "4"], ["2", "3"], ["2", "4"], ["3", "4"]]}, "x12-e3": {"t": "parsons", "c": ["def sp(n):", "    if n == 0:", "        return 0", "    c = n % 10", "    if c % 2 == 0:", "        return c + sp(n // 10)", "    return sp(n // 10)", "", "", "print(sp(int(input())))"], "s": ["", "        return c + sp(n // 10)", "", "def sp(n):", "    return sp(n // 10)", "print(sp(int(input())))", "        return 0", "    if n == 0:", "    c = n % 10", "    if c % 2 == 0:"]}};
+(function(){
+  document.documentElement.classList.add('js');
+  var BASE = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
+  try { var q = new URLSearchParams(location.search).get('pyo'); if (q && /^http:\/\/(localhost|127\.0\.0\.1)[:/]/.test(q)) BASE = q; } catch (e) {}
+  var KEY = 'c360-curs-logica';
+  var st = {}; try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  st.cod = st.cod || {}; st.ok = st.ok || {}; st.done = st.done || {};
+  st.t0 = st.t0 || {}; st.tm = st.tm || {}; st.inc = st.inc || {};
+  var EXAM = !!st.exam, marks = [];
+  function mmss(x){ return Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0'); }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  function esc(t){ return String(t).replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
+  function norm(t){ var l = String(t).replace(/\r\n/g, '\n').split('\n').map(function(x){ return x.replace(/\s+$/, ''); }); while (l.length && l[l.length-1] === '') l.pop(); return l.join('\n'); }
+
+  // ---------- Python în Web Worker ----------
+  var WSRC = "var py=null;self.onmessage=async function(e){var m=e.data;try{if(m.type==='init'){importScripts(m.base+'pyodide.js');py=await loadPyodide({indexURL:m.base});py.runPython(m.runner);postMessage({type:'ready'});return;}var f=py.globals.get('__run');var r=f(m.code,m.stdin,py.toPy(m.files||{}),!!m.echo);var a=r.toJs({dict_converter:Object.fromEntries});r.destroy();f.destroy();postMessage({type:'res',id:m.id,out:a[0],err:a[1],files:a[2]});}catch(x){postMessage({type:m.type==='init'?'fail':'res',id:m.id,out:'',err:String(x),files:{}});}};";
+  var worker = null, ready = null, seq = 0;
+  function boot(){
+    if (ready) return ready;
+    worker = new Worker(URL.createObjectURL(new Blob([WSRC], {type:'text/javascript'})));
+    ready = new Promise(function(res, rej){
+      worker.onmessage = function(e){ if (e.data.type === 'ready') res(); else if (e.data.type === 'fail') rej(e.data.err); };
+      worker.onerror = function(e){ rej(e.message || 'eroare la încărcare'); };
+    });
+    ready.catch(function(){ worker && worker.terminate(); worker = null; ready = null; });
+    worker.postMessage({type:'init', base:BASE, runner:document.getElementById('runner').textContent});
+    return ready;
+  }
+  function run(code, stdin, files, echo){
+    return boot().then(function(){
+      return new Promise(function(resolve){
+        var id = ++seq;
+        var t = setTimeout(function(){ worker.terminate(); worker = null; ready = null;
+          resolve({out:'', err:'Timp depășit (peste 8 secunde). Verifică dacă buclele se termină și dacă citești exact câte date există.', files:{}}); }, 8000);
+        worker.onmessage = function(e){ if (e.data.type === 'res' && e.data.id === id){ clearTimeout(t); resolve(e.data); } };
+        worker.postMessage({type:'run', id:id, code:code, stdin:stdin, files:files || {}, echo:echo});
+      });
+    });
+  }
+
+  // ---------- Editor ----------
+  function editor(ta){
+    ta.addEventListener('keydown', function(e){
+      var s = ta.selectionStart, en = ta.selectionEnd, v = ta.value;
+      if (e.key === 'Tab' && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        if (e.shiftKey) {
+          var ls = v.lastIndexOf('\n', s - 1) + 1;
+          var m = v.slice(ls).match(/^ {1,4}/);
+          if (m) { ta.value = v.slice(0, ls) + v.slice(ls + m[0].length); ta.selectionStart = ta.selectionEnd = Math.max(ls, s - m[0].length); }
+        } else { ta.value = v.slice(0, s) + '    ' + v.slice(en); ta.selectionStart = ta.selectionEnd = s + 4; }
+        ta.dispatchEvent(new Event('input'));
+      } else if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey) {
+        var ls2 = v.lastIndexOf('\n', s - 1) + 1, line = v.slice(ls2, s);
+        var ind = line.match(/^ */)[0]; if (/:\s*$/.test(line)) ind += '    ';
+        e.preventDefault();
+        ta.value = v.slice(0, s) + '\n' + ind + v.slice(en); ta.selectionStart = ta.selectionEnd = s + 1 + ind.length;
+        ta.dispatchEvent(new Event('input'));
+      } else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+        e.preventDefault(); var b = ta.closest('.ex').querySelector('.b-check'); if (b) b.click();
+      }
+    });
+  }
+
+  // ---------- Exerciții ----------
+  var lessons = Array.prototype.slice.call(document.querySelectorAll('.lesson'));
+  var ALL = Object.keys(DATE).concat(APLICATII, Object.keys(EXTRA));
+  var totalEx = ALL.length;
+  function counts(){
+    var n = 0;
+    lessons.forEach(function(L){
+      var ids = ALL.filter(function(k){ return k.indexOf(L.id + '-e') === 0; });
+      var ok = ids.filter(function(k){ return st.ok[k]; }).length; n += ok;
+      var c = document.querySelector('[data-cnt="' + L.id + '"]'); if (c && ids.length) c.textContent = ok + '/' + ids.length;
+      var a = document.querySelector('.toc a[href="#' + L.id + '"]'); if (a) a.classList.toggle('done', !!st.done[L.id] || (ids.length > 0 && ok === ids.length));
+    });
+    document.getElementById('progTxt').textContent = n + '/' + totalEx;
+    document.getElementById('progBar').style.width = (totalEx ? n / totalEx * 100 : 0) + '%';
+  }
+  document.querySelectorAll('.ex.task').forEach(function(box){
+    var id = box.getAttribute('data-ex'), D = DATE[id];
+    var ta = box.querySelector('.ide textarea'), res = box.querySelector('.res'), stEl = box.querySelector('.st');
+    var bCheck = box.querySelector('.b-check'), bRun = box.querySelector('.b-run');
+    ta.value = st.cod[id] != null ? st.cod[id] : D.start;
+    ta.rows = Math.max(8, ta.value.split('\n').length + 2);
+    editor(ta);
+    ta.addEventListener('input', function(){ st.cod[id] = ta.value; if (EXAM && !st.ok[id] && !st.t0[id]) st.t0[id] = Date.now(); save(); });
+    function mark(){ box.classList.toggle('ok', !!st.ok[id]); stEl.textContent = st.ok[id] ? ('✓ rezolvat' + (st.tm[id] ? ' în ' + mmss(st.tm[id]) : '')) : (EXAM && st.t0[id] ? '⏱ ' + mmss(Math.floor((Date.now() - st.t0[id]) / 1000)) : ''); }
+    marks.push(mark);
+    mark();
+    function busy(on, msg){ bCheck.disabled = bRun.disabled = on; if (on){ res.hidden = false; res.className = 'res'; res.innerHTML = '<p>' + msg + '</p>'; } }
+    function loadMsg(){ return ready ? 'Se rulează…' : 'Se încarcă Python în browser (doar prima dată, câteva secunde)…'; }
+    bRun.addEventListener('click', function(){
+      busy(true, loadMsg());
+      var fis = D.teste[0].fis;
+      run(ta.value, box.querySelector('.stdin textarea').value + '\n', fis, true).then(function(r){
+        busy(false);
+        var h = '<h4>Rezultatul rulării</h4><pre class="out" data-lang="ieșire"><code>' + esc(r.out || '(nimic afișat)') + '</code></pre>';
+        Object.keys(r.files || {}).forEach(function(n){ h += '<p class="io-lbl">Fișierul ' + esc(n) + '</p><pre class="out"><code>' + esc(r.files[n]) + '</code></pre>'; });
+        if (r.err) h += '<p><b>Eroare:</b> <code>' + esc(r.err) + '</code></p>';
+        res.className = 'res' + (r.err ? ' bad' : ''); res.innerHTML = h;
+      }, function(err){ busy(false); res.className = 'res bad'; res.innerHTML = '<p>Interpretorul Python nu s-a putut încărca (verifică conexiunea la internet). Detalii: ' + esc(err) + '</p>'; });
+    });
+    bCheck.addEventListener('click', function(){
+      busy(true, loadMsg());
+      var i = 0, rez = [];
+      function next(){
+        if (i >= D.teste.length) return finish();
+        var T = D.teste[i];
+        run(ta.value, T['in'] ? T['in'] + (T['in'].slice(-1) === '\n' ? '' : '\n') : '', T.fis, false).then(function(r){
+          var ok = !r.err && norm(r.out) === T.out;
+          var lipsa = '';
+          if (ok && T.fout) Object.keys(T.fout).forEach(function(n){
+            if (!(n in r.files)) { ok = false; lipsa = 'Programul nu a creat fișierul ' + n + '.'; }
+            else if (norm(r.files[n]) !== T.fout[n]) { ok = false; lipsa = 'Conținutul fișierului ' + n + ' nu este cel așteptat.'; r.outFile = [n, r.files[n]]; }
+          });
+          rez.push({ok:ok, r:r, T:T, lipsa:lipsa}); i++;
+          if (!ok && !EXAM) return finish(); next();
+        }, function(err){ busy(false); res.className = 'res bad'; res.innerHTML = '<p>Interpretorul Python nu s-a putut încărca (verifică conexiunea la internet). Detalii: ' + esc(err) + '</p>'; });
+      }
+      function finish(){
+        busy(false);
+        var all = rez.length === D.teste.length && rez.every(function(x){ return x.ok; });
+        var h = '<div class="tests">' + D.teste.map(function(_, k){ var x = rez[k]; return '<span class="' + (x ? (x.ok ? 'p' : 'f') : '') + '">Test ' + (k+1) + (x ? (x.ok ? ' ✓' : ' ✗') : ' –') + '</span>'; }).join('') + '</div>';
+        if (all) {
+          h = '<h4>Corect! Toate cele ' + D.teste.length + ' teste au trecut.</h4>' + h;
+          if (!st.ok[id] && st.t0[id]) st.tm[id] = Math.floor((Date.now() - st.t0[id]) / 1000);
+          st.ok[id] = true; save();
+        } else if (EXAM) {
+          st.inc[id] = (st.inc[id] || 0) + 1; save();
+          var trec = rez.filter(function(x){ return x.ok; }).length;
+          h = '<h4>' + trec + ' din ' + D.teste.length + ' teste au trecut</h4>' + h +
+              '<p>În modul examen testele sunt ascunse, ca la un evaluator. Verifică-ți singur(ă) programul pe cazuri limită: valori minime și maxime, 0, valori egale, date fără soluție. Încercarea ' + st.inc[id] + '.</p>';
+        } else {
+          var f = rez[rez.length - 1], T = f.T;
+          h = '<h4>Testul ' + rez.length + ' nu a trecut</h4>' + h;
+          Object.keys(T.fis || {}).forEach(function(n){ h += '<p class="io-lbl">Fișierul ' + esc(n) + '</p><pre class="out"><code>' + esc(T.fis[n]) + '</code></pre>'; });
+          if (T['in']) h += '<p class="io-lbl">Intrare</p><pre class="out"><code>' + esc(T['in']) + '</code></pre>';
+          if (f.r.err) h += '<p><b>Eroare:</b> <code>' + esc(f.r.err) + '</code></p>';
+          else if (f.lipsa) h += '<p>' + esc(f.lipsa) + '</p>' + (f.r.outFile ? '<div class="cmp"><div><p class="io-lbl">Așteptat</p><pre class="out"><code>' + esc(T.fout[f.r.outFile[0]]) + '</code></pre></div><div><p class="io-lbl">Obținut</p><pre class="out"><code>' + esc(f.r.outFile[1]) + '</code></pre></div></div>' : '');
+          else h += '<div class="cmp"><div><p class="io-lbl">Așteptat</p><pre class="out"><code>' + esc(T.out || '(nimic)') + '</code></pre></div><div><p class="io-lbl">Obținut</p><pre class="out"><code>' + esc(norm(f.r.out) || '(nimic)') + '</code></pre></div></div>';
+        }
+        res.className = 'res ' + (all ? 'good' : 'bad'); res.innerHTML = h; mark(); counts();
+      }
+      next();
+    });
+    box.querySelector('.b-sol').addEventListener('click', function(){
+      if (ta.value.trim() && ta.value !== D.start && ta.value !== D.sol && !confirm('Înlocuiești codul tău cu soluția? (Încearcă întâi singur!)')) return;
+      ta.value = D.sol; ta.rows = Math.max(8, D.sol.split('\n').length + 2); st.cod[id] = ta.value; save();
+    });
+    box.querySelector('.b-reset').addEventListener('click', function(){
+      if (!confirm('Ștergi codul scris și revii la varianta inițială?')) return;
+      ta.value = D.start; st.cod[id] = ta.value; save();
+    });
+  });
+
+  // ---------- Aplicații (răspuns liber) ----------
+  document.querySelectorAll('.ex.app').forEach(function(box){
+    var id = box.getAttribute('data-app'), ans = box.querySelector('textarea.ans'), ok = box.querySelector('.app-ok'), stEl = box.querySelector('.st');
+    st.ans = st.ans || {};
+    if (ans) { ans.value = st.ans[id] || ''; ans.addEventListener('input', function(){ st.ans[id] = ans.value; save(); }); }
+    function mark(){ ok.checked = !!st.ok[id]; box.classList.toggle('ok', !!st.ok[id]); stEl.textContent = st.ok[id] ? '✓ rezolvat' : ''; }
+    ok.addEventListener('change', function(){ st.ok[id] = ok.checked; save(); mark(); counts(); });
+    mark();
+  });
+
+  // ---------- Mod examen ----------
+  var eb = document.getElementById('examBtn');
+  function setExam(on){
+    EXAM = on; st.exam = on; save();
+    document.documentElement.classList.toggle('exam', on);
+    eb.setAttribute('aria-pressed', on ? 'true' : 'false');
+    eb.textContent = 'Mod examen: ' + (on ? 'pornit' : 'oprit');
+    marks.forEach(function(f){ f(); });
+  }
+  if (Object.keys(DATE).length) {
+    eb.hidden = false;
+    eb.addEventListener('click', function(){
+      if (!EXAM && !confirm('Mod examen: soluțiile și rularea liberă sunt ascunse, testele nu mai arată datele, iar cronometrul pornește când începi să scrii la un exercițiu. Pornești?')) return;
+      setExam(!EXAM);
+    });
+    setExam(EXAM);
+    setInterval(function(){ if (EXAM) marks.forEach(function(f){ f(); }); }, 1000);
+  }
+
+  // ---------- Urmărire pas cu pas și puzzle de cod ----------
+  function normCell(v){ return String(v).trim().replace(/\s+/g, ' ').replace(/^"(.*)"$/, '$1').replace(/^'(.*)'$/, '$1'); }
+  document.querySelectorAll('.ex.trace, .ex.parsons').forEach(function(box){
+    var id = box.getAttribute('data-x'), X = EXTRA[id], res = box.querySelector('.res'), stEl = box.querySelector('.st');
+    st.ans = st.ans || {};
+    function mark(){ box.classList.toggle('ok', !!st.ok[id]); stEl.textContent = st.ok[id] ? '✓ rezolvat' : ''; }
+    function done(ok, msg){ res.hidden = false; res.className = 'res ' + (ok ? 'good' : 'bad'); res.innerHTML = msg; if (ok) { st.ok[id] = true; save(); } mark(); counts(); }
+    if (X.t === 'trace') {
+      var ins = box.querySelectorAll('input[data-i]'), sv = st.ans[id] || {};
+      ins.forEach(function(inp){ var k = inp.dataset.i + ',' + inp.dataset.j; if (sv[k] != null) inp.value = sv[k];
+        inp.addEventListener('input', function(){ sv[k] = inp.value; st.ans[id] = sv; save(); inp.classList.remove('bun', 'rau'); }); });
+      box.querySelector('.x-check').addEventListener('click', function(){
+        var gres = 0, gol = 0, primul = null;
+        ins.forEach(function(inp){ var ok = normCell(inp.value) === X.r[+inp.dataset.i][+inp.dataset.j];
+          if (!inp.value.trim()) gol++;
+          inp.classList.toggle('bun', ok); inp.classList.toggle('rau', !ok && !!inp.value.trim());
+          if (!ok) { gres++; if (primul === null) primul = +inp.dataset.i + 1; } });
+        if (!gres) done(true, '<h4>Perfect! Ai urmărit corect fiecare pas.</h4>');
+        else done(false, '<h4>' + (gres - gol) + ' celule greșite, ' + gol + ' necompletate</h4><p>Prima problemă apare la pasul ' + primul + '. Refă de acolo: scrie pe hârtie ce se execută, linie cu linie, și actualizează câte o singură variabilă odată.</p>');
+      });
+      box.querySelector('.x-show').addEventListener('click', function(){ ins.forEach(function(inp){ inp.value = X.r[+inp.dataset.i][+inp.dataset.j]; inp.classList.remove('rau'); }); });
+    } else {
+      var ol = box.querySelector('.pz'), ord = (st.ans[id] && st.ans[id].length === X.s.length) ? st.ans[id].slice() : X.s.slice();
+      function draw(){
+        ol.innerHTML = '';
+        ord.forEach(function(line, i){
+          var li = document.createElement('li');
+          li.innerHTML = '<code></code><span class="pz-b"><button type="button" aria-label="Mută în sus">↑</button><button type="button" aria-label="Mută în jos">↓</button></span>';
+          li.querySelector('code').textContent = line.replace(/ /g, ' ');
+          var b = li.querySelectorAll('button');
+          b[0].disabled = i === 0; b[1].disabled = i === ord.length - 1;
+          b[0].onclick = function(){ var t = ord[i - 1]; ord[i - 1] = ord[i]; ord[i] = t; st.ans[id] = ord; save(); draw(); ol.children[i - 1].querySelector('button').focus(); };
+          b[1].onclick = function(){ var t = ord[i + 1]; ord[i + 1] = ord[i]; ord[i] = t; st.ans[id] = ord; save(); draw(); ol.children[i + 1].querySelectorAll('button')[1].focus(); };
+          ol.appendChild(li);
+        });
+      }
+      draw();
+      box.querySelector('.x-check').addEventListener('click', function(){
+        var k = 0; while (k < ord.length && ord[k] === X.c[k]) k++;
+        if (k === ord.length) done(true, '<h4>Corect! Programul este în ordinea bună.</h4>');
+        else done(false, '<h4>Primele ' + k + ' linii sunt la locul lor</h4><p>Linia ' + (k + 1) + ' nu este cea potrivită. Întreabă-te: ce trebuie să existe <em>înainte</em> ca linia aceasta să poată rula (citire, inițializare, condiție)?</p>');
+      });
+      box.querySelector('.x-show').addEventListener('click', function(){ ord = X.c.slice(); st.ans[id] = ord; save(); draw(); });
+      box.querySelector('.x-reset').addEventListener('click', function(){ ord = X.s.slice(); st.ans[id] = ord; save(); draw(); res.hidden = true; });
+    }
+    mark();
+  });
+
+  // ---------- Teste grilă ----------
+  document.querySelectorAll('[data-quiz]').forEach(function(quiz){
+    var qs = quiz.querySelectorAll('.q'), sc = quiz.querySelector('.score'), ans = 0, right = 0;
+    qs.forEach(function(q){
+      var c = +q.getAttribute('data-a'), bs = q.querySelectorAll('.opts button');
+      bs.forEach(function(b, i){ b.addEventListener('click', function(){
+        bs.forEach(function(x){ x.disabled = true; }); bs[c].classList.add('right');
+        if (i !== c) b.classList.add('wrong'); else right++; ans++;
+        q.querySelector('.why').hidden = false;
+        sc.textContent = right + ' corecte din ' + ans + (ans < qs.length ? ' · mai ai ' + (qs.length - ans) : ' · gata');
+      }); });
+    });
+  });
+
+  // ---------- Lecție terminată ----------
+  document.querySelectorAll('[data-done]').forEach(function(b){
+    var id = b.getAttribute('data-done'); b.checked = !!st.done[id];
+    b.addEventListener('change', function(){ st.done[id] = b.checked; save(); counts(); });
+  });
+
+  // ---------- Navigare: o lecție pe ecran ----------
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  function show(fromHash){
+    var h = decodeURIComponent(location.hash.slice(1)), target = h ? document.getElementById(h) : null;
+    var L = target ? (target.classList.contains('lesson') ? target : target.closest('.lesson')) : null;
+    if (!L) L = document.getElementById(st.last) || lessons[0];
+    lessons.forEach(function(x){ x.classList.toggle('show', x === L); });
+    links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + L.id); });
+    st.last = L.id; st.t = Date.now(); save();
+    if (fromHash) {
+      if (target && target !== L) target.scrollIntoView();
+      else document.querySelector('.layout').scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', function(){ show(true); });
+  show(!!location.hash);
+  counts();
+})();
+</script>
+</body>
+</html>
