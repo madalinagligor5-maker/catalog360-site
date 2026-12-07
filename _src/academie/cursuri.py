@@ -3,6 +3,7 @@
 NAV_SITE = [
     ("index.html", "Acasă"),
     ("plan.html", "Planul meu"),
+    ("start.html", "Primii pași"),
     ("logica.html", "Logică"),
     ("python.html", "Python"),
     ("culegere.html", "Culegere"),
@@ -17,6 +18,16 @@ NAV_SITE = [
 ]
 
 CURSURI = [
+    dict(prefix="start", fisier="start.html", cheie="c360-curs-start", lang="python",
+         sectiune="Programare", scurt="Primii pași",
+         titlu="Primii pași în programare (Python de la zero absolut) – titularizare Informatică | Catalog360.ro",
+         descriere="Python de la zero absolut, pentru cine nu a programat niciodată: 12 lecții de 15 minute, câte o singură idee – print, erori, variabile, calcule, citire, decizii, for, while, liste, funcții – cu exerciții care pornesc aproape rezolvate.",
+         eyebrow="Pasul 1 · Începe de aici dacă nu ai programat niciodată",
+         h1="Primii pași <em>în programare</em>",
+         lede="Pornim de la nimic: ce e un program, cum îl scrii, ce faci când apare o eroare. Fiecare lecție are o singură idee, spusă într-o frază, un exemplu pe care îl vezi rulat și 3–4 exerciții care pornesc aproape rezolvate și devin, pas cu pas, ale tale.",
+         hint="Ordinea contează: fă lecțiile 1 → 12, câte una pe zi (15 minute). După lecția 12 treci la Atelierul de logică și la Python, de la lecția 2.",
+         stats=lambda nl, ne, nq: [f"<b>{nl}</b> lecții de 15 minute", f"<b>{ne}</b> exerciții", f"<b>{nq}</b> întrebări"],
+         urmator=("logica", "Atelierul de logică")),
     dict(prefix="logica", fisier="logica.html", cheie="c360-curs-logica", lang="python",
          sectiune="Programare", scurt="Atelier de logică",
          titlu="Atelier de logică algoritmică – titularizare Informatică | Catalog360.ro",
@@ -33,7 +44,7 @@ CURSURI = [
          descriere="Curs de Python pe lecții, de la zero la nivelul probei practice de la titularizarea la Informatică și TIC: teorie, probleme rezolvate și exerciții cu verificare automată în browser.",
          eyebrow="Etapa 1 · Programare · Programa, capitolul 5.A",
          h1="Python <em>de la zero</em>",
-         lede="De la primul program până la nivelul probei practice: teorie scurtă, probleme rezolvate și exerciții pe care le scrii și le rulezi direct aici. Pagina îți verifică automat programul pe mai multe teste, ca un evaluator.",
+         lede="<b>Nu ai programat niciodată? Începe cu <a href='start'>Primii pași</a></b> (12 lecții de 15 minute), apoi revino aici de la lecția 2. De la primul program până la nivelul probei practice: teorie scurtă, probleme rezolvate și exerciții pe care le scrii și le rulezi direct aici. Pagina îți verifică automat programul pe mai multe teste, ca un evaluator.",
          hint="Prima rulare încarcă interpretorul Python (câțiva MB, câteva secunde); după aceea merge instant. La examen se pot folosi doar modulele builtins, io și math. Progresul și codul tău se salvează doar în acest browser.",
          stats=lambda nl, ne, nq: [f"<b>{nl}</b> lecții", f"<b>{ne}</b> exerciții cu verificare automată", f"<b>{nq}</b> întrebări de test", "Python rulat în browser"],
          urmator=("algoritmi", "Etapa 2: Algoritmi")),

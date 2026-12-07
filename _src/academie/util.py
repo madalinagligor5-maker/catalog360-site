@@ -18,12 +18,12 @@ def T(cap, *randuri):
     return h + "</table></div>"
 
 
-def _ruleaza_py(cod):
+def _ruleaza_py(cod, intrare=""):
     import io, contextlib
     import sys
     out = io.StringIO()
     vechi = sys.stdin
-    sys.stdin = io.StringIO("")      # un exemplu de teorie nu citește date
+    sys.stdin = io.StringIO(intrare)  # datele de intrare ale exemplului (implicit: niciuna)
     try:
         with contextlib.redirect_stdout(out):
             exec(compile(cod, "exemplu.py", "exec"), {"__name__": "__main__"})
@@ -50,7 +50,7 @@ def _ruleaza_cpp(cod, intrare=""):
 def CO(cod, lang="python", intrare=""):
     """Bloc de cod + ieșirea lui, calculată prin rulare (nu scrisă de mână)."""
     cod = cod.strip("\n")
-    out = _ruleaza_cpp(cod, intrare) if lang == "c++" else _ruleaza_py(cod)
+    out = _ruleaza_cpp(cod, intrare) if lang == "c++" else _ruleaza_py(cod, intrare)
     h = C(cod, lang)
     if intrare:
         h += O(intrare, "intrare")
