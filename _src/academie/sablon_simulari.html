@@ -38,6 +38,7 @@
 .item .opts input{margin-top:5px; accent-color:var(--navy)}
 .item .opts label.right{background:var(--mint-soft); border-color:var(--mint); font-weight:700}
 .item .opts label.wrong{background:var(--red-soft); border-color:#E8A39B}
+#copie-txt{display:block; width:100%; min-height:220px; margin-top:10px; font:13px/1.5 var(--mono); border:1.5px solid var(--line); border-radius:12px; padding:12px; background:var(--paper); color:var(--ink)}
 .item textarea{display:block; width:100%; min-height:160px; margin-top:10px; font:15px/1.55 var(--mono); border:1.5px solid var(--line); border-radius:12px; padding:12px 14px; background:var(--paper); color:var(--ink); resize:vertical; tab-size:4}
 .item .eval{margin-top:12px; border-top:1px dashed var(--line); padding-top:12px}
 .barem{display:grid; gap:6px; padding:12px 14px; background:var(--paper); border-radius:12px; margin-top:10px}
@@ -65,7 +66,7 @@
 <section class="hero"><div class="wrap hero-copy">
   <p class="eyebrow">Verificare finală · Proba scrisă</p>
   <h1>Simulări de <em>probă scrisă</em></h1>
-  <p class="lede">Modelul oficial de subiect pentru 14 iulie 2027, rezolvat complet, plus lucrări de antrenament construite exact pe structura lui: Subiectul I – prezentarea unui algoritm și a unei teme de TIC/sisteme de calcul; Subiectul al II-lea – două programe Python (subprogram + listă, fișier + eficiență); Subiectul al III-lea – metodică pe extrase din programe și standarde. Lucrezi pe timp (4 ore), predai, apoi te corectezi după barem.</p>
+  <p class="lede">Modelul oficial de subiect pentru 14 iulie 2027, rezolvat complet, plus lucrări de antrenament construite exact pe structura lui: Subiectul I – prezentarea unui algoritm și a unei teme de TIC/sisteme de calcul; Subiectul al II-lea – două programe Python (subprogram + listă, fișier + eficiență); Subiectul al III-lea – metodică pe extrase din programe și standarde. Lucrezi pe timp (4 ore), predai, apoi te corectezi după barem. Pentru o corectare exigentă, apasă <b>Copiază pentru corectare</b> și trimite textul în conversația cu Claude: îl corectez strict după barem.</p>
   <p class="hint">Reguli din modelul oficial: toate subiectele sunt obligatorii, 10 puncte din oficiu, timp de lucru 4 ore; programele se scriu în Python și pot folosi doar modulele <code>builtins</code>, <code>io</code>, <code>math</code> (și cele precizate explicit în enunț). Simulările 1–3 sunt de antrenament, nu subiecte oficiale; extrasele de programă din ele sunt ilustrative. Toate programele-model au fost rulate pe datele din enunț.</p>
 </div></section>
 <div class="wrap page">
@@ -150,8 +151,11 @@ var SIM = {{DATE}};
     });
     h += '<div class="sticky"><div class="wrap"><span id="stare"></span><span class="row" style="margin:0">' +
          (x.predat ? '' : '<button type="button" class="btn btn-primary" id="predau">Predau lucrarea</button>') +
-         '<button type="button" class="btn btn-ghost" id="inapoi">Înapoi la simulări</button></span></div></div>';
+         '<button type="button" class="btn btn-ghost" id="copiez" title="Copiază enunțurile și răspunsurile tale, ca să le trimiți la corectat">Copiază pentru corectare</button>' +
+         '<button type="button" class="btn btn-ghost" id="inapoi">Înapoi la simulări</button></span></div></div>' +
+         '<div class="box" id="copie-box" hidden><p><b>Textul pentru corectare</b> – trimite-l în conversația cu Claude („corectează strict după barem”). Dacă nu s-a copiat automat, selectează-l și copiază-l manual.</p><textarea id="copie-txt" readonly></textarea></div>';
     lucr.innerHTML = h;
+    document.getElementById('copiez').onclick = function(){ copiaza(id); };
     document.getElementById('inapoi').onclick = function(){ clearInterval(tick); timerEl.textContent = ''; lucr.hidden = true; alege.hidden = false; lista(); window.scrollTo(0, 0); };
     if (!x.predat) {
       document.getElementById('predau').onclick = function(){ if (confirm('Predai lucrarea? După predare nu mai poți modifica răspunsurile.')) predau(id); };
@@ -181,6 +185,32 @@ var SIM = {{DATE}};
       } else timerEl.textContent = '⏱ ' + Math.floor(trecut / 60) + ' min';
     }
     f(); tick = setInterval(f, 1000);
+  }
+  function text(html){ var d = document.createElement('div'); d.innerHTML = html; d.querySelectorAll('tr').forEach(function(r){ r.appendChild(document.createTextNode('\n')); }); d.querySelectorAll('td,th').forEach(function(c){ c.appendChild(document.createTextNode(' | ')); }); d.querySelectorAll('p,li,pre,h3,div,br').forEach(function(c){ c.appendChild(document.createTextNode('\n')); }); return d.textContent.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim(); }
+  function copiaza(id){
+    var s = SIM.filter(function(z){ return z.id === id; })[0], x = st[id];
+    var t = 'CORECTARE – ' + s.titlu + '\nTe rog corectează strict după baremul oficial (punctaj pe fiecare item, ce lipsește, nota finală).\n';
+    if (s.intro) t += '\n' + text(s.intro) + '\n';
+    s.subiecte.forEach(function(sub, si){
+      t += '\n==================== ' + sub.titlu + ' (' + sub.p + ' p) ====================\n';
+      if (sub.intro) t += text(sub.intro) + '\n';
+      sub.itemi.forEach(function(it, ii){
+        var k = si + '-' + ii;
+        t += '\n--- Itemul ' + (ii + 1) + ' (' + it.p + ' p) ---\nENUNȚ:\n' + text(it.e) + '\n';
+        if (it.t === 'g') {
+          it.o.forEach(function(o, j){ t += 'abcd'[j] + ') ' + text(o) + '\n'; });
+          t += 'RĂSPUNSUL MEU: ' + (x.r[k] === undefined || x.r[k] === null ? '(necompletat)' : 'abcd'[x.r[k]]) + '\n';
+        } else {
+          var a = ((x.ans || {})[k] || '').trim();
+          t += 'RĂSPUNSUL MEU:\n' + (a || '(necompletat)') + '\n';
+        }
+      });
+    });
+    var box = document.getElementById('copie-box'), ta = document.getElementById('copie-txt');
+    ta.value = t; box.hidden = false;
+    var ok = function(){ document.getElementById('copiez').textContent = 'Copiat ✓'; };
+    var manual = function(){ ta.focus(); ta.select(); try { if (document.execCommand('copy')) ok(); } catch (e) {} box.scrollIntoView({behavior: 'smooth'}); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, manual); else manual();
   }
   function predau(id){
     var x = st[id]; clearInterval(tick); timerEl.textContent = '';

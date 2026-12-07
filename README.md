@@ -10,6 +10,7 @@ Site static de pregătire pentru titularizarea la Informatică și Tehnologia In
 | `/plan` | `plan.html` | planul personal pe 31 de săptămâni, până la proba din 14.07.2027 (generată; sursa: `plan.py`) |
 | `/logica` | `logica.html` | atelier de logică algoritmică – tabele de urmărire, puzzle-uri de cod, tipare (generată) |
 | `/prezentari` | `prezentari.html` | modele pentru Subiectul I – prezentări de algoritmi și TIC (generată) |
+| `/ml` | `ml.html` | învățare automată de la zero – capitolul 7, algoritmi implementați fără biblioteci (generată) |
 | `/python` | `python.html` | Python de la zero – exerciții verificate automat în browser (generată) |
 | `/culegere` | `culegere.html` | culegere Python de nivel examen – teste ascunse, cazuri limită, mod examen (generată) |
 | `/algoritmi` | `algoritmi.html` | algoritmi și structuri de date – exerciții verificate automat (generată) |
